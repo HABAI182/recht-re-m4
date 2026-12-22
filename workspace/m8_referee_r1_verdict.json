@@ -1,0 +1,1060 @@
+{
+ "phase": "step19_m8_referee_round1",
+ "verdict": "PASS",
+ "passed": true,
+ "claims": {
+  "lower": "W_8 >= -I for all d iff n >= 14 (n >= 8)",
+  "upper": "W_8 <= I for all d iff n >= 11 (n >= 8)",
+  "norm": "n_0(8) = 14"
+ },
+ "checks_total": 125,
+ "checks_passed": 125,
+ "exit_code": 0,
+ "seconds": 33.6,
+ "checks_by_audit": {
+  "audit1_identity": 37,
+  "audit2_positivity": 71,
+  "audit3_witnesses": 15,
+  "extra_probe": 2
+ },
+ "audit1": {
+  "word_patterns_checked": 26443,
+  "nonzero_residuals": {
+   "L": 0,
+   "U": 0
+  },
+  "reachable_patterns": 2396,
+  "reachable_up_to_reversal": 1301,
+  "reachable_length_8": 647,
+  "reachable_length_9": 1337,
+  "max_random_matrix_residual": 7.771565441967904e-15
+ },
+ "audit2": {
+  "blocks_per_side": 24,
+  "positive_pivots": {
+   "L": 2641,
+   "U": 4351
+  },
+  "range": {
+   "L": "0 <= 1/n <= 1/14",
+   "U": "0 <= 1/n <= 1/11"
+  },
+  "isotypic_complete_for": "N >= 8",
+  "forced_kernel_U_Ak_0": true,
+  "not_psd_controls": {
+   "L_n13": true,
+   "U_n10": true
+  }
+ },
+ "audit3": {
+  "lower_fails": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "upper_fails": [
+   8,
+   9,
+   10
+  ],
+  "exact": true
+ },
+ "end_to_end_tamper_test": "copy of the L certificate with one coefficient changed by 1/16384: exit code 1",
+ "remarks": [
+  "failure means failure for some d; thresholds for fixed small d are not determined",
+  "degree_in_1_over_n and rounding_bits in step18_verdict.json describe the construction and were not checked",
+  "floating-point tables were not audited and are not used"
+ ],
+ "not_covered": [
+  "Lean formalisation",
+  "literature priority",
+  "step 18 mission 1 (WeakVarK2)"
+ ],
+ "verifier": "src/m8_referee_r1_verify.py",
+ "report": "workspace/m8_referee_r1_report.md",
+ "results": [
+  {
+   "name": "certificate headers",
+   "ok": true
+  },
+  {
+   "name": "L: kernel entries legal, no duplicate, every orbit present",
+   "ok": true,
+   "stored": 1795,
+   "ordered_orbits_K0": 499,
+   "ordered_orbits_K1": 2885
+  },
+  {
+   "name": "L: reachable words: splitting and expansion give the same set and coefficients",
+   "ok": true,
+   "pairs": 499,
+   "reachable": 2396,
+   "up_to_reversal": 1301,
+   "by_length": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 13,
+    "5": 35,
+    "6": 96,
+    "7": 259,
+    "8": 647,
+    "9": 1337
+   }
+  },
+  {
+   "name": "L: no length-8 or length-9 word pattern missed",
+   "ok": true,
+   "len8": 647,
+   "len9": 1337
+  },
+  {
+   "name": "L: zero residual on all word patterns of length <= 9",
+   "ok": true,
+   "patterns": 26443,
+   "nonzero": 0
+  },
+  {
+   "name": "L: control: wrong sign rejected",
+   "ok": true,
+   "nonzero": 1
+  },
+  {
+   "name": "L: control: changing any single stored entry breaks the identity",
+   "ok": true,
+   "entries": 1795
+  },
+  {
+   "name": "L: control: entry tampered by 1/32768 rejected",
+   "ok": true,
+   "nonzero": 2
+  },
+  {
+   "name": "U: kernel entries legal, no duplicate, every orbit present",
+   "ok": true,
+   "stored": 1795,
+   "ordered_orbits_K0": 499,
+   "ordered_orbits_K1": 2885
+  },
+  {
+   "name": "U: reachable words: splitting and expansion give the same set and coefficients",
+   "ok": true,
+   "pairs": 499,
+   "reachable": 2396,
+   "up_to_reversal": 1301,
+   "by_length": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 13,
+    "5": 35,
+    "6": 96,
+    "7": 259,
+    "8": 647,
+    "9": 1337
+   }
+  },
+  {
+   "name": "U: no length-8 or length-9 word pattern missed",
+   "ok": true,
+   "len8": 647,
+   "len9": 1337
+  },
+  {
+   "name": "U: zero residual on all word patterns of length <= 9",
+   "ok": true,
+   "patterns": 26443,
+   "nonzero": 0
+  },
+  {
+   "name": "U: control: wrong sign rejected",
+   "ok": true,
+   "nonzero": 1
+  },
+  {
+   "name": "U: control: changing any single stored entry breaks the identity",
+   "ok": true,
+   "entries": 1795
+  },
+  {
+   "name": "U: control: entry tampered by 1/32768 rejected",
+   "ok": true,
+   "nonzero": 2
+  },
+  {
+   "name": "subset DP = brute force over all injective words, n=8 m=8 d=2",
+   "ok": true,
+   "words": 40320,
+   "diff": 1.2874921210958132e-19
+  },
+  {
+   "name": "subset DP = brute force over all injective words, n=7 m=5 d=3",
+   "ok": true,
+   "words": 2520,
+   "diff": 2.4453653211648972e-17
+  },
+  {
+   "name": "U: random PSD tuple n=9 d=2 A0>0 brute",
+   "ok": true,
+   "residual": 8.953962503883679e-16,
+   "lam_min": 1.019253,
+   "fast_vs_brute": 2.0001213180915987e-15
+  },
+  {
+   "name": "L: random PSD tuple n=9 d=3 A0=0 brute",
+   "ok": true,
+   "residual": 3.576330341203818e-15,
+   "lam_min": 0.921063,
+   "fast_vs_brute": 3.463554361537818e-15
+  },
+  {
+   "name": "U: random PSD tuple n=11 d=2 A0>0 brute",
+   "ok": true,
+   "residual": 1.790306720978787e-15,
+   "lam_min": 1.083484,
+   "fast_vs_brute": 3.557731625588666e-15
+  },
+  {
+   "name": "L: random PSD tuple n=11 d=2 A0=0 brute",
+   "ok": true,
+   "residual": 4.552072314380486e-15,
+   "lam_min": 0.788829,
+   "fast_vs_brute": 1.1324377257646412e-14
+  },
+  {
+   "name": "U: random PSD tuple n=11 d=2 A0=0 contraction",
+   "ok": true,
+   "residual": 5.107029367858509e-15,
+   "lam_min": 0.999571
+  },
+  {
+   "name": "U: random PSD tuple n=11 d=2 A0>0 contraction",
+   "ok": true,
+   "residual": 1.998522050979704e-15,
+   "lam_min": 1.024134
+  },
+  {
+   "name": "U: random PSD tuple n=11 d=3 A0=0 contraction",
+   "ok": true,
+   "residual": 1.9984453395179078e-15,
+   "lam_min": 1.003839
+  },
+  {
+   "name": "U: random PSD tuple n=11 d=3 A0>0 contraction",
+   "ok": true,
+   "residual": 2.6645409776682123e-15,
+   "lam_min": 0.99438
+  },
+  {
+   "name": "U: random PSD tuple n=12 d=2 A0=0 contraction",
+   "ok": true,
+   "residual": 2.664628365696855e-15,
+   "lam_min": 1.029205
+  },
+  {
+   "name": "U: random PSD tuple n=12 d=2 A0>0 contraction",
+   "ok": true,
+   "residual": 2.8866429031210495e-15,
+   "lam_min": 0.979468
+  },
+  {
+   "name": "U: random PSD tuple n=12 d=3 A0=0 contraction",
+   "ok": true,
+   "residual": 5.662270809539103e-15,
+   "lam_min": 0.969946
+  },
+  {
+   "name": "U: random PSD tuple n=12 d=3 A0>0 contraction",
+   "ok": true,
+   "residual": 1.9984029962908057e-15,
+   "lam_min": 0.999639
+  },
+  {
+   "name": "L: random PSD tuple n=14 d=2 A0=0 contraction",
+   "ok": true,
+   "residual": 5.1070376161977384e-15,
+   "lam_min": 0.877835
+  },
+  {
+   "name": "L: random PSD tuple n=14 d=2 A0>0 contraction",
+   "ok": true,
+   "residual": 5.773168176088998e-15,
+   "lam_min": 0.857651
+  },
+  {
+   "name": "L: random PSD tuple n=14 d=3 A0=0 contraction",
+   "ok": true,
+   "residual": 7.771565441967904e-15,
+   "lam_min": 0.813932
+  },
+  {
+   "name": "L: random PSD tuple n=14 d=3 A0>0 contraction",
+   "ok": true,
+   "residual": 1.2212742696240315e-15,
+   "lam_min": 0.920425
+  },
+  {
+   "name": "L: random PSD tuple n=15 d=2 A0=0 contraction",
+   "ok": true,
+   "residual": 2.9976272402221565e-15,
+   "lam_min": 0.834422
+  },
+  {
+   "name": "L: random PSD tuple n=15 d=2 A0>0 contraction",
+   "ok": true,
+   "residual": 7.438501192396114e-15,
+   "lam_min": 0.923897
+  },
+  {
+   "name": "L: random PSD tuple n=15 d=3 A0=0 contraction",
+   "ok": true,
+   "residual": 1.776543709985271e-15,
+   "lam_min": 0.873268
+  },
+  {
+   "name": "L: random PSD tuple n=15 d=3 A0>0 contraction",
+   "ok": true,
+   "residual": 2.775571126303304e-15,
+   "lam_min": 0.852089
+  },
+  {
+   "name": "K0: 12 shapes, multiplicities, sum mult*dim = |P0| identically in N",
+   "ok": true,
+   "mult": [
+    5,
+    10,
+    10,
+    10,
+    5,
+    10,
+    5,
+    1,
+    3,
+    2,
+    3,
+    1
+   ],
+   "diff": "0"
+  },
+  {
+   "name": "K0: all 12 shapes are partitions and dims are positive for N = 8..60",
+   "ok": true
+  },
+  {
+   "name": "K1: 12 shapes, multiplicities, sum mult*dim = |P0| identically in N",
+   "ok": true,
+   "mult": [
+    15,
+    30,
+    25,
+    25,
+    9,
+    18,
+    9,
+    1,
+    3,
+    2,
+    3,
+    1
+   ],
+   "diff": "0"
+  },
+  {
+   "name": "K1: all 12 shapes are partitions and dims are positive for N = 8..60",
+   "ok": true
+  },
+  {
+   "name": "lifts of harmonic functions independent in words of length 0, all N >= 8",
+   "ok": true,
+   "pivots": 1
+  },
+  {
+   "name": "lifts of harmonic functions independent in words of length 1, all N >= 8",
+   "ok": true,
+   "pivots": 2
+  },
+  {
+   "name": "lifts of harmonic functions independent in words of length 2, all N >= 8",
+   "ok": true,
+   "pivots": 8
+  },
+  {
+   "name": "lifts of harmonic functions independent in words of length 3, all N >= 8",
+   "ok": true,
+   "pivots": 28
+  },
+  {
+   "name": "lifts of harmonic functions independent in words of length 4, all N >= 8",
+   "ok": true,
+   "pivots": 98
+  },
+  {
+   "name": "A0: 12 blocks reproduce the whole spectrum of the dense kernel, n=8 (random)",
+   "ok": true,
+   "size": 2081,
+   "rel_err": 1.1023672706711996e-14
+  },
+  {
+   "name": "Ak: 12 blocks reproduce the whole spectrum of the dense kernel, n=9 (random)",
+   "ok": true,
+   "size": 3610,
+   "rel_err": 4.046058200188763e-15
+  },
+  {
+   "name": "A0: 12 blocks reproduce the whole spectrum of the dense kernel, n=9 (certU)",
+   "ok": true,
+   "size": 3610,
+   "rel_err": 6.76461956165418e-15
+  },
+  {
+   "name": "L: denominator positive for n >= 14 (all coefficients in n-14 positive)",
+   "ok": true,
+   "coeffs": [
+    8648640,
+    6314664,
+    1961470,
+    336049,
+    34300,
+    2086,
+    70,
+    1
+   ]
+  },
+  {
+   "name": "L: A0_0 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 5,
+   "degree": 15,
+   "subintervals": 1,
+   "pivots": 80
+  },
+  {
+   "name": "L: A0_1 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 10,
+   "degree": 14,
+   "subintervals": 1,
+   "pivots": 150
+  },
+  {
+   "name": "L: A0_2 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 10,
+   "degree": 12,
+   "subintervals": 1,
+   "pivots": 130
+  },
+  {
+   "name": "L: A0_11 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 10,
+   "degree": 12,
+   "subintervals": 1,
+   "pivots": 130
+  },
+  {
+   "name": "L: A0_3 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 5,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 55
+  },
+  {
+   "name": "L: A0_21 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 10,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 110
+  },
+  {
+   "name": "L: A0_111 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 5,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 55
+  },
+  {
+   "name": "L: A0_4 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "L: A0_31 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "L: A0_22 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 2,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 18
+  },
+  {
+   "name": "L: A0_211 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "L: A0_1111 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "L: Ak_0 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 15,
+   "degree": 16,
+   "subintervals": 1,
+   "pivots": 255
+  },
+  {
+   "name": "L: Ak_1 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 30,
+   "degree": 14,
+   "subintervals": 1,
+   "pivots": 450
+  },
+  {
+   "name": "L: Ak_2 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 25,
+   "degree": 12,
+   "subintervals": 1,
+   "pivots": 325
+  },
+  {
+   "name": "L: Ak_11 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 25,
+   "degree": 12,
+   "subintervals": 1,
+   "pivots": 325
+  },
+  {
+   "name": "L: Ak_3 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 9,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 99
+  },
+  {
+   "name": "L: Ak_21 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 18,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 198
+  },
+  {
+   "name": "L: Ak_111 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 9,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 99
+  },
+  {
+   "name": "L: Ak_4 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "L: Ak_31 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "L: Ak_22 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 2,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 18
+  },
+  {
+   "name": "L: Ak_211 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "L: Ak_1111 positive definite on 0 <= 1/n <= 1/14",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "L: block list equals the one in the file",
+   "ok": true,
+   "blocks": 24,
+   "total_positive_pivots": 2641
+  },
+  {
+   "name": "L: control: kernel not PSD at n = 13 (negative leading minor)",
+   "ok": true,
+   "blocks": [
+    "A0_1",
+    "A0_2",
+    "A0_11",
+    "A0_21",
+    "A0_111",
+    "Ak_0",
+    "Ak_1",
+    "Ak_2",
+    "Ak_11",
+    "Ak_3",
+    "Ak_21",
+    "Ak_111"
+   ]
+  },
+  {
+   "name": "L: control: negated block rejected",
+   "ok": true
+  },
+  {
+   "name": "L: control: tampered diagonal entry destroys positivity",
+   "ok": true,
+   "blocks": [
+    "0",
+    "1",
+    "2",
+    "11",
+    "3",
+    "21",
+    "111",
+    "4",
+    "31",
+    "22",
+    "211",
+    "1111"
+   ]
+  },
+  {
+   "name": "U: denominator positive for n >= 11 (all coefficients in n-11 positive)",
+   "ok": true,
+   "coeffs": [
+    604800,
+    662640,
+    305956,
+    77224,
+    11515,
+    1015,
+    49,
+    1
+   ]
+  },
+  {
+   "name": "U: A0_0 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 5,
+   "degree": 15,
+   "subintervals": 1,
+   "pivots": 80
+  },
+  {
+   "name": "U: A0_1 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 10,
+   "degree": 14,
+   "subintervals": 1,
+   "pivots": 150
+  },
+  {
+   "name": "U: A0_2 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 10,
+   "degree": 12,
+   "subintervals": 1,
+   "pivots": 130
+  },
+  {
+   "name": "U: A0_11 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 10,
+   "degree": 12,
+   "subintervals": 1,
+   "pivots": 130
+  },
+  {
+   "name": "U: A0_3 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 5,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 55
+  },
+  {
+   "name": "U: A0_21 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 10,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 110
+  },
+  {
+   "name": "U: A0_111 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 5,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 55
+  },
+  {
+   "name": "U: A0_4 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "U: A0_31 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "U: A0_22 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 2,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 18
+  },
+  {
+   "name": "U: A0_211 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "U: A0_1111 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "U: Ak_0 annihilates y_w = n^-|w| identically in 1/n",
+   "ok": true,
+   "rows": 15
+  },
+  {
+   "name": "U: Ak_0 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 14,
+   "degree": 16,
+   "subintervals": 5,
+   "pivots": 1190,
+   "deflated": "row of the empty word"
+  },
+  {
+   "name": "U: Ak_1 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 30,
+   "degree": 14,
+   "subintervals": 2,
+   "pivots": 900
+  },
+  {
+   "name": "U: Ak_2 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 25,
+   "degree": 12,
+   "subintervals": 2,
+   "pivots": 650
+  },
+  {
+   "name": "U: Ak_11 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 25,
+   "degree": 12,
+   "subintervals": 1,
+   "pivots": 325
+  },
+  {
+   "name": "U: Ak_3 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 9,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 99
+  },
+  {
+   "name": "U: Ak_21 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 18,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 198
+  },
+  {
+   "name": "U: Ak_111 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 9,
+   "degree": 10,
+   "subintervals": 1,
+   "pivots": 99
+  },
+  {
+   "name": "U: Ak_4 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "U: Ak_31 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "U: Ak_22 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 2,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 18
+  },
+  {
+   "name": "U: Ak_211 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 3,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 27
+  },
+  {
+   "name": "U: Ak_1111 positive definite on 0 <= 1/n <= 1/11",
+   "ok": true,
+   "size": 1,
+   "degree": 8,
+   "subintervals": 1,
+   "pivots": 9
+  },
+  {
+   "name": "U: block list equals the one in the file",
+   "ok": true,
+   "blocks": 24,
+   "total_positive_pivots": 4351
+  },
+  {
+   "name": "U: control: kernel not PSD at n = 10 (negative leading minor)",
+   "ok": true,
+   "blocks": [
+    "A0_1",
+    "A0_2",
+    "A0_11",
+    "A0_21",
+    "A0_111",
+    "Ak_0",
+    "Ak_1",
+    "Ak_2",
+    "Ak_11",
+    "Ak_3",
+    "Ak_21",
+    "Ak_111"
+   ]
+  },
+  {
+   "name": "U: control: negated block rejected",
+   "ok": true
+  },
+  {
+   "name": "U: control: tampered diagonal entry destroys positivity",
+   "ok": true,
+   "blocks": [
+    "0",
+    "1",
+    "2",
+    "11",
+    "3",
+    "21",
+    "111",
+    "4",
+    "31",
+    "22",
+    "211",
+    "1111"
+   ]
+  },
+  {
+   "name": "witness list covers lower n=8..13 and upper n=8,9,10",
+   "ok": true
+  },
+  {
+   "name": "witness lower (8,8): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 8,
+   "c": "-1645549008420832951725119/1000000000000000000000000",
+   "value": -1.645549008,
+   "min_pivot": "5097/340250",
+   "direct_products": 40320
+  },
+  {
+   "name": "witness lower (8,8): full matrix W symmetric and commutes with permutations",
+   "ok": true,
+   "trace": 2.7089019831583343
+  },
+  {
+   "name": "witness lower (8,9): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 9,
+   "c": "-1456068614166529924899839/1000000000000000000000000",
+   "value": -1.456068614,
+   "min_pivot": "3519/419000"
+  },
+  {
+   "name": "witness lower (8,10): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 10,
+   "c": "-3317965843729037319/2560000000000000000",
+   "value": -1.296080408,
+   "min_pivot": "13/4840"
+  },
+  {
+   "name": "witness lower (8,11): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 11,
+   "c": "-30391674417/25600000000",
+   "value": -1.187174782,
+   "min_pivot": "0"
+  },
+  {
+   "name": "witness lower (8,12): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 12,
+   "c": "-1097366224484700937697759/1000000000000000000000000",
+   "value": -1.097366224,
+   "min_pivot": "6687/1095500"
+  },
+  {
+   "name": "witness lower (8,13): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 13,
+   "c": "-1034824492725962075570079/1000000000000000000000000",
+   "value": -1.034824493,
+   "min_pivot": "11141/1233500"
+  },
+  {
+   "name": "witness upper (8,8): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 36,
+   "c": "3240812423675807/1728324864000000",
+   "value": 1.87511763,
+   "min_pivot": "0",
+   "direct_products": 40320
+  },
+  {
+   "name": "witness upper (8,9): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 45,
+   "c": "4150452172715221/2936012800000000",
+   "value": 1.413635585,
+   "min_pivot": "76/4639"
+  },
+  {
+   "name": "witness upper (8,10): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 55,
+   "c": "1463134094101/1312200000000",
+   "value": 1.115023696,
+   "min_pivot": "297/17986"
+  },
+  {
+   "name": "witness upper(s16 file) (8,9): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 45,
+   "c": "51659635008560823133/37755832762368000000",
+   "value": 1.368255743,
+   "min_pivot": "172/8107"
+  },
+  {
+   "name": "witness upper(s16 file) (8,10): PSD, sum = nI, W1 = c1, |c| > 1",
+   "ok": true,
+   "d": 55,
+   "c": "1463134094101/1312200000000",
+   "value": 1.115023696,
+   "min_pivot": "297/17986"
+  },
+  {
+   "name": "spin-1 octahedron: W_(6,6) = 81/80 I exactly",
+   "ok": true
+  },
+  {
+   "name": "spin-1 octahedron + 2 identities: W_(8,8) = 81/80 I exactly",
+   "ok": true
+  },
+  {
+   "name": "L: no violation found in the three-parameter family for n = 14..21",
+   "ok": true,
+   "extreme": {
+    "14": -0.984753,
+    "15": -0.941793,
+    "16": -0.906273,
+    "17": -0.876293,
+    "18": -0.850643,
+    "19": -0.828535,
+    "20": -0.809295,
+    "21": -0.792346
+   }
+  },
+  {
+   "name": "U: no violation found in the three-parameter family for n = 11..18",
+   "ok": true,
+   "extreme": {
+    "11": 0.999996,
+    "12": 0.999995,
+    "13": 0.999995,
+    "14": 0.999995,
+    "15": 0.999994,
+    "16": 0.999994,
+    "17": 0.999994,
+    "18": 0.999994
+   }
+  }
+ ]
+}

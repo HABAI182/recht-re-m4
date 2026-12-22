@@ -1,0 +1,390 @@
+{
+ "n0_mode": "native",
+ "results": [
+  {
+   "cert": "L7",
+   "m": 7,
+   "side": "L",
+   "sigma": 1,
+   "n0": 11,
+   "word_patterns": 1156,
+   "orbits_K0": 381,
+   "orbits_K1": 1519,
+   "blocks": {
+    "A0_0": {
+     "size": 9,
+     "features": 9,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 5,
+     "C_bits": 33,
+     "T_bits": 10
+    },
+    "A0_1": {
+     "size": 14,
+     "features": 14,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 5,
+     "C_bits": 33,
+     "T_bits": 10
+    },
+    "A0_2": {
+     "size": 7,
+     "features": 7,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 4,
+     "C_bits": 28,
+     "T_bits": 5
+    },
+    "A0_11": {
+     "size": 7,
+     "features": 7,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 4,
+     "C_bits": 28,
+     "T_bits": 6
+    },
+    "A0_3": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 2,
+     "C_bits": 21,
+     "T_bits": 1
+    },
+    "A0_21": {
+     "size": 2,
+     "features": 2,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 2,
+     "C_bits": 19,
+     "T_bits": 3
+    },
+    "A0_111": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 2,
+     "C_bits": 17,
+     "T_bits": 1
+    },
+    "Ak_0": {
+     "size": 23,
+     "features": 23,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 8,
+     "C_bits": 45,
+     "T_bits": 16
+    },
+    "Ak_1": {
+     "size": 28,
+     "features": 28,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 8,
+     "C_bits": 43,
+     "T_bits": 14
+    },
+    "Ak_2": {
+     "size": 10,
+     "features": 10,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 8,
+     "C_bits": 40,
+     "T_bits": 7
+    },
+    "Ak_11": {
+     "size": 10,
+     "features": 10,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 4,
+     "C_bits": 28,
+     "T_bits": 8
+    },
+    "Ak_3": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 8,
+     "C_bits": 37,
+     "T_bits": 1
+    },
+    "Ak_21": {
+     "size": 2,
+     "features": 2,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 2,
+     "C_bits": 19,
+     "T_bits": 3
+    },
+    "Ak_111": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 2,
+     "C_bits": 17,
+     "T_bits": 1
+    }
+   },
+   "coefficient_matrices": 64,
+   "max_C_bits": 45,
+   "max_T_bits": 16,
+   "K_bits": 43,
+   "kernel_polynomials": [
+    381,
+    1519
+   ],
+   "mult_adds_sdd": 610214,
+   "checks": {
+    "ratio": true,
+    "Q_positive": true,
+    "words": true,
+    "words_reject_wrong_sign": true,
+    "deg_A0_0": true,
+    "sdd_A0_0": true,
+    "deg_A0_1": true,
+    "sdd_A0_1": true,
+    "deg_A0_2": true,
+    "sdd_A0_2": true,
+    "deg_A0_11": true,
+    "sdd_A0_11": true,
+    "deg_A0_3": true,
+    "sdd_A0_3": true,
+    "deg_A0_21": true,
+    "sdd_A0_21": true,
+    "deg_A0_111": true,
+    "sdd_A0_111": true,
+    "D0_positive": true,
+    "fams0": true,
+    "star0": true,
+    "star0_rejects_change": true,
+    "deg_Ak_0": true,
+    "sdd_Ak_0": true,
+    "deg_Ak_1": true,
+    "sdd_Ak_1": true,
+    "deg_Ak_2": true,
+    "sdd_Ak_2": true,
+    "deg_Ak_11": true,
+    "sdd_Ak_11": true,
+    "deg_Ak_3": true,
+    "sdd_Ak_3": true,
+    "deg_Ak_21": true,
+    "sdd_Ak_21": true,
+    "deg_Ak_111": true,
+    "sdd_Ak_111": true,
+    "D1_positive": true,
+    "fams1": true,
+    "star1": true,
+    "star1_rejects_change": true
+   },
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "cert": "U7",
+   "m": 7,
+   "side": "U",
+   "sigma": -1,
+   "n0": 9,
+   "word_patterns": 1156,
+   "orbits_K0": 381,
+   "orbits_K1": 1519,
+   "blocks": {
+    "A0_0": {
+     "size": 9,
+     "features": 9,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 10,
+     "C_bits": 52,
+     "T_bits": 10
+    },
+    "A0_1": {
+     "size": 14,
+     "features": 14,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 10,
+     "C_bits": 51,
+     "T_bits": 10
+    },
+    "A0_2": {
+     "size": 7,
+     "features": 7,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 5,
+     "C_bits": 34,
+     "T_bits": 5
+    },
+    "A0_11": {
+     "size": 7,
+     "features": 7,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 5,
+     "C_bits": 34,
+     "T_bits": 6
+    },
+    "A0_3": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 2,
+     "coefficient_matrices": 5,
+     "C_bits": 35,
+     "T_bits": 1
+    },
+    "A0_21": {
+     "size": 2,
+     "features": 2,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 3,
+     "C_bits": 25,
+     "T_bits": 3
+    },
+    "A0_111": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 3,
+     "C_bits": 25,
+     "T_bits": 1
+    },
+    "Ak_0": {
+     "size": 22,
+     "features": 23,
+     "mode": "split",
+     "n_power": 0,
+     "coefficient_matrices": 15,
+     "C_bits": 65,
+     "T_bits": 15,
+     "n_power_without_split": 10
+    },
+    "Ak_1": {
+     "size": 28,
+     "features": 28,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 13,
+     "C_bits": 61,
+     "T_bits": 13
+    },
+    "Ak_2": {
+     "size": 10,
+     "features": 10,
+     "mode": "single",
+     "n_power": 1,
+     "coefficient_matrices": 10,
+     "C_bits": 48,
+     "T_bits": 8
+    },
+    "Ak_11": {
+     "size": 10,
+     "features": 10,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 5,
+     "C_bits": 34,
+     "T_bits": 7
+    },
+    "Ak_3": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 9,
+     "C_bits": 44,
+     "T_bits": 1
+    },
+    "Ak_21": {
+     "size": 2,
+     "features": 2,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 3,
+     "C_bits": 25,
+     "T_bits": 3
+    },
+    "Ak_111": {
+     "size": 1,
+     "features": 1,
+     "mode": "single",
+     "n_power": 0,
+     "coefficient_matrices": 3,
+     "C_bits": 25,
+     "T_bits": 1
+    }
+   },
+   "coefficient_matrices": 99,
+   "max_C_bits": 65,
+   "max_T_bits": 15,
+   "K_bits": 61,
+   "kernel_polynomials": [
+    381,
+    1519
+   ],
+   "mult_adds_sdd": 996648,
+   "checks": {
+    "ratio": true,
+    "Q_positive": true,
+    "words": true,
+    "words_reject_wrong_sign": true,
+    "deg_A0_0": true,
+    "sdd_A0_0": true,
+    "deg_A0_1": true,
+    "sdd_A0_1": true,
+    "deg_A0_2": true,
+    "sdd_A0_2": true,
+    "deg_A0_11": true,
+    "sdd_A0_11": true,
+    "deg_A0_3": true,
+    "sdd_A0_3": true,
+    "deg_A0_21": true,
+    "sdd_A0_21": true,
+    "deg_A0_111": true,
+    "sdd_A0_111": true,
+    "D0_positive": true,
+    "fams0": true,
+    "star0": true,
+    "star0_rejects_change": true,
+    "deg_Ak_0": true,
+    "sdd_Ak_0": true,
+    "kernel_Ak_0": true,
+    "deg_Ak_1": true,
+    "sdd_Ak_1": true,
+    "deg_Ak_2": true,
+    "sdd_Ak_2": true,
+    "deg_Ak_11": true,
+    "sdd_Ak_11": true,
+    "deg_Ak_3": true,
+    "sdd_Ak_3": true,
+    "deg_Ak_21": true,
+    "sdd_Ak_21": true,
+    "deg_Ak_111": true,
+    "sdd_Ak_111": true,
+    "D1_positive": true,
+    "fams1": true,
+    "star1": true,
+    "star1_rejects_change": true
+   },
+   "ok": true,
+   "seconds": 3.6
+  }
+ ],
+ "ok": true
+}

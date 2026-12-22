@@ -1,0 +1,21 @@
+{
+ "m": 8,
+ "n": 9,
+ "space": "Q^9 + Q^36",
+ "beta": "1/5",
+ "kappa": "13/24",
+ "e": "23/24",
+ "A_i": "I - beta(I-J/n) + beta n z_i z_i^T + kappa(1 z_i^T+z_i 1^T) + e(Pi E_i + E_i^T Pi), E_i e_l = e_{il}",
+ "unital": true,
+ "symmetric": true,
+ "psd_exact": [
+  true,
+  true
+ ],
+ "eigenvector_u": true,
+ "lambda_": "51659635008560823133/37755832762368000000",
+ "value": 1.3682557429921403,
+ "matches_recurrence": true,
+ "VIOLATES": true,
+ "seconds": 0.3
+}

@@ -1,0 +1,87 @@
+{
+ "phase": "step21_unified_paper_and_articles",
+ "status": "COMPLETE_WITH_CAVEATS",
+ "paper_checks": {
+  "script": "src/check_unified_paper.py",
+  "passed": true,
+  "checks": 173,
+  "failed": [],
+  "seconds": 6.2,
+  "negative_controls": "6 of 6 corrupted copies rejected",
+  "fillin_left": 0,
+  "author_placeholders": [
+   "author name",
+   "affiliation",
+   "email",
+   "public repository URL",
+   "commit hash",
+   "archive DOI"
+  ],
+  "latex_compiled": false,
+  "latex_note": "no pdflatex, xelatex, lualatex or tectonic installed; structure checked by script only"
+ },
+ "article_hygiene_warnings": [],
+ "article_hygiene_scope": {
+  "required_audit": {
+   "mod_name": "RechtRe7",
+   "passed": true,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "lint_warnings": [],
+   "articles_checked": [],
+   "note": "this run opens no article, so its empty list is vacuous"
+  },
+  "separate_check": {
+   "files": [
+    "articles/RechtRe_unified_zh.md",
+    "articles/RechtRe4.md",
+    "articles/RechtRe4_zh.md"
+   ],
+   "warnings": [],
+   "control_file_flagged": true
+  }
+ },
+ "frozen_lean_modules_untouched": true,
+ "frozen_evidence": {
+  "files_compared": 386,
+  "changed": 0,
+  "snapshot": "workspace/logs/step21_frozen_before.sha256",
+  "git_status_short_AutoMath": "?? AutoMath/WeakVarK2/",
+  "note": "the output is not empty: AutoMath/WeakVarK2 was already untracked before this step, since step 18 was never committed"
+ },
+ "verifiers_run_this_step": {
+  "exit_code_0": [
+   "m8_referee_r1_verify.py",
+   "m8_referee_r2_verify.py",
+   "s16_referee_verify.py",
+   "m5_n5_upper_cert.py verify",
+   "m6_referee_r2_verify.py",
+   "m7_referee_r2_verify.py",
+   "wv_verify_cert.py on 26 files",
+   "wv_verify_cutcert.py on 9 files",
+   "wv_k2_check_json.py 50 1",
+   "wv_k2_check_json.py 51 2",
+   "lake build"
+  ]
+ },
+ "corrections_made": [
+  "m = 4..7 two-sided thresholds and the lower bound for n0^- credited to earlier announcements, against the wording of the task",
+  "De Sa value at (8,9) corrected from 1.0063 to 1.0062",
+  "argument that m = 8 needs order 4 rewritten"
+ ],
+ "limits": [
+  "literature search by keyword only; the WebSearch tool was not permitted",
+  "m = 8, W_{5,5} <= I, (8,8), (8,9) and k = 2 for n <= 37 and n = 50, 51 are not formalized",
+  "author must confirm the disclosure paragraph"
+ ],
+ "sha256": {
+  "paper/recht_re_unified.tex": "99ddf6e0bcaf04bc794939114e007168c07a1557bff084efd2136aace4c3885f",
+  "paper/recht-re.bib": "3931fe58561202b6c467b5df9f23a56ab937e7f388b96f9aa22a2acf4d1fb30a",
+  "articles/RechtRe_unified_zh.md": "aa618ffb9f3cb56848c4c0fe8caaf8871732901ef0109ecc4afc541d3eb7cfbb",
+  "README.md": "9f1ffbc07fe3fcdcc7151647033ecc719fc3c2bd00910dd7156e496cf1b14aea",
+  "src/check_unified_paper.py": "7a52e0949f9dfa34b898b31b0efa985d36b9c70fcbd4d929a5521e2f55026028"
+ }
+}

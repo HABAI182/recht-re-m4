@@ -6,15 +6,21 @@
 \usepackage{booktabs,array,enumitem,microtype,xcolor}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
-% ---------- items the author must supply ----------
-\newcommand{\fillin}[1]{\textcolor{red}{\textbf{[#1]}}}
-\newcommand{\repoURL}{\fillin{public repository URL}}
-\newcommand{\repoCommit}{\fillin{commit hash}}
-\newcommand{\dataDOI}{\fillin{archive DOI}}
+% ====================================================================
+% PLACEHOLDERS TO BE SUPPLIED BY THE AUTHOR (the only ones in this file)
+% ====================================================================
+\newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\authorName}{\placeholder{author name}}
+\newcommand{\authorAffiliation}{\placeholder{affiliation}}
+\newcommand{\authorEmail}{\placeholder{email}}
+\newcommand{\repoURL}{\placeholder{public repository URL}}
+\newcommand{\repoCommit}{\placeholder{commit hash}}
+\newcommand{\dataDOI}{\placeholder{archive DOI}}
+% ====================================================================
 
-% ---------- m = 7 Lean status: change \mSevenLeanfalse to \mSevenLeantrue ----------
+% ---------- m = 7 Lean status (AutoMath/RechtRe7 is accepted by the kernel) ----------
 \newif\ifmSevenLean
-\mSevenLeanfalse
+\mSevenLeantrue
 \DeclareRobustCommand{\mSevenLeanStatus}{%
   \ifmSevenLean checked by the Lean~4 kernel%
   \else verified in exact rational arithmetic, with the Lean~4 formalization in progress\fi}
@@ -28,11 +34,11 @@
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ev}[2]{\langle #1\rangle_{#2}}
 \newcommand{\ff}[2]{(#1)_{#2}}
 \newcommand{\Ewo}{E_{\mathrm{wo}}}
 \newcommand{\Ewr}{E_{\mathrm{wr}}}
 \newcommand{\lmax}{\lambda_{\max}}
-\newcommand{\lmin}{\lambda_{\min}}
 \newcommand{\nlow}{n_0^{-}}
 \newcommand{\nup}{n_0^{+}}
 \DeclareMathOperator{\Tr}{Tr}
@@ -50,13 +56,13 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[Exact thresholds for the Recht--R\'e inequality]{Exact thresholds in the
+\title[Exact thresholds for the Recht--R\'e inequalities]{Exact thresholds in the
 Recht--R\'e noncommutative arithmetic--geometric mean inequality for products of
-at most seven matrices}
-\author{\fillin{author name}}
-\address{\fillin{affiliation}}
-\email{\fillin{email}}
-\date{December 2026}
+at most eight matrices, and the symmetrized inequality for products of two}
+\author{\authorName}
+\address{\authorAffiliation}
+\email{\authorEmail}
+\date{December 22, 2026}
 \subjclass[2020]{Primary 15A45, 47A63; Secondary 46L07, 68V20, 90C22}
 \keywords{noncommutative arithmetic--geometric mean inequality, sampling without
 replacement, noncommutative sums of squares, symmetry reduction, formal verification}
@@ -67,19 +73,20 @@ replacement, noncommutative sums of squares, symmetry reduction, formal verifica
 For positive semidefinite matrices $A_1,\dots,A_n$, Recht and R\'e conjectured that
 the average of $A_{i_1}\cdots A_{i_m}$ over distinct indices has operator norm at most
 $\lVert(\frac1n\sum_i A_i)^m\rVert$, and they stated a symmetrized analogue. Both
-statements are known to be false in general. We determine where the first inequality
-holds, in all matrix dimensions, for small $m$: for $m=4$ it holds for all $n\ge4$,
-for $m=5$ exactly when $n\ge6$, for $m=6$ exactly when $n\ge8$, and for $m=7$ exactly
-when $n\ge11$. For $m=6$ and $m=7$ the lower and upper operator bounds have different
-thresholds, namely $8$ and $7$ for $m=6$, and $11$ and $9$ for $m=7$. The positive
-results use $S_n$-symmetric noncommutative sum-of-squares certificates whose
-coefficients are rational functions of $n$, one for each sign, and they do not rely on
-any asymptotic theorem. A different choice of phase in a family of Zhong shows that the
-threshold exceeds $2m^2/\pi^2$ for every $m\ge5$. For the symmetrized inequality we give
-rational counterexamples with $(k,n)=(7,7)$, $(8,8)$ and $(8,9)$, and we prove the case
-$k=2$ for $3\le n\le28$. The results for $m=4,5,6$ and the $(7,7)$ counterexample are
-formalized in Lean~4 for the Euclidean operator norm of Mathlib; the result for $m=7$
-is \mSevenLeanStatus.
+statements are false in general. We determine where the first inequality holds, in all
+matrix dimensions, for $m\le8$: for $m=4$ it holds for all $n\ge4$, and for $m=5,6,7,8$
+exactly when $n\ge6$, $8$, $11$, $14$. The upper operator bound alone holds exactly when
+$n\ge5$, $7$, $9$, $11$. For $m\le7$ the two-sided thresholds have also been announced by
+other authors. We prove them again with symmetric sum-of-squares certificates that are
+uniform in $n$, use no asymptotic theorem, and are formalized in Lean~4 for the Euclidean
+operator norm of Mathlib. The thresholds for $m=8$ and the bound $n_0^+(5)=5$ are verified
+in exact rational arithmetic and are not formalized. An equivariant family with a
+two-row component shows that the upper bound fails for $m\ge7$ and
+$m\le n<3/(1-\cos(2\pi/m))$. For the symmetrized inequality we give rational
+counterexamples with $(k,n)=(7,7)$, $(8,8)$ and $(8,9)$. For $k=2$ we prove that it holds
+for $n\le37$ and fails for every $n\ge50$, and we find the order $n^{-3/2}$ of the
+associated extremal constant. The $(7,7)$ counterexample and the failure for $k=2$ and all
+$n\ge52$ are also formalized in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -118,8 +125,11 @@ $m=n=5$, and De Sa \cite{DeSa2020} gave structured counterexamples to both, incl
 $k=n=10$ for \eqref{eq:RR2}. In the other direction, \eqref{eq:RR1} is known for $m\le3$
 and all $n\ge m$ \cite{RechtRe2012,Zhang2018,LaiLim2020}; see also Israel, Krahmer and
 Ward \cite{IKW2016} for three matrices and a related inequality. Zhong \cite{Zhong2026}
-proved \eqref{eq:RR1} whenever $n\ge2\lceil m/2\rceil^2$. This leaves finitely many open
-values of $n$ for each fixed $m$, and we settle them for $m\le7$.
+proved \eqref{eq:RR1} whenever $n\ge2\lceil m/2\rceil^2$, and Eriksson \cite{ErikssonBool}
+announced the larger range $n\ge\csc^2(\pi/(2m))$. This leaves finitely many open values of
+$n$ for each fixed $m$. We settle them for $m\le8$. Much of the range $m\le7$ was settled
+independently by others in the second half of 2026; Section~\ref{sec:credit} lists who
+announced what, and what we add.
 
 \subsection{Two-sided form and thresholds}
 The matrix $W_{m,n}(A)$ is Hermitian, because reversing a product permutes the
@@ -137,6 +147,9 @@ $\nup(m)$ in the same way with the upper bound $W_{m,n}(A)\preceq I$, and put
 $n_0(m)=\max\{\nlow(m),\nup(m)\}$.
 \end{definition}
 
+A bound ``fails at $n$'' if it fails for some $d$. By Remark~\ref{rem:dim} it then fails
+for all larger $d$. We do not determine thresholds for a fixed small $d$.
+
 \subsection{Results on the first inequality}
 
 \begin{theorem}[$m=4$]\label{thm:m4}
@@ -144,8 +157,9 @@ Inequality \eqref{eq:RR1} holds for $m=4$, all $n\ge4$ and all $d\ge1$.
 \end{theorem}
 
 \begin{theorem}[$m=5$]\label{thm:m5}
-Inequality \eqref{eq:RR1} holds for $m=5$, all $n\ge6$ and all $d\ge1$. For $m=n=5$ it
-fails for every $d\ge2$.
+Let $m=5$. Inequality \eqref{eq:RR1} holds for all $n\ge6$ and $d\ge1$. For $n=5$ it fails
+for every $d\ge2$, because the lower bound in \eqref{eq:twosided} fails, while the upper
+bound holds for all $n\ge5$ and $d\ge1$. Hence $\nlow(5)=n_0(5)=6$ and $\nup(5)=5$.
 \end{theorem}
 
 \begin{theorem}[$m=6$]\label{thm:m6}
@@ -171,11 +185,27 @@ for $n=7$ and every $d\ge3$, and for $n=8$ and every $d\ge9$.
 Hence $\nlow(7)=n_0(7)=11$ and $\nup(7)=9$.
 \end{theorem}
 
-The positive parts of Theorems~\ref{thm:m4}--\ref{thm:m6} are checked by the Lean~4
-kernel. The positive parts of Theorem~\ref{thm:m7} are \mSevenLeanStatus. All lower-side
-counterexamples are proved by hand in the text.
+\begin{theorem}[$m=8$]\label{thm:m8}
+Let $m=8$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The lower bound in \eqref{eq:twosided}, and inequality \eqref{eq:RR1}, hold for
+all $n\ge14$ and $d\ge1$. They fail for $n=8,9,\dots,13$ and every $d\ge n$.
+\item The upper bound in \eqref{eq:twosided} holds for all $n\ge11$ and $d\ge1$. It fails
+for $n=8$ and every $d\ge3$, for $n=9$ and every $d\ge36$, and for $n=10$ and every
+$d\ge45$.
+\end{enumerate}
+Hence $\nlow(8)=n_0(8)=14$ and $\nup(8)=11$.
+\end{theorem}
 
-\begin{theorem}[finite-$m$ bound]\label{thm:finite}
+The proofs have different standards of verification, and we keep them apart throughout.
+Theorems~\ref{thm:m4}, \ref{thm:m6} and~\ref{thm:m7}, and the statements about
+\eqref{eq:RR1} in Theorem~\ref{thm:m5}, are \mSevenLeanStatus. The upper bound at $m=n=5$ and the
+positive part of Theorem~\ref{thm:m8} are computer-assisted: they rest on certificates that
+were checked in exact rational arithmetic, each by two separately written programs, and they
+are \emph{not} formalized. The counterexamples in Theorem~\ref{thm:m8} are proved in the
+text up to integer arithmetic.
+
+\begin{theorem}[lower side for general $m$]\label{thm:finite}
 Let $\ell\in\{1,2\}$, $m>2\ell$ and $n\ge\max\{m,3\}$, and suppose that
 \begin{equation}\label{eq:criterion}
   n<\frac1{1-\cos(\ell\pi/m)} .
@@ -189,9 +219,22 @@ $\rho=\frac{n}{n-1}\cos\frac{\ell\pi}m>1$. Consequently
 \end{equation}
 \end{theorem}
 
-The family of matrices in Theorem~\ref{thm:finite}, and the asymptotic constant
-$2/\pi^2$, are due to Zhong \cite[\S1.1]{Zhong2026}. What we change is the phase
-condition; see Section~\ref{sec:finite}.
+The family of matrices in Theorem~\ref{thm:finite} and the asymptotic constant $2/\pi^2$ are
+due to Zhong \cite[\S1.1]{Zhong2026}. The bound \eqref{eq:nlow} and the case $\ell=2$ were
+also announced by Eriksson \cite{ErikssonDeg67}; see Section~\ref{sec:finite}.
+
+\begin{theorem}[upper side for general $m$]\label{thm:upper}
+Let $m\ge7$ and $m\le n<\dfrac3{1-\cos(2\pi/m)}$. Then the upper bound in
+\eqref{eq:twosided} fails for every $d\ge\frac{n(n-1)}2$. Consequently
+\begin{equation}\label{eq:nup}
+  \nup(m)\ge\Big\lceil\frac3{1-\cos(2\pi/m)}\Big\rceil>\frac{3m^2}{2\pi^2}
+  \qquad\text{for every } m\ge7 .
+\end{equation}
+\end{theorem}
+
+Since $\frac3{1-\cos(2\pi/m)}=\frac32\csc^2(\pi/m)$, this is three times the bound
+$\frac12\csc^2(\pi/m)$ of \cite{ErikssonDeg67}, which corresponds to $\ell=2$ in
+\eqref{eq:criterion} and is nontrivial for $m\ge20$.
 
 \subsection{Results on the symmetrized inequality}
 
@@ -201,95 +244,137 @@ for $(k,n)=(7,7)$ and every $d\ge7$, for $(8,8)$ and every $d\ge8$, and for $(8,
 every $d\ge9$.
 \end{theorem}
 
-\begin{theorem}\label{thm:k2}
-Inequality \eqref{eq:RR2} holds for $k=2$, every $3\le n\le28$ and every $d\ge1$.
+\begin{theorem}[products of two matrices]\label{thm:k2}
+Let $k=2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Inequality \eqref{eq:RR2} holds for every $2\le n\le37$ and every $d\ge1$.
+\item It fails for every $n\ge50$: for $n=50,51$ and every $d\ge50$, and for $n\ge52$ and
+every $d\ge n-1$.
+\item It also fails for matrices of rank one, for example at $n=2056$ and $d=257$.
+\end{enumerate}
 \end{theorem}
 
-The $(7,7)$ case of Theorem~\ref{thm:wv} is checked by the Lean~4 kernel. The cases
-$(8,8)$ and $(8,9)$, and Theorem~\ref{thm:k2}, are verified in exact rational arithmetic
-and are not formalized. The case $k=n=2$ is due to Recht and R\'e \cite{RechtRe2012}.
+We do not know what happens for $38\le n\le49$.
+
+\begin{theorem}[rate]\label{thm:rate}
+For positive semidefinite $B_1,\dots,B_n$ of any size let $T=\sum_{a,b}B_bB_a^2B_b$ and
+$V=\sum_{a\ne b}B_bB_a^2B_b$, and let $\rho_n$ be the supremum of $\lmax(V)/\lmax(T)$ over
+all tuples with $T\ne0$. Then
+\[
+  \frac2{n(\sqrt n+1)}\le1-\rho_n\quad(n\ge1),\qquad\qquad
+  1-\rho_n\le516\,n^{-3/2}\quad(n\ge8).
+\]
+\end{theorem}
+
+Inequality \eqref{eq:RR2} for $k=2$ says that $1-\rho_n\ge\frac1n$. Theorem~\ref{thm:rate}
+shows that the true order of $1-\rho_n$ is $n^{-3/2}$. The norm of $\Ewo^{(2)}$ can still
+exceed that of $\Ewr^{(2)}$ by a factor of at most $\frac n{n-1}$, since $\rho_n\le1$.
+
+The $(7,7)$ case of Theorem~\ref{thm:wv}, and Theorem~\ref{thm:k2}(b) for all $n\ge52$, are
+checked by the Lean~4 kernel. The cases $(8,8)$ and $(8,9)$, the certificates behind
+Theorem~\ref{thm:k2}(a), and the examples at $n=50,51$ are verified in exact rational
+arithmetic and are not formalized. Theorem~\ref{thm:rate} and Theorem~\ref{thm:k2}(c) are
+proved in the text. The case $k=n=2$ is due to Recht and R\'e \cite{RechtRe2012}.
 
 \subsection{Phase diagram}
-Table~\ref{tab:phase} collects what is known for $m\le8$.
+Table~\ref{tab:phase} collects the thresholds for $m\le8$.
 
 \begin{table}[ht]
 \centering\small
-\caption{Thresholds for the first inequality. ``Lower'' and ``upper'' list the $n\ge m$
-at which each bound in \eqref{eq:twosided} is known to fail in some dimension. The last
-column is the range covered by \cite[Thm.~1.2]{Zhong2026}.}\label{tab:phase}
-\begin{tabular}{@{}cccccll@{}}
+\caption{Thresholds for the first inequality. ``Lower'' and ``upper'' list all $n\ge m$ at
+which each bound in \eqref{eq:twosided} fails in some dimension. The last two columns give
+the ranges in which \eqref{eq:RR1} follows from \cite[Thm.~1.2]{Zhong2026} and from the
+announcement \cite{ErikssonBool}.}\label{tab:phase}
+\begin{tabular}{@{}cccccllll@{}}
 \toprule
-$m$ & $\nlow(m)$ & $\nup(m)$ & $n_0(m)$ & lower fails & upper fails & \cite{Zhong2026}\\
+$m$ & $\nlow(m)$ & $\nup(m)$ & $n_0(m)$ & lower fails & upper fails & status &
+\cite{Zhong2026} & \cite{ErikssonBool}\\
 \midrule
-$1$ & $1$ & $1$ & $1$ & none & none & $n\ge2$\\
-$2$ & $2$ & $2$ & $2$ & none & none & $n\ge2$\\
-$3$ & $3$ & $3$ & $3$ & none & none & $n\ge8$\\
-$4$ & $4$ & $4$ & $4$ & none & none & $n\ge8$\\
-$5$ & $6$ & $5$ or $6$ & $6$ & $5$ & none known & $n\ge18$\\
-$6$ & $8$ & $7$ & $8$ & $6,7$ & $6$ & $n\ge18$\\
-$7$ & $11$ & $9$ & $11$ & $7,8,9,10$ & $7,8$ & $n\ge32$\\
-$8$ & $\in[14,32]$ & $\in[9,32]$ & $\in[14,32]$ & $8,\dots,13$ & $8$ & $n\ge32$\\
+$1$ & $1$ & $1$ & $1$ & none & none & classical & $n\ge2$ & \\
+$2$ & $2$ & $2$ & $2$ & none & none & \cite{LaiLim2020} & $n\ge2$ & $n\ge2$\\
+$3$ & $3$ & $3$ & $3$ & none & none & \cite{LaiLim2020} & $n\ge8$ & $n\ge4$\\
+$4$ & $4$ & $4$ & $4$ & none & none & Lean & $n\ge8$ & $n\ge7$\\
+$5$ & $6$ & $5$ & $6$ & $5$ & none & Lean; $\nup(5)$ exact $\Q$ & $n\ge18$ & $n\ge11$\\
+$6$ & $8$ & $7$ & $8$ & $6,7$ & $6$ & Lean & $n\ge18$ & $n\ge15$\\
+$7$ & $11$ & $9$ & $11$ & $7,\dots,10$ & $7,8$ & \mSevenLeanShort & $n\ge32$ & $n\ge21$\\
+$8$ & $14$ & $11$ & $14$ & $8,\dots,13$ & $8,9,10$ & exact $\Q$ & $n\ge32$ & $n\ge27$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For $m=5$ our certificates cover $n\ge6$. The repository \cite{ErikssonM45} also claims
-the upper bound at $m=n=5$, which would give $\nup(5)=5$. The row $m=8$ combines
-Theorem~\ref{thm:finite}, Lemma~\ref{lem:padding} and \cite{Zhong2026}.
+For $m=5$ the validity for $n\ge6$ is in Lean, and the upper bound at $n=5$ is an exact
+rational certificate (Proposition~\ref{prop:55upper}).
 
 \subsection{Relation to prior and concurrent work}\label{sec:credit}
-Several results below were announced by others before or at about the same time as this
-work. Table~\ref{tab:credit} records what we rely on, what overlaps, and what is new to
-our knowledge. The literature search was last updated on December~22, 2026.
+Many of the statements for $m\le7$ were announced by others before this paper was finished.
+Table~\ref{tab:credit} records what overlaps and what is new to our knowledge as of
+December~22, 2026. On that day we searched arXiv, Zenodo, GitHub and the AIRR.SCIENCE
+archive by keyword and read the sources cited here. This was not an exhaustive literature
+search. Except where stated, we have not audited the software records and repositories in
+the table, and several of them describe themselves as unrefereed.
 
 \begin{table}[ht]
 \centering\footnotesize
-\caption{Prior work, concurrent claims, and the contribution of this paper. We have not
-audited the repositories \cite{ErikssonM45,ErikssonM6}.}\label{tab:credit}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}
-                 >{\raggedright\arraybackslash}p{0.44\textwidth}
+\caption{Prior work, concurrent claims, and the contribution of this
+paper.}\label{tab:credit}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}
+                 >{\raggedright\arraybackslash}p{0.48\textwidth}
                  >{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
 \toprule
 Statement & Prior or concurrent work & This paper\\
 \midrule
-$m\le3$ & Recht--R\'e \cite{RechtRe2012}, Israel--Krahmer--Ward \cite{IKW2016},
-Zhang \cite{Zhang2018}, Lai--Lim \cite{LaiLim2020} & background\\
+$m\le3$ & Recht--R\'e \cite{RechtRe2012}, Israel--Krahmer--Ward \cite{IKW2016} (norms inside
+the sums), Zhang \cite{Zhang2018}, Lai--Lim \cite{LaiLim2020} & background\\
 \addlinespace
-$m=4$ & Zhong: $n\ge7$ by \cite[Thm.~3.5]{Zhong2026} and $n\ge8$ by
-\cite[Thm.~1.2]{Zhong2026}. Eriksson \cite{ErikssonM45,ErikssonAIRR}: all $n\ge4$
-claimed, with positivity checks in core Lean &
-independent proof with one certificate per sign; formalization for Mathlib's operator
-norm\\
+$m=4$ & Zhong: $n\ge7$ by \cite[Thm.~3.5]{Zhong2026}, $n\ge8$ by
+\cite[Thm.~1.2]{Zhong2026}. All $n\ge4$: anonymous \cite{AnonLow2026} (July 2026), de Vries
+\cite{deVries2026}, Eriksson \cite{ErikssonM45,ErikssonAIRR} &
+another proof, uniform in $n$; formalization for Mathlib's operator norm\\
 \addlinespace
-$m=5$ & Lai--Lim: failure at $n=5$. Zhong: $n\ge18$. Eriksson
-\cite{ErikssonM45,ErikssonAIRR}: valid iff $n\ge6$ claimed &
-independent proof; a $2\times2$ witness at $n=5$; formalization as above\\
+$m=5$ & Lai--Lim, De Sa: failure at $n=5$. Jones \cite{Jones2026}: $2\times2$ complex failure
+at $n=5$, formalized for Mathlib's operator norm. Validity for $n\ge6$, and the upper bound
+for $n\ge5$: \cite{AnonLow2026,ErikssonM45,ErikssonAIRR} &
+another proof; a further $2\times2$ witness; formalization of the full range $n\ge6$\\
 \addlinespace
-$m=6$, upper & Zhong: $n\ge18$. Eriksson \cite{ErikssonM6}: failure at $n=6$ with value
-$\frac{81}{80}$, and validity for $n\ge7$ credited there to a companion paper &
-independent proof for $n\ge7$; formalization as above\\
+$m=6$ & Validity when $7\mid n$ (upper) or $8\mid n$ (lower): \cite{AnonLow2026}. Two-sided
+threshold $8$ and upper validity for $n\ge7$: Eriksson \cite{ErikssonDeg67}. Upper failure at
+$n=6$ with value $\frac{81}{80}$: Eriksson \cite{ErikssonM6} &
+certificates uniform in $n$ that do not use \cite{Zhong2026}; formalization as above\\
 \addlinespace
-$m=6$, lower & Zhong: $n\ge18$ & failure at $n=7$ and validity for $n\ge8$, new to our
-knowledge\\
+$m=7$ & Two-sided threshold $11$ and upper validity for $n\ge9$: Eriksson
+\cite{ErikssonDeg67}. Upper failure at $n=7$ with value $\frac{437}{360}$: Eriksson
+\cite{ErikssonM6}, where $n=8$ is stated as open &
+upper failure at $n=8$, new to our knowledge, so that $\nup(7)=9$; uniform certificates;
+formalization\\
 \addlinespace
-$m=7$, upper & Zhong: $n\ge32$. The repository \cite{ErikssonM6} lists the witness
-$\frac{437}{360}$ at $n=7$ and states, without a source, that validity for $n\ge9$ was
-proved earlier & certificate for $n\ge9$; failure at $n=8$, new to our knowledge\\
+$m=8$ & Validity for $n\ge32$ \cite{Zhong2026} and $n\ge27$ \cite{ErikssonBool}. Lower failure
+for $n\le13$ follows from \cite{ErikssonDeg67}; upper failure at $n=8$: \cite{ErikssonM6} &
+validity for all $n\ge14$ (lower) and $n\ge11$ (upper), and upper failure at $n=9,10$, new to
+our knowledge\\
 \addlinespace
-$m=7$, lower & Zhong: $n\ge32$, and failures from \cite[\S1.1]{Zhong2026} and
-\cite{DeSa2020} & failure at $n=10$ and validity for $n\ge11$, new to our knowledge\\
+upper bound at $n=m\ge6$ & Eriksson \cite{ErikssonM6}: identity padding, and further diagonal
+witnesses for $m\le20$ & proof included for completeness\\
 \addlinespace
-upper bound at $n=m\ge6$ & Eriksson \cite{ErikssonM6}: identity padding, and further
-diagonal witnesses for $m\le20$ & proof included for completeness\\
+large $m$, lower & De Sa \cite{DeSa2020}; Zhong \cite[\S1.1]{Zhong2026}: equivariant family and
+constant $2/\pi^2$; Eriksson \cite{ErikssonDeg67}: \eqref{eq:nlow} for all $m\ge5$ &
+another proof; larger failures at $m=9,10$\\
 \addlinespace
-large $m$ & De Sa \cite{DeSa2020}; Zhong \cite[\S1.1]{Zhong2026}: equivariant family and
-constant $2/\pi^2$ & sharper phase condition, giving \eqref{eq:nlow} for all $m\ge5$\\
+large $m$, upper & Eriksson \cite{ErikssonDeg67}: failure for $m\ge20$ and
+$n<\frac12\csc^2(\pi/m)$; off-diagonal examples for $13\le m\le20$ in \cite{ErikssonM6} &
+failure for $m\ge7$ and $n<\frac32\csc^2(\pi/m)$, new to our knowledge\\
 \addlinespace
-symmetrized & Recht--R\'e: $k=n=2$. De Sa \cite{DeSa2020}: failure at $(10,10)$ &
-failures at $(7,7)$, $(8,8)$, $(8,9)$; validity for $k=2$, $3\le n\le28$\\
+symmetrized & Recht--R\'e: $k=n=2$. De Sa \cite{DeSa2020}: failure at $(10,10)$.
+Albar--Junge--Zhao \cite{AJZ2018}: failure of the version in the operator order for $k=3$,
+$n\ge3$, and validity with constants close to $1$ under $\sum_iA_i^*A_i=nI$ &
+failures at $(7,7)$, $(8,8)$, $(8,9)$; for $k=2$, validity for $3\le n\le37$, failure for
+$n\ge50$, and the rate, new to our knowledge\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+The certificates in \cite{ErikssonDeg67} treat each $n$ below Zhong's range separately and use
+\cite[Thm.~1.2]{Zhong2026} beyond it. Ours are single families of identities in $n$, so
+\cite{Zhong2026} is not used. Our certificates were computed independently of those files.
 
 Two further papers concern related but different statements. Liu \cite{Liu2026} studies the
 \emph{expected-norm} inequality, in which the norm is taken before averaging. The
@@ -298,11 +383,11 @@ Theorem~\ref{thm:m6}. Zhao \cite{Zhao2026} disproves a four-matrix operator-norm
 that Zhang had proposed as a sufficient condition for $m=4$. This closes one route to
 Theorem~\ref{thm:m4} without affecting its truth.
 
-The Lean code in \cite{ErikssonM45} is described there as core Lean without Mathlib, and it
-checks positivity of integer polynomials that occur in the certificates. The code in
-\cite{ErikssonM6} is likewise described as independent of Mathlib. Our formal statements
-are instead about complex matrices, positive semidefiniteness and the operator norm as
-defined in Mathlib; see Section~\ref{sec:lean}.
+The Lean code in \cite{ErikssonM45,ErikssonM6} is described there as core Lean without Mathlib,
+and it checks integer and polynomial identities that occur in the certificates and examples.
+Jones \cite{Jones2026} formalizes the failure at $m=n=5$ with Mathlib's matrices and Euclidean
+operator norm. Our formal statements use the same definitions from Mathlib and cover both the
+positive results and the failures; see Section~\ref{sec:lean}.
 
 %======================================================================
 \section{Setup, homogenization and the operator norm}\label{sec:setup}
@@ -399,7 +484,8 @@ If a certificate exists, then $I-\varepsilon W_{m,n}(A)\succeq0$ whenever
 $A_0,\dots,A_n\succeq0$. Indeed, factoring $K=\sum_t\xi_t\xi_t^{T}$ turns every sum in
 \eqref{eq:cert} into $\sum_tf_t^*A_kf_t$ with $f_t=\sum_\omega\xi_t(\omega)A_\omega$. The
 sign $\varepsilon=+$ gives the upper bound and $\varepsilon=-$ the lower bound. The
-right-hand side has degree at most $2r+1$. We use $r=2$ for $m=4,5$ and $r=3$ for $m=6,7$.
+right-hand side has degree at most $2r+1$. We use $r=2$ for $m=4,5$, $r=3$ for $m=6,7$, and $r=4$ with
+a smaller index set for $m=8$ (Section~\ref{sec:P0}).
 
 \begin{remark}[no gain from squares of the next degree]\label{rem:L8}
 Let $m\le2r+1$. Adding unweighted squares $f^*f$ with $\deg f=r+1$ to \eqref{eq:cert} does
@@ -656,6 +742,24 @@ $-\frac{499392}{1875000}\cdot\frac{1092}{289}=-\frac{1728\cdot1092}{1875000}
 =-\frac{78624}{78125}$, and $78624>78125$. Remark~\ref{rem:dim} gives all $d\ge2$.
 \end{proof}
 
+\subsection{The upper bound at \texorpdfstring{$m=n=5$}{m=n=5}}
+
+\begin{proposition}\label{prop:55upper}
+We have $W_{5,5}(A)\preceq I$ whenever $A_i\succeq0$ and $\sum_{i=1}^5A_i\preceq5I$.
+\end{proposition}
+\begin{proof}
+The ancillary files contain a certificate \eqref{eq:cert} of order $2$ for $m=n=5$ and
+$\varepsilon=+$. Its isotypic blocks have sizes $4,4,1,1$ for $K_0$ and $8,6,1,1$ for
+$K_1^{(k)}$, which makes $81$ Gram entries, all rational. The identity holds with zero residual on
+the $51$ classes of patterns of length at most $5$ up to reversal. The block of size $8$ has the
+forced kernel of Section~\ref{sec:kernel}. After that kernel is split off, exact $LDL^{T}$
+factorizations of all blocks have positive pivots. Both statements were checked in exact rational
+arithmetic by two separately written programs.
+\end{proof}
+
+With Theorem~\ref{thm:m5} for $n\ge6$ this gives $\nup(5)=5$. Proposition~\ref{prop:55upper} is not
+part of the Lean development.
+
 %======================================================================
 \section{Products of six and seven matrices}\label{sec:m67}
 %======================================================================
@@ -733,6 +837,109 @@ $-\frac{235}{216}$ at $(6,7)$, and $-\frac{337}{216}$, $-\frac{64}{49}$, $-\frac
 $(7,7)$, $(7,8)$, $(7,9)$. At $(7,10)$ they give only $-\frac{664}{729}$, so $\beta>0$ is needed
 there.
 
+\subsection{An equivariant family with a two-row component}\label{sec:family2}
+The family \eqref{eq:family} uses only the trivial and the standard representation of $S_n$. For
+the upper bound we add a copy of $S^{(n-2,2)}$. Let $n\ge4$, and let $\R^{\binom n2}$ have the
+orthonormal basis $e_{il}=e_{li}$ indexed by the two-element subsets of $[n]$. Put
+$\sigma_i=\sum_{l\ne i}e_{il}$ and
+\[
+  S=\{x:\ip{\sigma_i}{x}=0\text{ for all }i\},\qquad
+  w_{il}=e_{il}-\frac1{n-2}(\sigma_i+\sigma_l)
+     +\frac{1}{(n-1)(n-2)}\sum_{j}\sigma_j .
+\]
+The space $S$ has dimension $\frac{n(n-3)}2$. Since $\ip{\sigma_i}{\sigma_i}=n-1$ and
+$\ip{\sigma_i}{\sigma_j}=1$ for $i\ne j$, one computes $\ip{\sigma_j}{w_{il}}=0$ for all $j$. So
+$w_{il}$ is the orthogonal projection of $e_{il}$ to $S$, and
+\begin{equation}\label{eq:wgram}
+ \ip{w_{il}}{w_{jk}}=\frac{n-3}{n-1},\qquad -\frac{n-3}{(n-1)(n-2)},\qquad \frac2{(n-1)(n-2)}
+\end{equation}
+according to whether $\{i,l\}$ and $\{j,k\}$ have two, one or no common elements. Let
+$T_i:\R^n\to S$ be the linear map with $T_ie_l=w_{il}$ for $l\ne i$ and $T_ie_i=0$. For real
+$\beta,\kappa,\varepsilon$ let $A_i(\beta,\kappa)$ be the matrix \eqref{eq:family} and define on
+$\R^n\oplus S$
+\begin{equation}\label{eq:family2}
+  A_i=\begin{pmatrix}A_i(\beta,\kappa)&\varepsilon T_i^{T}\\ \varepsilon T_i&I_S\end{pmatrix},
+  \qquad 1\le i\le n .
+\end{equation}
+The dimension is $n+\frac{n(n-3)}2=\frac{n(n-1)}2$. If one replaces $S$ by all of
+$\R^{\binom n2}$ in \eqref{eq:family2}, each $A_i$ becomes the direct sum of the old one and an
+identity matrix, and it is rational when $\beta,\kappa,\varepsilon$ are.
+
+\begin{lemma}\label{lem:family2psd}
+We have $\sum_iA_i=nI$. If $-\frac1{n-2}\le\beta\le1$, $(n-1)\kappa^2\le1+\beta(n-2)$ and
+$(n-3)\varepsilon^2\le(n-2)(1-\beta)$, then every $A_i$ is positive semidefinite.
+\end{lemma}
+\begin{proof}
+For fixed $l$ we have $\sum_iT_ie_l=\sum_{i\ne l}w_{il}$, the projection of $\sigma_l$ to $S$, which
+is $0$. With Lemma~\ref{lem:familypsd} this gives the sum. By \eqref{eq:wgram}, for $l,k\ne i$,
+\[
+ \ip{T_ie_l}{T_ie_k}=\frac{n-3}{n-2}\Big(\delta_{lk}-\frac1{n-1}\Big),
+\]
+so $T_i^{T}T_i=\frac{n-3}{n-2}R_i$, where $R_i$ is the orthogonal projection onto the complement of
+$\spn\{\one,z_i\}$ in $\R^n$. Hence $A_i$ leaves $\spn\{\one,z_i\}$ invariant, where it is the
+$2\times2$ matrix in the proof of Lemma~\ref{lem:familypsd}. On the orthogonal complement it is
+$\left(\begin{smallmatrix}(1-\beta)R_i&\varepsilon T_i^{T}\\ \varepsilon T_i&I_S\end{smallmatrix}\right)$,
+whose Schur complement with respect to $I_S$ is
+$\big(1-\beta-\varepsilon^2\frac{n-3}{n-2}\big)R_i\succeq0$.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer2}
+Put $\mu^2=\frac{2n\varepsilon^2}{(n-1)(n-2)}$ and define $(c_0,s_0,t_0)=(1,0,0)$ and
+\begin{equation}\label{eq:rec2}
+ c_{j+1}=c_j-\kappa^2s_j,\qquad s_{j+1}=c_j+(1-2\beta)s_j-\mu^2t_j,\qquad t_{j+1}=s_j+t_j .
+\end{equation}
+Then $W_{m,n}(A)\one=c_m\one$ for the family \eqref{eq:family2} and $m\le n$.
+\end{lemma}
+\begin{proof}
+Let $L\subset[n]$, $i\notin L$, and let
+$x=c\one+\sum_{l\in L}b_lz_l+\sum_{\{l,k\}\subset L}g_{lk}w_{lk}$ with $b=\sum b_l$ and
+$g=\sum g_{lk}$. We have $T_i\one=\sum_{l\ne i}w_{il}=0$, hence $T_iz_l=w_{il}$ for $l\in L$. For
+$l,k\ne i$ and $j\ne i$, \eqref{eq:wgram} gives the entries $\ip{w_{ij}}{w_{lk}}$ of $T_i^{T}w_{lk}$,
+and therefore
+\[
+  T_i^{T}w_{lk}=-\frac1{n-2}\Big(z_l+z_k+\frac2{n-1}z_i\Big).
+\]
+With the formula for $A_i(\beta,\kappa)x$ in the proof of Lemma~\ref{lem:transfer}, $A_ix$ has the
+same form with $L\cup\{i\}$ in place of $L$ and
+\[
+  c'=c-\frac\kappa nb,\qquad b'=\kappa nc+(1-2\beta)b-\frac{2n\varepsilon}{(n-1)(n-2)}g,\qquad
+  g'=g+\varepsilon b .
+\]
+By induction $b=\kappa ns_j$ and $g=\kappa n\varepsilon t_j$ after $j$ steps, with $s_j,t_j$ as in
+\eqref{eq:rec2}. So $\frac1n\one^{T}A_{\omega_1}\cdots A_{\omega_m}\one=c_m$ for every injective word.
+Finally, $W_{m,n}(A)$ commutes with $S_n$, and the invariant vectors in $\R^n\oplus S$ are the
+multiples of $\one$, since an invariant vector in $S$ is constant on pairs and orthogonal to
+$\sigma_1$.
+\end{proof}
+
+For $\varepsilon=0$ this is Lemma~\ref{lem:transfer}. We call the parameters \emph{saturated} if
+$(n-1)\kappa^2=1+\beta(n-2)$ and $(n-3)\varepsilon^2=(n-2)(1-\beta)$; then
+$\mu^2=\frac{2n(1-\beta)}{(n-1)(n-3)}$. Table~\ref{tab:upper} lists values of $c_m$ greater than $1$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Witnesses against the upper bound: $W_{m,n}(A)\one=c_m\one$ with $c_m>1$ for the family
+\eqref{eq:family2}, in dimension $\frac{n(n-1)}2$. The first seven rows are saturated. In the last
+three rows $\kappa$ and $\varepsilon$ are rational.}\label{tab:upper}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$(m,n)$ & $\beta$ & $\kappa^2$ & $\varepsilon^2$ & $c_m$ & decimal\\
+\midrule
+$(6,6)$ & $1/5$ & $9/25$ & $16/15$ & $19216/15625$ & $1.2298$\\
+$(7,7)$ & $1/5$ & $1/3$ & $1$ & $15332/9375$ & $1.6354$\\
+$(7,8)$ & $1/5$ & $11/35$ & $24/25$ & $122432/109375$ & $1.1194$\\
+$(8,8)$ & $1/5$ & $11/35$ & $24/25$ & $138944/78125$ & $1.7785$\\
+$(8,9)$ & $0$ & $1/8$ & $7/6$ & $65/64$ & $1.0156$\\
+$(8,9)$ & $1/5$ & $3/10$ & $14/15$ & $222973/156250$ & $1.4270$\\
+$(8,10)$ & $1/5$ & $13/45$ & $32/35$ & $30926416/26796875$ & $1.1541$\\
+\addlinespace
+$(8,8)$ & $1/8$ & $(1/2)^2$ & $(61/60)^2$ & $3240812423675807/1728324864000000$ & $1.8751$\\
+$(8,9)$ & $7/40$ & $(21/40)^2$ & $(39/40)^2$ & $4150452172715221/2936012800000000$ & $1.4136$\\
+$(8,10)$ & $1/5$ & $(8/15)^2$ & $(19/20)^2$ & $1463134094101/1312200000000$ & $1.1150$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{The octahedral examples}\label{sec:octa}
 Let $\pm x,\pm y,\pm z$ be the vertices of the regular octahedron on the Bloch sphere, and for a
 vertex $v$ let $P_v\in M_2(\C)$ be the corresponding rank-one projection. Explicitly, the matrices
@@ -773,7 +980,9 @@ $\frac12\cdot192\cdot(-\frac18)I_2=-12I_2$ for $P$ and $\frac13\cdot192\cdot\fra
 $Q$. Multiplying by $2^6/720$ and $3^6/720$ gives $-\frac{16}{15}$ and $\frac{81}{80}$.
 \end{proof}
 
-The value $\frac{81}{80}$ and the underlying configuration also appear in \cite{ErikssonM6}.
+The value $\frac{81}{80}$ and the underlying configuration also appear in \cite{ErikssonM6}. By
+Table~\ref{tab:upper} the upper bound also fails at $(6,6)$ in dimension $15$ with the larger value
+$\frac{19216}{15625}$.
 
 \subsection{Identity padding}
 
@@ -831,10 +1040,16 @@ $c_6=-\frac{294151}{296352}\approx-0.99257$.
 
 \begin{proof}
 \emph{Failures.} The lower bound fails at $n=7,8,9,10$ for $d\ge n$ by Table~\ref{tab:lower}. The
-upper bound fails at $n=7$ for $d\ge3$ by Lemma~\ref{lem:padding}. At $n=8$ the ancillary files
-contain eight rational positive semidefinite $9\times9$ matrices with $\sum_jA_j\preceq8I$ and a
-rational vector whose Rayleigh quotient for $W_{7,8}(A)$ is at least $1.039877$ (\fillin{insert the
-matrices or their generating parameters}).
+upper bound fails at $n=7$ for $d\ge3$ by Lemma~\ref{lem:padding}. At $n=8$ it fails for $d\ge9$: the
+ancillary files contain eight positive definite integer matrices $\widehat A_1,\dots,\widehat A_8$ of
+size $9$ with $\sum_j\widehat A_j=2400I$. For $A_j=\frac1{300}\widehat A_j$ we have $\sum_jA_j=8I$, and
+the first diagonal entry of $W_{7,8}(A)$ is
+\[
+  \frac{744640688957861019013}{734832000000000000000}\approx1.01335 .
+\]
+These matrices are part of the Lean development. A second, explicit example with a larger
+violation is the member of \eqref{eq:family2} with $n=8$ and $\beta=\frac15$ in Table~\ref{tab:upper}.
+It has dimension $28$ and gives $\frac{122432}{109375}\approx1.1194$.
 
 \emph{Validity.} There are certificates of order $3$ for the lower bound with $n\ge11$ and for the
 upper bound with $n\ge9$. They use the same blocks, the same frame identities and the same
@@ -843,14 +1058,106 @@ follows as in Section~\ref{sec:proof6}. These certificates are \mSevenLeanStatus
 \end{proof}
 
 No part of the proofs of Theorems~\ref{thm:m4}--\ref{thm:m7} uses the general theorem of
-\cite{Zhong2026}. In particular, the ranges $18\le n$ for $m=6$ and $32\le n$ for $m=7$ are covered
+\cite{Zhong2026}. In particular, the ranges $n\ge18$ for $m=6$ and $n\ge32$ for $m=7$ are covered
 again, by a different method.
 
 %======================================================================
-\section{Lower bounds for the threshold at finite \texorpdfstring{$m$}{m}}\label{sec:finite}
+\section{Products of eight matrices}\label{sec:m8}
 %======================================================================
 
-\subsection{The phase condition}
+\subsection{Counterexamples}
+Table~\ref{tab:lower8} lists members of the family \eqref{eq:family} for $m=8$. They are rational
+$n\times n$ matrices that satisfy the hypotheses of Lemma~\ref{lem:familypsd}, and the values
+follow from \eqref{eq:rec} by integer arithmetic.
+
+\begin{table}[ht]
+\centering\small
+\caption{Rational witnesses against the lower bound for $m=8$:
+$W_{8,n}(A)\one=c_8\one$ with $c_8<-1$.}\label{tab:lower8}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$(m,n)$ & $\beta$ & $\kappa$ & $c_8$ & decimal\\
+\midrule
+$(8,8)$ & $0$ & $377/1000$ & $-1645549008420832951725119\cdot10^{-24}$ & $-1.6455$\\
+$(8,9)$ & $0$ & $353/1000$ & $-1456068614166529924899839\cdot10^{-24}$ & $-1.4561$\\
+$(8,10)$ & $1/40$ & $73/200$ & $-3317965843729037319/2560000000000000000$ & $-1.2961$\\
+$(8,11)$ & $1/40$ & $7/20$ & $-30391674417/25600000000$ & $-1.1872$\\
+$(8,12)$ & $1/20$ & $369/1000$ & $-1097366224484700937697759\cdot10^{-24}$ & $-1.0974$\\
+$(8,13)$ & $1/20$ & $359/1000$ & $-1034824492725962075570079\cdot10^{-24}$ & $-1.0348$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the upper bound, the failure at $n=8$ and $d\ge3$ is Lemma~\ref{lem:padding}. The failures at
+$n=9$, $d\ge36$ and at $n=10$, $d\ge45$ are given by Lemmas~\ref{lem:family2psd}
+and~\ref{lem:transfer2} and Table~\ref{tab:upper}.
+
+\subsection{Certificates on words without repeated letters}\label{sec:P0}
+For $m=8$ a certificate \eqref{eq:cert} must have order at least $4$, because at order $3$ its
+right-hand side has degree at most $7$. Adding unweighted squares $f^*f$ with $\deg f=4$ at order $3$
+does not help: as in Remark~\ref{rem:L8}, the coefficients of the words $A_\omega^*A_\omega$ with
+$|\omega|=4$ are zero in $W_{8,n}$, so the leading parts of all $f$ vanish, and no term of degree $8$
+remains. On all words
+of length at most $4$ the largest isotypic block has size $127$. We restrict the index set to
+\[
+  P_0=\{\text{words of length at most }4\text{ without repeated letters}\},
+\]
+which reduces the largest block to size $30$. The restricted certificate has $282$ entries of $K_0$
+and $1513$ entries of $K_1^{(k)}$ up to relabeling and transposition, $1795$ in total. The blocks
+belong to the twelve partitions $\mu$ with $|\mu|\le4$ in \eqref{eq:blocks8}, where the two rows
+list the block sizes for $K_0$ and $K_1^{(k)}$.
+\begin{equation}\label{eq:blocks8}
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|cccccccccccc}
+\mu&\emptyset&1&2&1^2&3&21&1^3&4&31&2^2&21^2&1^4\\ \hline
+K_0&5&10&10&10&5&10&5&1&3&2&3&1\\
+K_1^{(k)}&15&30&25&25&9&18&9&1&3&2&3&1
+\end{array}
+\end{equation}
+
+\begin{proof}[Proof of the positive part of Theorem~\ref{thm:m8}]
+We scale the matrices so that $\sum_iA_i\preceq I$ and $A_0=I-\sum_iA_i$. For each sign there is a
+certificate of order $4$ supported on $P_0$, valid for the lower bound with $n\ge14$ and for the
+upper bound with $n\ge11$. It has the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item Every entry is a polynomial in $1/n$ with rational coefficients divided by a product of powers
+of the factors $1-\frac jn$ with $1\le j\le7$. The denominators are positive for $n\ge8$.
+\item The identity \eqref{eq:cert} holds with zero residual, as an identity of rational functions of
+$n$, on all $26443$ patterns of length at most $9$. Only $2396$ of these can occur in a product of
+two words of $P_0$ with one letter between them.
+\item For the lower bound put $s=n-14$. After positive factors are cancelled, each of the $24$ block
+matrices is a polynomial in $s$ whose coefficient matrices are all positive definite.
+\item For the upper bound put $s=n-11$. The same holds for $23$ of the $24$ blocks, two of them after
+multiplication by $n$. The remaining block, the trivial block of $K_1^{(k)}$, has the forced kernel
+of Section~\ref{sec:kernel}, spanned by the vector with entries $n^{-|\omega|}$. After it is split off,
+the block of size $14$ is positive definite at $n=11,12,13,14$, and its coefficient matrices in
+$n-15$ are positive definite.
+\end{enumerate}
+Positivity in (iii) and (iv) was established by exact $LDL^{T}$ factorization over $\Q$. As in
+Section~\ref{sec:framework} it follows that \eqref{eq:twosided} holds in the stated ranges, and for
+$n\ge14$ Lemma~\ref{lem:reduction} gives \eqref{eq:RR1}.
+\end{proof}
+
+This proof is computer-assisted, and it is not part of the Lean development. Properties (i)--(iv)
+were checked by two separately written programs that use exact rational arithmetic and share no code
+with each other or with the program that produced the certificates. They construct the isotypic
+blocks in different ways, one from functions with zero marginals and one from Young projectors, and
+the first of them proves positivity on the interval $0\le\frac1n\le\frac1{n_0}$ by Bernstein
+coefficients in place of (iii) and (iv). Both reject altered certificates, and both find that the
+kernels are not positive semidefinite at $n=13$ for the lower and $n=10$ for the upper bound, where
+the inequalities are false. The proof does not use \cite{Zhong2026} or \cite{ErikssonBool}.
+
+\begin{remark}
+The lower bound at $(8,14)$ holds with little room. The saturated member of \eqref{eq:family} with
+$\beta=\frac1{17}$ gives
+$c_8=-\frac{11540672544768}{11719682839553}\approx-0.98473$.
+\end{remark}
+
+%======================================================================
+\section{Lower bounds for the thresholds at general \texorpdfstring{$m$}{m}}\label{sec:finite}
+%======================================================================
+
+\subsection{The lower side: a phase condition}
 We use the family \eqref{eq:family} with the largest admissible $\kappa$, that is,
 \begin{equation}\label{eq:saturated}
   \kappa^2=\frac{1+\beta(n-2)}{n-1},\qquad -\frac1{n-1}<\beta<1 .
@@ -889,30 +1196,81 @@ $\lceil N\rceil-1$ is an integer that is at least $m$ and less than $N$. The low
 and therefore $\nlow(m)\ge\lceil N\rceil\ge N>\frac{2m^2}{\pi^2}$.
 \end{proof}
 
-\begin{remark}[comparison with Zhong]\label{rem:zhong}
+\begin{remark}[comparison with earlier bounds]\label{rem:zhong}
 Zhong chooses the parameter so that the phase is $\theta=\frac{\ell\pi}{m-1}$ and obtains the
 eigenvalue $(-1)^\ell\big(\frac n{n-1}\cos\theta\big)^{m-1}$. This gives failures for
 $n<\frac1{1-\cos(\ell\pi/(m-1))}=\frac{2(m-1)^2}{\ell^2\pi^2}+O(1)$, and hence the constant
 $2/\pi^2$ as $m\to\infty$. Taking $m\phi=\ell\pi$ instead replaces $m-1$ by $m$. The leading constant
 is unchanged, but the range for fixed $m$ is larger. For $m=7$ and $\ell=1$ the bound on $n$ improves
-from $7.46$ to $10.10$, which is what reaches $n=10$.
+from $7.46$ to $10.10$, which is what reaches $n=10$. The same choice of phase, and
+Theorem~\ref{thm:finite} in the form $n<\frac12\csc^2(\ell\pi/(2m))$, appear in
+\cite{ErikssonDeg67}.
 \end{remark}
 
-\begin{remark}[upper bound]\label{rem:upper}
-For $\ell=2$ the criterion \eqref{eq:criterion} is compatible with $n\ge m$ for every $m\ge20$, since
-$\frac{m^2}{2\pi^2}>m$ there. It gives $\nup(m)>\frac{m^2}{2\pi^2}$ for all $m\ge20$. For small $m$
-the examples in \cite{ErikssonM6} and Lemma~\ref{lem:padding} are stronger. In particular,
-\cite{ErikssonM6} reports $\nup(20)\ge22$.
-\end{remark}
+\subsection{The upper side}
+For $\ell=2$ the criterion \eqref{eq:criterion} is compatible with $n\ge m$ only for $m\ge20$, where
+it gives $\nup(m)>\frac{m^2}{2\pi^2}$ \cite{ErikssonDeg67}. The family \eqref{eq:family2} does better.
+
+\begin{lemma}\label{lem:closed2}
+Let $0<\theta<\pi$, $\beta=1-\cos\theta$ and $\kappa^2+\mu^2=2\beta$. Then the numbers $c_j$ in
+\eqref{eq:rec2} satisfy
+\[
+  c_j=1+\frac{\kappa^2}{2\beta\cos(\theta/2)}\Big(\cos\big((j-\tfrac12)\theta\big)-\cos\tfrac\theta2\Big)
+  \qquad(j\ge0).
+\]
+\end{lemma}
+\begin{proof}
+The matrix of the recursion \eqref{eq:rec2} minus the identity is
+$\left(\begin{smallmatrix}0&-\kappa^2&0\\1&-2\beta&-\mu^2\\0&1&0\end{smallmatrix}\right)$, with
+characteristic polynomial $x(x^2+2\beta x+\kappa^2+\mu^2)=x(x^2+2\beta x+2\beta)$. So the matrix itself
+has the eigenvalues $1$ and $1-\beta\pm i\sqrt{1-(1-\beta)^2}=e^{\pm i\theta}$, and $(c_j)$ satisfies
+the linear recurrence of order three with these characteristic roots. The right-hand side satisfies
+the same recurrence. It remains to compare three values. For $j=0,1$ both sides are $1$. For $j=2$ the
+recursion gives $c_2=1-\kappa^2$, and
+$\cos\frac{3\theta}2-\cos\frac\theta2=-2\sin\theta\sin\frac\theta2=-4\sin^2\frac\theta2\cos\frac\theta2
+=-2\beta\cos\frac\theta2$ gives the same value on the right.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+We have $1-\cos\frac{2\pi}m<\frac3n$. By continuity there is $\theta$ with
+\[
+  \frac{2\pi}m<\theta<\frac{2\pi}{m-1}\qquad\text{and}\qquad \beta:=1-\cos\theta\le\frac3n .
+\]
+Let $\kappa_*^2=\frac{1+\beta(n-2)}{n-1}$ and $\mu_*^2=\frac{2n(1-\beta)}{(n-1)(n-3)}$ be the saturated
+values. A computation gives
+\begin{equation}\label{eq:saturation}
+  \kappa_*^2+\mu_*^2-2\beta=\frac{3-\beta n}{n-3}\ge0 .
+\end{equation}
+Since $0<\beta<1$, both $\kappa_*^2$ and $\mu_*^2$ are positive. Multiplying both by the factor
+$2\beta/(\kappa_*^2+\mu_*^2)\in(0,1]$ gives $\kappa^2>0$ and $\mu^2$ with $\kappa^2+\mu^2=2\beta$, and the
+corresponding matrices \eqref{eq:family2} are positive semidefinite by Lemma~\ref{lem:family2psd}. Put
+$\delta=(m-\frac12)\theta-2\pi$. From $m\theta>2\pi$ and $(m-1)\theta<2\pi$ we get
+$|\delta|<\frac\theta2<\frac\pi2$, so
+$\cos\big((m-\frac12)\theta\big)=\cos\delta>\cos\frac\theta2>0$. By Lemmas~\ref{lem:closed2}
+and~\ref{lem:transfer2}, $W_{m,n}(A)\one=c_m\one$ with $c_m>1$. Remark~\ref{rem:dim} gives all
+$d\ge\frac{n(n-1)}2$.
+
+For the consequence let $N=\frac3{1-\cos(2\pi/m)}$. From $1-\cos x<\frac{x^2}2$ we get
+$N>\frac{3m^2}{2\pi^2}>m$, where the last inequality holds because $m\ge7>\frac{2\pi^2}3$. So
+$\lceil N\rceil-1$ is an integer that is at least $m$ and less than $N$, the upper bound fails there,
+and $\nup(m)\ge\lceil N\rceil\ge N$.
+\end{proof}
+
+Here we used $\beta<1$, which holds because $\theta<\frac{2\pi}{m-1}\le\frac\pi3$. For $m=7,8,9,10$ the
+bound \eqref{eq:nup} is $8,11,13,16$. It is sharp for $m=8$ by Theorem~\ref{thm:m8}. For $m=7$ it is
+not: with $\beta=\frac15$ the family still violates the upper bound at $n=8$, by
+Table~\ref{tab:upper}, and $\nup(7)=9$. For $m=20$ the bound is $62$, compared with $\nup(20)\ge22$
+in \cite{ErikssonM6}. The examples there have much smaller dimension.
 
 \subsection{Small values and further improvement}
-The value $m\phi=\pi$ is convenient but not optimal. Varying $\beta$ in \eqref{eq:rec} gives the
-additional failures in Table~\ref{tab:finite}, so $\nlow(9)\ge18$ and $\nlow(10)\ge22$.
+The value $m\phi=\pi$ is convenient but not optimal on the lower side. Varying $\beta$ in
+\eqref{eq:rec} gives the additional failures in Table~\ref{tab:finite}, so $\nlow(9)\ge18$ and
+$\nlow(10)\ge22$.
 
 \begin{table}[ht]
 \centering\small
-\caption{Lower bounds for $\nlow(m)$ from \eqref{eq:nlow}, and saturated members of the family with
-larger $n$ or an explicit rational value.}\label{tab:finite}
+\caption{Lower bounds for $\nlow(m)$ from \eqref{eq:nlow}, and saturated members of the family
+\eqref{eq:family} with larger $n$ or an explicit rational value.}\label{tab:finite}
 \begin{tabular}{@{}ccccccl@{}}
 \toprule
 $m$ & $\frac{2m^2}{\pi^2}$ & $\frac1{1-\cos(\pi/m)}$ & bound \eqref{eq:nlow} & $(m,n)$ & $\beta$ &
@@ -934,16 +1292,19 @@ $-\frac{19103419735776}{19073486328125}\approx-1.0016$\\
 \end{table}
 
 \begin{corollary}\label{cor:exact}
-For $1\le m\le7$ we have $\nlow(m)=\max\big\{m,\big\lceil\frac1{1-\cos(\pi/m)}\big\rceil\big\}$. For
+For $1\le m\le8$ we have $\nlow(m)=\max\big\{m,\big\lceil\frac1{1-\cos(\pi/m)}\big\rceil\big\}$. For
 $m=9$ and $m=10$ the right-hand side is not the threshold.
 \end{corollary}
 \begin{proof}
-For $m\le3$ this is the known case. For $m=4,5,6,7$ the right-hand side is $4,6,8,11$, in agreement
-with Theorems~\ref{thm:m4}--\ref{thm:m7}. The last statement follows from Table~\ref{tab:finite}.
+For $m\le3$ this is the known case. For $m=4,5,6,7,8$ the right-hand side is $4,6,8,11,14$, in
+agreement with Theorems~\ref{thm:m4}--\ref{thm:m8}. The last statement follows from
+Table~\ref{tab:finite}.
 \end{proof}
 
+For $m\le7$ the formula in Corollary~\ref{cor:exact} is also stated in \cite{ErikssonDeg67}.
+
 %======================================================================
-\section{The symmetrized inequality}\label{sec:sym}
+\section{The symmetrized inequality for products of seven and eight matrices}\label{sec:sym}
 %======================================================================
 
 \subsection{Notation}
@@ -1017,62 +1378,323 @@ recursions give
  \max\{x_7,y_7\}=y_7&=\frac{8373425705724868418913806423}{8681255332467200000000000000}
    \approx0.964541 ,
 \end{align*}
-while $x_7\approx0.936881$. The ratio is $\approx1.008370$. For $k=8$ the same family gives the ratios
-$1.085653$ at $n=8$, with $(g,q)=(\fillin{g},\fillin{q})$, and $1.003182$ at $n=9$, with
-$(g,q)=(\fillin{g},\fillin{q})$; the exact values are in the ancillary files. Replacing $B_j$ by
-$B_j\oplus0$ gives all larger $d$.
+while $x_7\approx0.936881$. The ratio is $\approx1.008370$.
+
+For $k=8$ we use the same family. At $n=8$ take $g=\frac57$ and $q=\frac4{15}$, so that
+$g^2-7q^2=\frac{137}{11025}>0$. At $n=9$ take $g=\frac{17}{24}$ and $q=\frac14$, so that
+$g^2-8q^2=\frac1{576}>0$. Lemmas~\ref{lem:wr} and~\ref{lem:wo} give the exact ratios
+\begin{align*}
+ (8,8):\quad\frac{N_8}{\max\{x_8,y_8\}}&=
+  \frac{481204757760360943806498662673465750966103}{443239991325545344187583419649839640994903}
+  \approx1.085653,\\
+ (8,9):\quad\frac{N_8}{\max\{x_8,y_8\}}&=
+  \frac{1679781977877812251532988441963737}{1674453181888583053136276901330944}
+  \approx1.003182 .
+\end{align*}
+In both cases the maximum is $x_8$. The matrices $735B_j$ and $576B_j$, respectively, have integer
+entries. Replacing $B_j$ by $B_j\oplus0$ gives all larger $d$.
 \end{proof}
 
 For $g=h=\frac1{\sqrt2}$ the recursion of Lemma~\ref{lem:wo} also gives $N_7\approx1.0224$ at $(7,7)$,
-$N_8\approx1.0063$ at $(8,9)$ and De Sa's value $N_{10}\approx1.183$ at $(10,10)$. There
+$N_8\approx1.0062$ at $(8,9)$ and De Sa's value $N_{10}\approx1.183$ at $(10,10)$. There
 $\Ewr^{(k)}=I$, but the entries are irrational.
 
-\subsection{The case \texorpdfstring{$k=2$}{k=2}}\label{sec:k2}
-Let $P=\sum_aB_a^2$, $Q=\sum_aB_a^4$, $T=\sum_bB_bPB_b$ and $V=T-Q=\sum_{a\ne b}B_bB_a^2B_b$. Then
-$n^2\Ewr^{(2)}=T$ and $n(n-1)\Ewo^{(2)}=V$, and \eqref{eq:RR2} for $k=2$ reads
+%======================================================================
+\section{The symmetrized inequality for products of two matrices}\label{sec:k2}
+%======================================================================
+
+\subsection{Reformulation and the operator order}
+For positive semidefinite $B_1,\dots,B_n$ let $P=\sum_aB_a^2$, $Q=\sum_aB_a^4$, $T=\sum_bB_bPB_b$ and
+$V=T-Q=\sum_{a\ne b}B_bB_a^2B_b$. Then $n^2\Ewr^{(2)}=T$ and $n(n-1)\Ewo^{(2)}=V$, and \eqref{eq:RR2}
+for $k=2$ reads
 \begin{equation}\label{eq:k2}
   \lmax(V)\le\Big(1-\frac1n\Big)\lmax(T).
 \end{equation}
+For a vector $\psi$ and a matrix $X$ we write $\ev{X}{\psi}=\psi^*X\psi$.
 
 \begin{remark}[the operator order is not enough]\label{rem:loewner}
-The stronger statement $\Ewo^{(2)}\preceq\Ewr^{(2)}$ is equivalent to $V\preceq(n-1)Q$ and is false for
-every $n\ge2$. Take $B_1=\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$ and
+The stronger statement $\Ewo^{(2)}\preceq\Ewr^{(2)}$ is equivalent to $V\preceq(n-1)Q$, that is, to
+$T\preceq nQ$, and is false for every $n\ge2$. Take
+$B_1=\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$ and
 $B_2=\dots=B_n=\frac14\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$. The $(2,2)$ entry of
-$\Ewr^{(2)}-\Ewo^{(2)}$ is $-\frac1{32n^2}$. A proof of \eqref{eq:k2} must therefore use the
-normalization $\lmax(T)\le1$ with multipliers that are not constant.
+$\Ewr^{(2)}-\Ewo^{(2)}$ is $-\frac1{32n^2}$. For $k=3$ and $n\ge3$ the failure of the order version is due
+to Albar, Junge and Zhao \cite{AJZ2018}. A proof of \eqref{eq:k2} must therefore use the normalization
+$\lmax(T)\le1$ with multipliers that are not constant. It is also not enough to compare $V$ and
+$(n-1)Q$ on a top eigenvector of $V$. For $B_1=\mathrm{diag}(1,3)$ and
+$B_{2,3}=\frac1{10}\left(\begin{smallmatrix}9&\pm3\\\pm3&1\end{smallmatrix}\right)$ the matrix $V$ is
+diagonal with entries $6.192$ and $2.288$, while $2Q$ has first entry $5.6$. Inequality \eqref{eq:k2}
+holds in this example.
 \end{remark}
 
-The operator order does suffice under a spectral condition.
+The operator order does suffice under additional conditions.
 
 \begin{proposition}\label{prop:spread}
-Let $\mu$ be the smallest nonzero eigenvalue among all $B_a^2$. If $\lmax(P)\le n\mu$, then
-$\Ewo^{(2)}\preceq\Ewr^{(2)}$. This applies whenever $B_a=rP_a$ with orthogonal projections $P_a$ of any
-rank and a common scalar $r\ge0$.
+Each of the following conditions implies $\Ewo^{(2)}\preceq\Ewr^{(2)}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\lmax(P)\le n\mu$, where $\mu$ is the smallest nonzero eigenvalue among all $B_a^2$. This applies
+whenever $B_a=rP_a$ with orthogonal projections $P_a$ of any rank and a common scalar $r\ge0$.
+\item $\sum_aB_a=nI$ and $\sum_a(B_a-I)^2\preceq nI$.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-We have $T=\sum_bB_bPB_b\preceq\lmax(P)\sum_bB_b^2=\lmax(P)P$, and $B_a^4\succeq\mu B_a^2$ gives
-$Q\succeq\mu P$. Hence $T\preceq nQ$, which means $V=T-Q\preceq(n-1)Q$. For $B_a=rP_a$ with $r>0$ we
-have $\mu=r^2$ and $P\preceq nr^2I$. The case $r=0$ is trivial.
+(a) We have $T=\sum_bB_bPB_b\preceq\lmax(P)\sum_bB_b^2=\lmax(P)P$, and $B_a^4\succeq\mu B_a^2$ gives
+$Q\succeq\mu P$. Hence $T\preceq nQ$. For $B_a=rP_a$ with $r>0$ we have $\mu=r^2$ and $P\preceq nr^2I$. The
+case $r=0$ is trivial.
+
+(b) Put $H_a=B_a-I$ and $S=\sum_aH_a^2$. Since $\sum_aH_a=0$, we get $P=nI+S$ and
+$T=n^2I+2nS+\sum_aH_aSH_a$, and expanding $(I+H_a)^4$ gives
+\[
+ nQ-T=n\sum_aH_a^2(2I+H_a)^2-\sum_aH_aSH_a
+  \succeq n\sum_aH_a^2\big((2I+H_a)^2-I\big)=n\sum_aH_a^2(I+H_a)(3I+H_a)\succeq0,
+\]
+where we used $S\preceq nI$ and $I+H_a=B_a\succeq0$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:k2}]
-By homogeneity we may assume $T\preceq I$. For each $3\le n\le28$ the ancillary files contain a rational
-certificate
+\subsection{A sharp comparison of \texorpdfstring{$P$}{P} and \texorpdfstring{$T$}{T}}
+The next lemma is used in the certificates for $29\le n\le37$ and in Theorem~\ref{thm:rate}.
+
+\begin{lemma}\label{lem:K}
+For positive semidefinite $B_1,\dots,B_n$ we have
+\begin{equation}\label{eq:K}
+  \lmax(P)^2\le\kappa_n\,\lmax(T),\qquad \kappa_n=\frac{\sqrt n+1}2,
+\end{equation}
+and the constant $\kappa_n$ is the best possible for every $n\ge1$.
+\end{lemma}
+\begin{proof}
+We may assume $P\ne0$. Let $\eta$ be a unit vector with $P\eta=\lmax(P)\eta$. By homogeneity we may assume
+$\lmax(P)=1$, and we show $\ev{T}{\eta}\ge1/\kappa_n$.
+
+\emph{Step 1 (block form).} Write $B_a\eta=a_a\eta+\xi_a$ with $\xi_a\perp\eta$, and let $C_a$ be the
+compression of $B_a$ to $\eta^\perp$. Put
+\[
+  y_a=a_a^2,\qquad r_a=|\xi_a|^2,\qquad z_a=y_a+r_a=|B_a\eta|^2 ,
+\]
+so that $\sum_az_a=\ev{P}{\eta}=1$. If $a_a=0$, then $B_a\eta=0$ because $B_a\succeq0$, so $z_a=0$ and
+$\xi_a=0$; we omit such indices from the sums over $a$ below. Since $\eta$ is an eigenvector, $P$ is the
+direct sum of $1$ and its compression $P'=\sum_b(\xi_b\xi_b^*+C_b^2)$ to $\eta^\perp$. Hence
+\[
+  \ev{T}{\eta}=\sum_a\ev{P}{B_a\eta}=\sum_ay_a+\sum_a\sum_b\Big(|\ip{\xi_b}{\xi_a}|^2+|C_b\xi_a|^2\Big).
+\]
+
+\emph{Step 2 (the terms $b=a$).} Positivity of $B_a$ gives $C_a\succeq\xi_a\xi_a^*/a_a$, so
+$\ip{\xi_a}{C_a\xi_a}\ge r_a^2/a_a$ and $|C_a\xi_a|^2\ge r_a^3/y_a$. The term with $b=a$ is therefore at
+least
+\[
+  e_a:=r_a^2+\frac{r_a^3}{y_a}=\frac{r_a^2z_a}{y_a}.
+\]
+
+\emph{Step 3 (the terms $b\ne a$).} The component of $P\eta=\eta$ in $\eta^\perp$ gives $\sum_b\zeta_b=0$ for
+$\zeta_b=a_b\xi_b+C_b\xi_b$. By Step 2, $\ip{\xi_a}{\zeta_a}\ge a_ar_a+r_a^2/a_a=r_az_a/a_a=\sqrt{e_az_a}$.
+For $b\ne a$ the Cauchy--Schwarz inequality gives
+\[
+ |\ip{\xi_a}{\zeta_b}|=\big|a_b\ip{\xi_a}{\xi_b}+\ip{C_b\xi_a}{\xi_b}\big|
+   \le\sqrt{z_b}\,\big(|\ip{\xi_b}{\xi_a}|^2+|C_b\xi_a|^2\big)^{1/2}.
+\]
+Since $\sum_{b\ne a}\ip{\xi_a}{\zeta_b}=-\ip{\xi_a}{\zeta_a}$, a second application, now to the sum over
+$b$, gives
+\[
+  e_az_a\le\Big(\sum_{b\ne a}z_b\Big)\sum_{b\ne a}\Big(|\ip{\xi_b}{\xi_a}|^2+|C_b\xi_a|^2\Big),
+  \qquad \sum_{b\ne a}z_b=1-z_a .
+\]
+
+\emph{Step 4 (one variable).} Suppose first that $z_a<1$ for all $a$. By Steps 2 and 3 the contribution of
+$a$ to $\ev{T}{\eta}$ is at least $y_a+e_a+\frac{e_az_a}{1-z_a}=y_a+\frac{e_a}{1-z_a}$. With $r_a=z_a-y_a$
+and the arithmetic--geometric mean inequality in $y_a$, writing $z$ and $y$ for $z_a$ and $y_a$,
+\[
+  y+\frac{(z-y)^2z}{y(1-z)}=\frac1{1-z}\Big(y+\frac{z^3}y\Big)-\frac{2z^2}{1-z}
+  \ge\frac{2z^{3/2}-2z^2}{1-z}=\frac{2z^{3/2}}{1+\sqrt z}=:g(z).
+\]
+
+\emph{Step 5 (convexity).} In terms of $q=\sqrt z$ we have $g'(z)=\frac{q(3+2q)}{(1+q)^2}$, whose derivative
+in $q$ is $\frac{3+q}{(1+q)^3}>0$. So $g$ is convex on $[0,1]$, and $g(0)=0$ accounts for the omitted
+indices. By Jensen's inequality,
+\[
+  \ev{T}{\eta}\ge\sum_ag(z_a)\ge n\,g\Big(\frac1n\Big)=\frac2{\sqrt n+1}=\frac1{\kappa_n}.
+\]
+If $z_a=1$ for some $a$, then $z_b=0$, hence $\xi_b=0$ and $\zeta_b=0$, for all $b\ne a$. So $\zeta_a=0$, and
+Step 3 gives $r_a=0$ and $y_a=1$. Then $\ev{T}{\eta}\ge1\ge1/\kappa_n$.
+
+\emph{Sharpness.} For $n=1$ take $B_1=1$. For $n\ge2$ let $f_1,\dots,f_n$ be the vertices of a regular simplex
+of unit vectors in $\R^{n-1}$, so $\ip{f_a}{f_b}=-\frac1{n-1}$ for $a\ne b$. In $\R\eta\oplus\R^{n-1}$ let
+$v_a=\sqrt x\,\eta+\sqrt{1-x}\,f_a$ with $x=\frac1{\sqrt n}$, and $B_a=\sqrt s\,v_av_a^{T}$ with
+$s=\frac1{nx}$. From $\sum_af_a=0$ and $\sum_af_af_a^T=\frac n{n-1}I$ we get
+$P=1\oplus\frac1{\sqrt n+1}I$. Then
+$\ev{P}{v_a}=x+\frac{1-x}{\sqrt n+1}=\frac2{\sqrt n+1}$ for all $a$, so $T=\frac2{\sqrt n+1}P$ and
+$\lmax(T)=1/\kappa_n$.
+\end{proof}
+
+\subsection{Validity for \texorpdfstring{$n\le37$}{n<=37}}
+\begin{proof}[Proof of Theorem~\ref{thm:k2}\textup{(a)}]
+For $n=2$ see \cite{RechtRe2012}. By homogeneity we may assume $T\preceq I$. For $3\le n\le28$ the
+ancillary files contain a rational certificate
 \begin{equation}\label{eq:k2cert}
  \Big(1-\frac1n\Big)I-V=\sum_tf_t^*f_t+\sum_{a=1}^n\sum_tg_{a,t}^*B_ag_{a,t}+\sum_th_t^*(I-T)h_t
 \end{equation}
-with $\deg f_t\le3$, $\deg g_{a,t}\le2$ and $\deg h_t\le1$, where the sums of squares are given by
-symmetry-reduced rational Gram matrices. Each identity and each positivity statement was verified in
-exact arithmetic. Evaluating \eqref{eq:k2cert} at matrices with $T\preceq I$ gives \eqref{eq:k2}.
+with $\deg f_t\le3$, $\deg g_{a,t}\le2$ and $\deg h_t\le1$. For $29\le n\le37$ there is one with the
+additional term
+\begin{equation}\label{eq:k2cut}
+  \sum_te_t^*(cI-P)e_t,\qquad \deg e_t\le2,\quad c\in\Q,\quad c>0,\quad c^2\ge\kappa_n .
+\end{equation}
+By Lemma~\ref{lem:K}, $T\preceq I$ implies $P\preceq\sqrt{\kappa_n}\,I\preceq cI$, so \eqref{eq:k2cut} is
+positive semidefinite. In all cases the sums of squares are given by symmetry-reduced rational Gram matrices,
+and each identity and each positivity statement was verified in exact arithmetic. Evaluating the
+certificate at matrices with $T\preceq I$ gives \eqref{eq:k2}.
 \end{proof}
 
 \begin{remark}[numerical observations]\label{rem:k2num}
-The restriction $n\le28$ comes from the relaxation, not from a known counterexample. In floating point,
-the optimal value of the relaxation defined by \eqref{eq:k2cert} exceeds $1-\frac1n$ for the first time
-at $n=29$, by about $4.6\cdot10^{-6}$, and by about $1.5\cdot10^{-3}$ at $n=100$. The next relaxation,
-with all degrees raised by one, is also not tight at $n=60$. These are numerical statements and are not
-used in any proof.
+The restriction $n\le37$ comes from the relaxation. In floating point, the optimal value of the relaxation
+defined by \eqref{eq:k2cert} exceeds $1-\frac1n$ for the first time at $n=29$, by about
+$4.6\cdot10^{-6}$. With the term \eqref{eq:k2cut} this happens at $n=38$, by about $5\cdot10^{-7}$. A
+numerical search found no counterexample with $38\le n\le49$. These statements are not used in any proof.
 \end{remark}
+
+\subsection{Failure for \texorpdfstring{$n\ge52$}{n>=52}}\label{sec:n52}
+\begin{proof}[Proof of Theorem~\ref{thm:k2}\textup{(b)} for $n\ge52$]
+Let $m=n-2\ge50$ and work in $\R\varphi\oplus\R^m$ with $|\varphi|=1$ and $\varphi\perp\R^m$. Put
+$q=\frac1{2000}$, $v_b=e_b+\frac2m\one$,
+\[
+ \tau^2=\frac{1001\,m(m+2)}{4500(m+8)},\qquad
+ B_b=\varphi\varphi^T+\tau\,v_bv_b^T\quad(1\le b\le m),\qquad
+ B_\pm=w_\pm w_\pm^T,\quad w_\pm=\sqrt{1-q}\,\varphi\pm\sqrt{\tfrac qm}\,\one .
+\]
+These are $n$ positive semidefinite matrices, and $|w_\pm|=1$. We have $|v_b|^2=\frac{m+8}m$ and
+$\sum_bv_bv_b^T=I+\frac8m\one\one^T$. Let $\beta=\tau^2|v_b|^2=\frac{1001(m+2)}{4500}$. Then
+\[
+ P=P_\varphi\,\varphi\varphi^T+\beta\Big(I+\frac8m\one\one^T\Big)+\frac{2q}m\one\one^T,\qquad
+ P_\varphi=m+2(1-q)=m+\frac{1999}{1000}.
+\]
+Since $v_b$ has squared length $\frac9m$ along $\one$ and $\frac{m-1}m$ orthogonal to it,
+\begin{align*}
+ \ev{P}{v_b}&=\frac1m\Big(\beta(m+80)+\frac9{1000}\Big),\\
+ \omega:=\ev{P}{w_\pm}&=\frac{1999}{2000}P_\varphi+\frac1{2000}\Big(9\beta+\frac1{1000}\Big).
+\end{align*}
+The cross terms of $w_+$ and $w_-$ cancel, so
+\[
+ T=T_\varphi\,\varphi\varphi^T+\alpha\Big(I+\frac8m\one\one^T\Big)+\frac{\omega}{1000m}\one\one^T,\quad
+ T_\varphi=mP_\varphi+\frac{1999}{1000}\omega,\quad
+ \alpha=\frac{\beta\big(\beta(m+80)+\frac9{1000}\big)}{m+8}.
+\]
+The largest eigenvalue of $T$ is therefore $\max\{T_\varphi,\,9\alpha+\frac\omega{1000}\}$. Also
+$\ev{Q}{\varphi}=P_\varphi$. With $u=m-50\ge0$ one finds
+\begin{align}
+ T_\varphi-n\,P_\varphi&=\frac{1499u+80947}{10^9}>0,\label{eq:n52a}\\
+ T_\varphi-9\alpha-\frac\omega{1000}&=\frac1{u+58}\Big(\frac{1247999}{2250000}u^3
+  +\frac{28894948499}{500000000}u^2+\frac{2266000327667}{1500000000}u
+  +\frac{632935668167}{2250000000}\Big)>0.\label{eq:n52b}
+\end{align}
+By \eqref{eq:n52b}, $\lmax(T)=T_\varphi$. By \eqref{eq:n52a},
+\[
+ \lmax(V)\ge\ev{T}{\varphi}-\ev{Q}{\varphi}=T_\varphi-P_\varphi>\Big(1-\frac1n\Big)T_\varphi .
+\]
+So \eqref{eq:k2} fails in dimension $m+1=n-1$, and by adding zero blocks in every $d\ge n-1$.
+\end{proof}
+
+The violation is small. The difference $\frac{\lmax(V)}{\lmax(T)}-\big(1-\frac1n\big)$ is at least
+$\frac{80947}{140605300209244}\approx5.76\cdot10^{-10}$ at $n=52$ and
+$\frac{152899}{999990015289900}\approx1.53\cdot10^{-10}$ at $n=100$. Other parameters give larger values, but
+\eqref{eq:n52a} and \eqref{eq:n52b} cover all $n\ge52$ with one choice of $q$. This proof is the one that is
+checked by the Lean kernel.
+
+\subsection{Failure for \texorpdfstring{$n=50$}{n=50} and \texorpdfstring{$n=51$}{n=51}}\label{sec:n50}
+\begin{proof}[Proof of Theorem~\ref{thm:k2}\textup{(b)} for $n=50,51$]
+Work in $\R\varphi\oplus\R^{49}$, of dimension $50$. For $1\le b\le49$ let $B_b=\sum_{i=1}^3u_{i,b}u_{i,b}^T$,
+where $u_{1,b}=\varphi+x_1\one+y_1e_b$, $u_{2,b}=x_2\one+y_2e_b$ and $u_{3,b}=y_3e_b$. The remaining matrices
+have the form $ww^T$ with $w=\varphi+c\one$, one for $n=50$ and two for $n=51$. The parameters are in
+Table~\ref{tab:n50}. Then $T\preceq\mu I$ and, for the vector $\psi$ in the table,
+\[
+  \frac{\ev{V}{\psi}}{|\psi|^2}>\Big(1-\frac1n\Big)\mu .
+\]
+Both statements were checked in exact rational arithmetic, the first by an $LDL^T$ factorization of
+$\mu I-T$. The relative violation is about $4.6\cdot10^{-10}$ for $n=50$ and $3.2\cdot10^{-9}$ for $n=51$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{Counterexamples to \eqref{eq:RR2} with $k=2$ and $n=50,51$, in dimension $50$.}\label{tab:n50}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $n=50$ & $n=51$\\
+\midrule
+$(x_1,y_1)$ & $\big(-\frac{55}{854638},\ \frac{370}{900959}\big)$ &
+ $\big(-\frac{76}{539703},\ \frac{739}{969956}\big)$\\
+$(x_2,y_2)$ & $\big(\frac{15787}{232466},\ \frac{1477579}{812854}\big)$ &
+ $\big(\frac{32954}{482495},\ \frac{278872}{152723}\big)$\\
+$y_3$ & $\frac2{821103}$ & $\frac2{420417}$\\
+$c$ & $\frac{1970}{601719}$ & $\frac{1741}{436629}$ and $\frac{162}{39397}$\\
+$\mu$ & $\frac{1250040282185223937}{500000000000000}$ & $\frac{1300627296899918081}{500000000000000}$\\
+$\psi$ & $\varphi-\frac{17002}{532310355}\one$ & $\varphi-\frac{13207}{257162748}\one$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rank-one matrices}\label{sec:rankone}
+Let $m\ge2$, $N\ge2$, $0<x<1$, $0<q<1$ and $p>0$. In $\C\varphi\oplus\C\eta\oplus\C^{m-1}$ let
+$f_1,\dots,f_m\in\R^{m-1}$ be the vertices of a regular simplex of unit vectors and $\zeta=e^{2\pi i/N}$. Consider
+the $n=m+N$ rank-one matrices
+\begin{equation}\label{eq:rankone}
+\begin{aligned}
+ \sqrt{\tfrac p{mx}}\;v_bv_b^*,&\qquad v_b=\sqrt x\,\eta+\sqrt{1-x}\,f_b &&(1\le b\le m),\\
+ w_jw_j^*,&\qquad w_j=\sqrt{1-q}\,\varphi+\zeta^j\sqrt q\,\eta &&(1\le j\le N).
+\end{aligned}
+\end{equation}
+All $v_b$ and $w_j$ are unit vectors, and $\sum_j\zeta^j=0$. Therefore $P$ and $T$ are diagonal in the
+decomposition of the space. With
+\[
+ \omega=(1-q)^2N+q(p+qN),\qquad
+ \nu=x(p+qN)+\frac{p(1-x)^2}{x(m-1)},
+\]
+the eigenvalues of $T$ are
+\begin{equation}\label{eq:rankoneT}
+ T_\varphi=(1-q)N\omega,\qquad T_\eta=p\nu+qN\omega,\qquad T_{\mathrm{std}}=\frac{p(1-x)}{x(m-1)}\,\nu,
+\end{equation}
+and $\ev{Q}{\varphi}=(1-q)N=T_\varphi/\omega$. So if $T_\varphi$ is the largest of the three, then
+\begin{equation}\label{eq:rankoneratio}
+  \frac{\lmax(V)}{\lmax(T)}\ge1-\frac1\omega .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k2}\textup{(c)}]
+Take $m=256$, $N=1800$, $x=\frac1{16}$, $q=\frac14$ and $p=3780$. Then $n=2056$, $d=257$, $\omega=2070>n$, and
+\[
+ T_\varphi=2794500,\qquad T_\eta=\frac{92439225}{34}<2718801,\qquad
+ T_{\mathrm{std}}=\frac{60768225}{578}<105136 .
+\]
+So \eqref{eq:k2} fails, with excess at least $\frac1{2056}-\frac1{2070}=\frac7{2127960}$. Since $N$ is even,
+the phases $\zeta^j$ can be replaced by equally many signs $\pm1$, which gives real matrices.
+\end{proof}
+
+By Proposition~\ref{prop:spread}(a) the matrices in such an example cannot all have the same norm.
+
+\subsection{Proof of Theorem~\ref{thm:rate}}
+\begin{proof}
+\emph{First inequality.} For $n=1$ we have $V=0$ and $1-\rho_1=1$, which is equality. Let $n\ge2$ and
+$\lmax(T)=1$, let $\psi$ be any unit vector, and put $t=|P\psi|$. By Lemma~\ref{lem:K},
+$\lmax(P)\le\sqrt{\kappa_n}$, hence
+\[
+ \ev{T}{\psi}=\sum_b\ev{P}{B_b\psi}\le\lmax(P)\ev{P}{\psi}\le\sqrt{\kappa_n}\,t,\qquad
+ \ev{Q}{\psi}=\sum_a|B_a^2\psi|^2\ge\frac1n\Big|\sum_aB_a^2\psi\Big|^2=\frac{t^2}n .
+\]
+Also $\ev{T}{\psi}\le1$. So $1-\ev{V}{\psi}\ge1-\min\{1,\sqrt{\kappa_n}\,t\}+\frac{t^2}n$. For
+$t\ge1/\sqrt{\kappa_n}$ this is at least $\frac1{n\kappa_n}$. For $0\le t\le1/\sqrt{\kappa_n}$ the function
+$1-\sqrt{\kappa_n}\,t+\frac{t^2}n$ is nonincreasing, because its derivative is at most
+$-\sqrt{\kappa_n}+\frac2{n\sqrt{\kappa_n}}$ and $n\kappa_n\ge2$ for $n\ge2$. Its value at the right end point
+is again $\frac1{n\kappa_n}$. Taking the supremum over $\psi$ and over all tuples gives
+$1-\rho_n\ge\frac1{n\kappa_n}=\frac2{n(\sqrt n+1)}$.
+
+\emph{Second inequality.} Let $r\ge2$ be an integer and take \eqref{eq:rankone} with $m=N=r^2$,
+$x=\frac1r$, $q=\frac13$ and $p=\frac{r^3}{18}$. Then $\omega=\frac{r^2(r+30)}{54}$ and
+\[
+ T_\varphi=\frac{r^4(r+30)}{81},\qquad
+ T_\varphi-T_\eta=\frac{r^4(28r+27)}{162(r+1)}>0,\qquad
+ T_{\mathrm{std}}=\frac{p\nu}{r+1}\le p\nu\le T_\eta .
+\]
+By \eqref{eq:rankoneratio}, $1-\rho_{2r^2}\le\frac{54}{r^2(r+30)}\le\frac{54}{r^3}$. Zero matrices can be added
+to a tuple without changing $V$ and $T$, so $\rho_n$ is nondecreasing in $n$. For $n\ge8$ put
+$r=\big\lfloor\sqrt{n/2}\big\rfloor\ge2$. Then $2r^2\le n$ and $r\ge\frac23\sqrt{n/2}$, and therefore
+\[
+ 1-\rho_n\le\frac{54}{r^3}\le54\cdot\frac{27}8\cdot2^{3/2}\,n^{-3/2}<516\,n^{-3/2}. \qedhere
+\]
+\end{proof}
 
 %======================================================================
 \section{Formal verification}\label{sec:lean}
@@ -1080,35 +1702,74 @@ used in any proof.
 
 \subsection{What is formalized}
 The development uses Lean~4 \cite{Lean4} at version \texttt{v4.36.0} and Mathlib \cite{Mathlib2020} at
-the revision pinned in the repository manifest (\repoURL, commit \repoCommit).
-Table~\ref{tab:status} lists the status of each result.
+version \texttt{v4.36.0}, pinned in the repository manifest (\repoURL, commit \repoCommit).
+Table~\ref{tab:modules} lists the six developments, and Table~\ref{tab:status} lists the status of each
+result of this paper.
 
 \begin{table}[ht]
-\centering\small
-\caption{Verification status. ``Lean'' means accepted by the Lean kernel with no \texttt{sorry}.
-``Exact $\Q$'' means checked by programs in exact rational arithmetic that share no code with the
-programs that generated the data.}\label{tab:status}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}l
-                 >{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\centering\footnotesize
+\caption{The Lean developments. ``Files'' counts the source files of each development; those for $m=6$
+and $m=7$ also import the $14$ files of the shared core \texttt{RechtReL7Core}. The last column is the
+beginning of the SHA-256 digest of the file that contains the formal statement.}\label{tab:modules}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.55\textwidth}cl@{}}
 \toprule
-Result & Lean module & Status\\
+Name & Main theorem & Files & Digest\\
 \midrule
-Theorem~\ref{thm:m4}, $m=4$ & \texttt{RechtRe4} & Lean\\
-Theorem~\ref{thm:m5}, $m=5$ & \texttt{RechtRe5} & Lean\\
-Theorem~\ref{thm:m6}, $m=6$ & \texttt{RechtRe6} & Lean\\
-Theorem~\ref{thm:m7}, $m=7$, validity and the witness at $(7,8)$ & \texttt{RechtRe7} &
-  \mSevenLeanShort\\
-Theorem~\ref{thm:m7}, lower-side failures & \texttt{RechtRe7} & proof in text; \mSevenLeanShort\\
-Theorem~\ref{thm:finite}, Table~\ref{tab:finite} & none & proof in text\\
-Theorem~\ref{thm:wv}, $(7,7)$ & \texttt{WeakVar77} & Lean\\
-Theorem~\ref{thm:wv}, $(8,8)$ and $(8,9)$ & none & exact $\Q$\\
-Theorem~\ref{thm:k2}, $k=2$, $3\le n\le28$ & none & exact $\Q$\\
+\texttt{RechtRe4} & \eqref{eq:RR1} for $m=4$, all $n\ge4$, $d\ge1$ & $9$ & \texttt{8fdd6efbdf0f}\\
+\addlinespace
+\texttt{RechtRe5} & \eqref{eq:RR1} for $m=5$, all $n\ge6$, $d\ge1$; failure for $n=5$, $d\ge2$ & $13$ &
+ \texttt{354b5d691898}\\
+\addlinespace
+\texttt{RechtRe6} & \eqref{eq:RR1} and the lower bound for $n\ge8$, the upper bound for $n\ge7$, and all
+ failures in Theorem~\ref{thm:m6} & $168$ & \texttt{ef333f82ff75}\\
+\addlinespace
+\texttt{RechtRe7} & \eqref{eq:RR1} and the lower bound for $n\ge11$, the upper bound for $n\ge9$, and all
+ failures in Theorem~\ref{thm:m7} & $173$ & \texttt{a3464978f664}\\
+\addlinespace
+\texttt{WeakVar77} & failure of \eqref{eq:RR2} for $k=n=7$, $d\ge7$, over $\R$ & $2$ &
+ \texttt{cd869fe15109}\\
+\addlinespace
+\texttt{WeakVarK2} & failure of \eqref{eq:RR2} for $k=2$, all $n\ge52$, $d\ge n-1$, over $\R$ & $2$ &
+ \texttt{bf9871984621}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For $m=5$ the formal development contains its own $2\times2$ counterexample with Gaussian integer
-entries. It need not coincide with \eqref{eq:w55}, which was chosen so that it can be checked by hand.
+\begin{table}[ht]
+\centering\small
+\caption{Verification status. ``Lean'' means accepted by the Lean kernel with no \texttt{sorry}.
+``Exact $\Q$'' means checked by two separately written programs in exact rational arithmetic.
+``Text'' means proved in this paper.}\label{tab:status}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.62\textwidth}
+                 >{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Result & Status\\
+\midrule
+Theorems~\ref{thm:m4}, \ref{thm:m6} and~\ref{thm:m7} & Lean\\
+Theorem~\ref{thm:m5}, statements about \eqref{eq:RR1} & Lean\\
+Theorem~\ref{thm:m5}, upper bound at $n=5$ & exact $\Q$\\
+Theorem~\ref{thm:m8}, validity & exact $\Q$\\
+Theorem~\ref{thm:m8}, failures & text and exact $\Q$\\
+Theorems~\ref{thm:finite} and~\ref{thm:upper} & text\\
+Theorem~\ref{thm:wv}, $(7,7)$ & Lean\\
+Theorem~\ref{thm:wv}, $(8,8)$ and $(8,9)$ & text and exact $\Q$\\
+Theorem~\ref{thm:k2}(a), $3\le n\le37$ & exact $\Q$, with Lemma~\ref{lem:K} from the text\\
+Theorem~\ref{thm:k2}(b), $n\ge52$ & Lean and text\\
+Theorem~\ref{thm:k2}(b), $n=50,51$ & exact $\Q$\\
+Theorem~\ref{thm:k2}(c) and Theorem~\ref{thm:rate} & text\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The formal statement for $m=5$ concerns the norm inequality. The upper bound for $n\ge6$ in
+Theorem~\ref{thm:m5} follows from it by Lemma~\ref{lem:reduction}, and the failure of the lower bound at
+$n=5$ is Proposition~\ref{prop:55}. The formal proof uses another $2\times2$ counterexample: the five
+matrices $v_jv_j^*$ with
+\[
+ v_j\in\Big\{\tbinom{-3-2i}{-2+i},\ \tbinom{2-3i}{2-i},\ \tbinom{1-i}{3+3i},\ \tbinom{-2-3i}{2+i},\
+   \tbinom{-1-2i}{-2+3i}\Big\},
+\]
+whose sum is $46I$.
 
 \subsection{Statements}
 In mathematical notation, the main formal theorem for $m=6$ reads as follows. For all natural numbers
@@ -1119,12 +1780,14 @@ $n\ge8$ and $d$, and every $A:\mathrm{Fin}\,n\to M_d(\C)$ with each $A_i$ positi
 \]
 where the norm is the one of \texttt{Matrix.Norms.L2Operator}. The one-sided bounds for $n\ge8$ and
 $n\ge7$, and the counterexamples, are separate theorems. The statements for $m=4$ and $m=5$ have the same
-form. The theorem in \texttt{WeakVar77} asserts the existence of seven real positive semidefinite
-$7\times7$ matrices that violate \eqref{eq:RR2} for $k=7$. The exact Lean statements are collected in one
-file of the repository, so that a reader can compare them with this paper without reading any proofs.
+form. The theorem in \texttt{WeakVar77} says that for every $d\ge7$ inequality \eqref{eq:RR2} is false for
+$k=n=7$ over the real $d\times d$ matrices, and the theorem in \texttt{WeakVarK2} says the same for $k=2$,
+every $n\ge52$ and every $d\ge n-1$. In each development the formal statement is in a separate file without
+the proof, so that a reader can compare it with this paper. Each such file also contains an example of
+noncommuting matrices that satisfy the hypotheses.
 
-\subsection{Structure of the proof for \texorpdfstring{$m=6$}{m=6}}
-The proof has a generic part, shared with $m=7$, and a data part.
+\subsection{Structure of the proofs for \texorpdfstring{$m=6$}{m=6} and \texorpdfstring{$m=7$}{m=7}}
+The proofs have a common generic part and a data part.
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Patterns.} Sums over all words of a fixed length are grouped by restricted growth string.
 This is proved once, for all $n$. The identity \eqref{eq:cert} then becomes $1156$ identities between
@@ -1139,18 +1802,22 @@ the data, so the kernel checks products of integer matrices and never searches.
 Lemma~\ref{lem:reduction} give the statement about norms.
 \end{enumerate}
 The finite checks are discharged by \texttt{decide +kernel}, which evaluates a decision procedure inside
-the kernel. We do not use \texttt{native\_decide}, which would add trust in the compiler. The development
-for $m=6$ has $168$ modules, or $182$ including the shared core \texttt{RechtReL7Core}. It was accepted by
-a full kernel replay.
+the kernel. We do not use \texttt{native\_decide}, which would add trust in the compiler. With the shared
+core, the developments for $m=6$ and $m=7$ have $182$ and $187$ files. Both, and \texttt{WeakVarK2}, were
+also accepted when all their compiled declarations were replayed through the kernel in a separate
+process.
 
-\subsection{The \texorpdfstring{$(7,7)$}{(7,7)} counterexample}
+\subsection{The other counterexamples}
 The module \texttt{WeakVar77} proves the violation for the integer matrices $980B_j$ of
 Section~\ref{sec:sym}. The symmetry under $S_7$ is used to compute both averages by short recursions, as in
 Lemmas~\ref{lem:wr} and~\ref{lem:wo}. Neither the $5040$ permutations nor the $7^7$ functions are
-enumerated.
+enumerated. The module \texttt{WeakVarK2} follows Section~\ref{sec:n52}, with $n$ and $d$ as variables. For the
+upper bound at $(m,n)=(7,8)$ the module \texttt{RechtRe7} uses the $9\times9$ matrices described in
+Section~\ref{sec:proof7}, and the average over the $40320$ injective words is computed by a recursion over
+subsets.
 
 \subsection{What has to be trusted}
-For each formalized theorem, the command \texttt{\#print axioms} reports only \texttt{propext},
+For each of the six main theorems, the command \texttt{\#print axioms} reports only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}, the standard axioms of Lean with Mathlib. The
 remaining trust is in the Lean kernel, including its built-in arithmetic on large natural numbers, and in
 the claim that the formal statements express what this paper says. For the results marked ``exact $\Q$''
@@ -1169,30 +1836,33 @@ What is the order of growth of $n_0(m)$? Theorem~\ref{thm:finite} and \cite[Thm.
  \frac2{\pi^2}\le\liminf_{m\to\infty}\frac{n_0(m)}{m^2}
  \le\limsup_{m\to\infty}\frac{n_0(m)}{m^2}\le\frac12 .
 \]
-Zhong \cite{Zhong2026} suggests that the optimal constant may be $4/\pi^2$. By
-Corollary~\ref{cor:exact}, the equivariant family on $\C^n$ accounts for $\nlow(m)$ exactly when $m\le7$.
-Does this persist for larger $m$, or do equivariant families on other $S_n$-modules do better?
+The announcement \cite{ErikssonBool} would improve the upper constant to $4/\pi^2$, the value that Zhong
+\cite{Zhong2026} suggests as likely to be optimal. By Corollary~\ref{cor:exact}, for $m\le8$ the threshold
+$\nlow(m)$ is explained by the family \eqref{eq:family}. Does this persist for larger $m$, with the best
+$\beta$, or do equivariant families on other $S_n$-modules do better, as they do on the upper side?
 \end{question}
 
 \begin{question}
-Determine $n_0(8)$. The results above give $14\le n_0(8)\le32$. For $m=8$ certificates of order at least
-$4$ are needed, and the largest isotypic block then grows from size $28$ to size $127$.
+Determine $n_0(9)$. The results above and \cite[Thm.~1.2]{Zhong2026} give $18\le n_0(9)\le50$. The range
+announced in \cite{ErikssonBool} would replace $50$ by $34$. For $m=9$ the degree allows certificates of
+order $4$, as for $m=8$.
 \end{question}
 
 \begin{question}
-What is the asymptotic behavior of $\nup(m)$? For $m=6$ and $m=7$ it is smaller than $\nlow(m)$, and the
-extremal examples look different. Is $\nup(m)\le\nlow(m)$ for all $m\ge5$?
+What is the asymptotic behavior of $\nup(m)$? Theorem~\ref{thm:upper} gives
+$\liminf\nup(m)/m^2\ge\frac3{2\pi^2}$. We have $\nup(m)<\nlow(m)$ for $m=5,6,7,8$. Is
+$\nup(m)\le\nlow(m)$ for all $m$?
 \end{question}
 
 \begin{question}
-Does the symmetrized inequality \eqref{eq:RR2} hold for $k=2$ and all $n\ge2$? Is there a proof that is
-uniform in $n$? By Remark~\ref{rem:loewner} it cannot proceed through the operator order alone, and by
-Remark~\ref{rem:k2num} a fixed low order of the natural relaxation appears to be insufficient.
+For which $n$ with $38\le n\le49$ does the symmetrized inequality \eqref{eq:RR2} hold for $k=2$? What is
+$\lim n^{3/2}(1-\rho_n)$ in Theorem~\ref{thm:rate}, if it exists?
 \end{question}
 
 \begin{question}
-What is the smallest $k$ for which \eqref{eq:RR2} fails for some $n\ge k$? By Theorem~\ref{thm:wv} it is
-at most $7$.
+For $k\ge3$ let $n(k)$ be the least $n\ge k$ for which \eqref{eq:RR2} fails. Theorem~\ref{thm:wv} gives
+$n(7)=7$ and $n(8)=8$, and for $k=2$ the least such $n$ lies between $38$ and $50$. What is $n(k)$ for
+$k=3,4,5,6$, and does \eqref{eq:RR2} fail for every $k\ge2$ and all sufficiently large $n$?
 \end{question}
 
 %======================================================================
@@ -1201,25 +1871,22 @@ at most $7$.
 %======================================================================
 The files are archived at \dataDOI\ and mirrored in the repository. They contain:
 \begin{enumerate}[label=(\arabic*)]
-\item the certificates for $m=4,5,6,7$ and both signs as exact integers, with a description of the format
-and of the word types;
+\item the certificates for $m=4,\dots,8$ and both signs, for the ranges in Theorems~\ref{thm:m4}--\ref{thm:m8},
+and the certificate for the upper bound at $m=n=5$, with a description of the format and of the word types;
 \item the matrices $T$ of Lemma~\ref{lem:sdd} and the forced kernel vectors of
 Section~\ref{sec:kernel};
 \item all counterexamples, including the $9\times9$ matrices for $(m,n)=(7,8)$ and the parameters and
-exact values for $(k,n)=(8,8)$ and $(8,9)$;
-\item the certificates \eqref{eq:k2cert} for $3\le n\le28$;
-\item verification programs that recheck items (1)--(4) in exact arithmetic using only the standard
-library of the language;
-\item the Lean sources, with pinned toolchain and Mathlib revision, and a file that prints the axioms of
-each main theorem.
+exact values in Tables~\ref{tab:lower}, \ref{tab:upper}, \ref{tab:lower8} and~\ref{tab:n50};
+\item the certificates \eqref{eq:k2cert} for $3\le n\le28$ and those with the term \eqref{eq:k2cut} for
+$29\le n\le37$;
+\item verification programs that recheck items (1), (3) and (4) in exact arithmetic;
+\item the Lean sources, with pinned toolchain and Mathlib revision.
 \end{enumerate}
 
-\section*{Acknowledgments and disclosure}
-\fillin{acknowledgments and funding}
-
-\fillin{edit as appropriate} Large language model assistants were used in this project for literature
-search, for exploring constructions, for writing code and formal proofs, and for drafting text. The author
-has checked the content and takes full responsibility for it.
+\section*{Disclosure}
+Large language model assistants were used in this project for literature search, for exploring
+constructions, for writing code and formal proofs, and for drafting text. The author takes full
+responsibility for the content.
 
 \bibliographystyle{amsplain}
 \bibliography{recht-re}

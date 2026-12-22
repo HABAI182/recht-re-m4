@@ -19,3 +19,10 @@
 {"phase": "step13_rechtre_l7core", "model": "claude-opus-5-6", "effort": "high", "status": "TIMEOUT", "ts": "2026-12-21T23:17:05"}
 {"phase": "step14_rechtre6_lean", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 1820.3, "num_turns": 43, "total_cost_usd": 3.7540078000000006, "rc": 0, "ts": "2026-12-21T23:49:07"}
 {"phase": "step15_rechtre7_lean", "model": "claude-opus-5-6", "effort": "high", "status": "RATE_LIMIT", "sleep_sec": 6066, "wake_at": "2026-12-22 01:31:29", "wake_beijing": "2026-12-22 17:31:29 UTC+8", "reason": "parsed exact reset clock (2026-12-22 01:30 + 90s)", "ts": "2026-12-21T23:50:23"}
+{"phase": "step15_rechtre7_lean", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 1435.2, "num_turns": 40, "total_cost_usd": 3.5352754, "rc": 0, "ts": "2026-12-22T01:56:18"}
+{"phase": "step16_k2_ch17_audit", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 1277.3, "num_turns": 27, "total_cost_usd": 4.068237000000001, "rc": 0, "ts": "2026-12-22T02:18:39"}
+{"phase": "step17_s16_referee", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 1151.1, "num_turns": 28, "total_cost_usd": 3.3890301999999997, "rc": 0, "ts": "2026-12-22T02:38:45"}
+{"phase": "step18_weakvark2_and_m8_p0", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 796.1, "num_turns": 25, "total_cost_usd": 3.2677027999999995, "rc": 0, "ts": "2026-12-22T02:53:03"}
+{"phase": "step19_m8_referee_r1", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 662.1, "num_turns": 17, "total_cost_usd": 2.3094404, "rc": 0, "ts": "2026-12-22T03:04:53"}
+{"phase": "step20_m8_referee_r2", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 622.8, "num_turns": 16, "total_cost_usd": 2.5878902, "rc": 0, "ts": "2026-12-22T03:15:50"}
+{"phase": "step21_unified_paper", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 1911.0, "num_turns": 85, "total_cost_usd": 9.1348348, "rc": 0, "ts": "2026-12-22T03:48:22"}

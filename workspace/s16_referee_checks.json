@@ -1,0 +1,595 @@
+{
+ "all_pass": true,
+ "passed": 122,
+ "total": 122,
+ "jobs": {
+  "lemmaK_sym": {
+   "seconds": 0.9,
+   "checks": [
+    [
+     "K step 2: r^2 + r^3/y = r^2 z/y",
+     true
+    ],
+    [
+     "K step 3: y*(r + r^2/y)^2 = e z",
+     true
+    ],
+    [
+     "K step 4: h = y + r^2 z/(y(1-z))",
+     true
+    ],
+    [
+     "K step 4: h(y) - 2z^{3/2}/(1+sqrt z) = (y-z^{3/2})^2/(y(1-z))",
+     true
+    ],
+    [
+     "K step 5: g' = q(3+2q)/(1+q)^2",
+     true
+    ],
+    [
+     "K step 5: dg'/dq = (3+q)/(1+q)^3 > 0",
+     true
+    ],
+    [
+     "K step 5: n g(1/n) = 2/(sqrt n + 1)",
+     true
+    ],
+    [
+     "K sharp: simplex T_eta/p^2 at x = 1/sqrt n",
+     true
+    ],
+    [
+     "K sharp: P_std/P_eta = T_std/T_eta = s/(1+s) < 1",
+     true
+    ],
+    [
+     "K equality at n=4",
+     true
+    ],
+    [
+     "K equality at n=9",
+     true
+    ],
+    [
+     "K equality at n=16",
+     true
+    ]
+   ]
+  },
+  "lemmaK_num": {
+   "seconds": 4.5,
+   "checks": [
+    [
+     "K stress: 7500 tuples, max(ratio - bound): random -5.87e-04, near simplex -1.49e-09, ascent -8.76e-11",
+     true
+    ],
+    [
+     "K stress: every step inequality, min slack -1.32e-16",
+     true
+    ]
+   ]
+  },
+  "tables": {
+   "seconds": 0.6,
+   "checks": [
+    [
+     "word counts = explicit expansion on 379 feature pairs",
+     true
+    ],
+    [
+     "negative controls: nonzero residual patterns [0, 7, 24, 279] (valid, Gram + 1e-12, c + 1e-6, n = 30)",
+     true
+    ]
+   ]
+  },
+  "cut29-31": {
+   "seconds": 0.2,
+   "checks": [
+    [
+     "n=29: header and c_K = 4467/2500 >= sqrt((sqrt n+1)/2) (slack 2.0e-05)",
+     true
+    ],
+    [
+     "n=29: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=29: 17 Gram blocks PSD, min pivot 4.68e-10",
+     true
+    ],
+    [
+     "n=30: header and c_K = 17997/10000 >= sqrt((sqrt n+1)/2) (slack 8.5e-05)",
+     true
+    ],
+    [
+     "n=30: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=30: 17 Gram blocks PSD, min pivot 3.20e-10",
+     true
+    ],
+    [
+     "n=31: header and c_K = 9061/5000 >= sqrt((sqrt n+1)/2) (slack 5.2e-05)",
+     true
+    ],
+    [
+     "n=31: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=31: 17 Gram blocks PSD, min pivot 4.11e-10",
+     true
+    ]
+   ]
+  },
+  "cut32-34": {
+   "seconds": 0.2,
+   "checks": [
+    [
+     "n=32: header and c_K = 183/100 >= sqrt((sqrt n+1)/2) (slack 5.6e-03)",
+     true
+    ],
+    [
+     "n=32: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=32: 17 Gram blocks PSD, min pivot 4.26e-10",
+     true
+    ],
+    [
+     "n=33: header and c_K = 4591/2500 >= sqrt((sqrt n+1)/2) (slack 2.3e-05)",
+     true
+    ],
+    [
+     "n=33: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=33: 17 Gram blocks PSD, min pivot 1.24e-10",
+     true
+    ],
+    [
+     "n=34: header and c_K = 9241/5000 >= sqrt((sqrt n+1)/2) (slack 9.9e-05)",
+     true
+    ],
+    [
+     "n=34: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=34: 17 Gram blocks PSD, min pivot 8.24e-11",
+     true
+    ]
+   ]
+  },
+  "cut35-37": {
+   "seconds": 0.2,
+   "checks": [
+    [
+     "n=35: header and c_K = 4649/2500 >= sqrt((sqrt n+1)/2) (slack 1.9e-05)",
+     true
+    ],
+    [
+     "n=35: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=35: 17 Gram blocks PSD, min pivot 5.14e-11",
+     true
+    ],
+    [
+     "n=36: header and c_K = 18709/10000 >= sqrt((sqrt n+1)/2) (slack 7.1e-05)",
+     true
+    ],
+    [
+     "n=36: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=36: 17 Gram blocks PSD, min pivot 2.71e-11",
+     true
+    ],
+    [
+     "n=37: header and c_K = 18819/10000 >= sqrt((sqrt n+1)/2) (slack 4.4e-05)",
+     true
+    ],
+    [
+     "n=37: identity n(n-1) - W = SOS, residual zero on 168 word classes (279 patterns)",
+     true
+    ],
+    [
+     "n=37: 17 Gram blocks PSD, min pivot 9.25e-12",
+     true
+    ]
+   ]
+  },
+  "spot29": {
+   "seconds": 1.4,
+   "checks": [
+    [
+     "n=29: random complex 3x3 tuples (ranks 3 and 1), relative error 1.4e-15, min block eigenvalue 0.0e+00",
+     true
+    ]
+   ]
+  },
+  "spot37": {
+   "seconds": 3.0,
+   "checks": [
+    [
+     "n=37: random complex 3x3 tuples (ranks 3 and 1), relative error 4.2e-16, min block eigenvalue 0.0e+00",
+     true
+    ]
+   ]
+  },
+  "w50": {
+   "seconds": 8.0,
+   "checks": [
+    [
+     "witness_n50_N1: tuple size 50",
+     true
+    ],
+    [
+     "witness_n50_N1: 50 distinct matrices symmetric PSD by exact LDL^T (d=50)",
+     true
+    ],
+    [
+     "witness_n50_N1: mu I - T >= 0 on the full space, exact LDL^T (50 positive, 0 zero pivots)",
+     true
+    ],
+    [
+     "witness_n50_N1: mu I - T >= 0 by S_m-block reduction (T checked entrywise)",
+     true
+    ],
+    [
+     "witness_n50_N1: <W>_psi/mu - (1-1/n) = 4.577061e-10 > 0",
+     true
+    ],
+    [
+     "witness_n50_N1: d = 50, N = 1",
+     true
+    ]
+   ]
+  },
+  "w51a": {
+   "seconds": 8.0,
+   "checks": [
+    [
+     "witness_n51_N1: tuple size 51",
+     true
+    ],
+    [
+     "witness_n51_N1: 51 distinct matrices symmetric PSD by exact LDL^T (d=51)",
+     true
+    ],
+    [
+     "witness_n51_N1: mu I - T >= 0 on the full space, exact LDL^T (51 positive, 0 zero pivots)",
+     true
+    ],
+    [
+     "witness_n51_N1: mu I - T >= 0 by S_m-block reduction (T checked entrywise)",
+     true
+    ],
+    [
+     "witness_n51_N1: <W>_psi/mu - (1-1/n) = 1.867512e-08 > 0",
+     true
+    ],
+    [
+     "witness_n51_N1: d = 51, N = 1",
+     true
+    ]
+   ]
+  },
+  "w51b": {
+   "seconds": 7.8,
+   "checks": [
+    [
+     "witness_n51_N2: tuple size 51",
+     true
+    ],
+    [
+     "witness_n51_N2: 51 distinct matrices symmetric PSD by exact LDL^T (d=50)",
+     true
+    ],
+    [
+     "witness_n51_N2: mu I - T >= 0 on the full space, exact LDL^T (50 positive, 0 zero pivots)",
+     true
+    ],
+    [
+     "witness_n51_N2: mu I - T >= 0 by S_m-block reduction (T checked entrywise)",
+     true
+    ],
+    [
+     "witness_n51_N2: <W>_psi/mu - (1-1/n) = 3.185425e-09 > 0",
+     true
+    ],
+    [
+     "witness_n51_N2: d = 50, N = 2",
+     true
+    ]
+   ]
+  },
+  "w52": {
+   "seconds": 2.0,
+   "checks": [
+    [
+     "rat52: tuple size 52",
+     true
+    ],
+    [
+     "rat52: 52 distinct matrices symmetric PSD by exact LDL^T (d=51)",
+     true
+    ],
+    [
+     "rat52: mu I - T >= 0 on the full space, exact LDL^T (50 positive, 1 zero pivots)",
+     true
+    ],
+    [
+     "rat52: mu I - T >= 0 by S_m-block reduction (T checked entrywise)",
+     true
+    ],
+    [
+     "rat52: <W>_psi/mu - (1-1/n) = 1.223608e-08 > 0",
+     true
+    ]
+   ]
+  },
+  "w100": {
+   "seconds": 2.6,
+   "checks": [
+    [
+     "rat100: tuple size 100",
+     true
+    ],
+    [
+     "rat100: 82 distinct matrices symmetric PSD by exact LDL^T (d=81)",
+     true
+    ],
+    [
+     "rat100: mu I - T >= 0 on the full space, exact LDL^T (80 positive, 1 zero pivots)",
+     true
+    ],
+    [
+     "rat100: mu I - T >= 0 by S_m-block reduction (T checked entrywise)",
+     true
+    ],
+    [
+     "rat100: <W>_psi/mu - (1-1/n) = 2.046952e-05 > 0",
+     true
+    ]
+   ]
+  },
+  "w2056": {
+   "seconds": 3.4,
+   "checks": [
+    [
+     "rank1_n2056: 2056 matrices w v v^T with w > 0",
+     true
+    ],
+    [
+     "rank1_n2056: T = t0 + (alpha I + beta J) entry by entry; t0 >= alpha, alpha + m beta",
+     true
+    ],
+    [
+     "rank1_n2056: lam_max(W)/lam_max(T) - (1-1/n) >= 3.170896e-06 > 0",
+     true
+    ]
+   ]
+  },
+  "family": {
+   "seconds": 1.2,
+   "checks": [
+    [
+     "family: scalar formulas = dense matrices (error 2.8e-13)",
+     true
+    ],
+    [
+     "family: T_phi - n Q_phi = Nq[(1-q)(p-2N(1-q)) - m(2-q)]",
+     true
+    ],
+    [
+     "family: bracket at q=0, p=2n(1+delta) equals 2 n delta > 0",
+     true
+    ],
+    [
+     "family: q=0 gives T_phi = n^2",
+     true
+    ],
+    [
+     "family: q=0, x=1/sqrt m gives T_eta = 2p^2/(sqrt m+1); 8/(sqrt m+1) < 1 iff m > 49",
+     true
+    ],
+    [
+     "family: T_std/T_eta at q=0 is (1-x)/((m-1)x)",
+     true
+    ],
+    [
+     "uniform family x=9/(m+8), N=2, q=1/2000, p=2n*1001/1000: T_phi > nQ_phi, T_eta, T_std for ALL m >= 50",
+     true
+    ],
+    [
+     "uniform family fails at m = 49 (as it must)",
+     true
+    ],
+    [
+     "uniform family, dense rebuild at n=52,53,62,100: excess 5.76e-10, 5.54e-10, 4.03e-10, 1.53e-10 > 0, equal to the exact formula within 6e-17",
+     true
+    ],
+    [
+     "x = 1/m does not work (report 2.7, slip 1)",
+     true
+    ],
+    [
+     "Thm C: Q_phi/T_phi = 54/(r^2(r+30))",
+     true
+    ],
+    [
+     "Thm C: T_phi - T_eta > 0 for all r >= 2",
+     true
+    ],
+    [
+     "Thm C: T_phi - T_std > 0 for all r >= 2",
+     true
+    ],
+    [
+     "Thm C: dense check r=2..5, roots-of-unity phases (error 1.0e-16)",
+     true
+    ],
+    [
+     "Thm C: r = 1 is degenerate (T has a phi-eta entry), so the family starts at r = 2",
+     true
+    ],
+    [
+     "Thm C lower: value at t = 1/sqrt(kappa) is 1/(kappa n)",
+     true
+    ],
+    [
+     "Thm C lower: n kappa_n >= 2 at n = 2, increasing in n",
+     true
+    ]
+   ]
+  },
+  "thmC": {
+   "seconds": 0.2,
+   "checks": [
+    [
+     "Thm C lower bound: 3000 random tuples, min slack -3.33e-16",
+     true
+    ]
+   ]
+  },
+  "w55": {
+   "seconds": 0.1,
+   "checks": [
+    [
+     "W55: identity I - W = SOS, residual zero on 51 word classes",
+     true
+    ],
+    [
+     "W55: 8 Gram blocks, strictly positive exact pivots off the kernel (min 2.26e-01)",
+     true
+    ],
+    [
+     "W55: kernel vector = feature values at A_i = I/5",
+     true
+    ],
+    [
+     "W55: 12 random complex 3x3 tuples, error 7.2e-16, max eigenvalue of W 0.576",
+     true
+    ]
+   ]
+  },
+  "ch17_9": {
+   "seconds": 0.6,
+   "checks": [
+    [
+     "(8,9): sum A_i = 9 I exactly, d = 45",
+     true
+    ],
+    [
+     "(8,9): all 9 matrices symmetric PSD, exact LDL^T",
+     true
+    ],
+    [
+     "(8,9): W 1 = lambda 1 with lambda = 51659635008560823133/37755832762368000000 = 1.368256 > 1",
+     true
+    ],
+    [
+     "(8,9): value agrees with the file",
+     true
+    ],
+    [
+     "(8,9): three-term recurrence gives the same value",
+     true
+    ]
+   ]
+  },
+  "ch17_10": {
+   "seconds": 1.5,
+   "checks": [
+    [
+     "(8,10): sum A_i = 10 I exactly, d = 55",
+     true
+    ],
+    [
+     "(8,10): all 10 matrices symmetric PSD, exact LDL^T",
+     true
+    ],
+    [
+     "(8,10): W 1 = lambda 1 with lambda = 1463134094101/1312200000000 = 1.115024 > 1",
+     true
+    ],
+    [
+     "(8,10): value agrees with the file",
+     true
+    ],
+    [
+     "(8,10): three-term recurrence gives the same value",
+     true
+    ]
+   ]
+  },
+  "ch17_th": {
+   "seconds": 1.0,
+   "checks": [
+    [
+     "ch17: projector entries (n-3)/(n-1), -(n-3)/((n-1)(n-2)), 2/((n-1)(n-2)); idempotent at n=5,7,9",
+     true
+    ],
+    [
+     "ch17: recurrence c' = c - kappa^2 s",
+     true
+    ],
+    [
+     "ch17: recurrence s' = c + (1-2beta)s - mu^2 t",
+     true
+    ],
+    [
+     "ch17: recurrence t' = s + t",
+     true
+    ],
+    [
+     "ch17: recurrence = exact products at (3,5),(5,6),(6,6),(6,7)",
+     true
+    ],
+    [
+     "ch17: S^(n-2,1) block norm of e*Pi*E_i squared is e^2 (n-3)/(n-2)",
+     true
+    ],
+    [
+     "ch17: PSD iff kappa^2 <= (1+beta(n-2))/(n-1), e^2 <= (1-beta)(n-2)/(n-3) (edge error 1.4e-15)",
+     true
+    ],
+    [
+     "ch17: charpoly of M - I is x(x^2 + 2 beta x + kappa^2 + mu^2)",
+     true
+    ],
+    [
+     "ch17: saturated kappa^2 + mu^2 - 2 beta = (3 - beta n)/(n-3)",
+     true
+    ],
+    [
+     "ch17: closed form of c_m (roots 1, exp(+-i theta), three initial values)",
+     true
+    ],
+    [
+     "ch17: cos((m-1/2)theta) > cos(theta/2) on the interval, m = 3..59 (hand proof in the report)",
+     true
+    ],
+    [
+     "ch17: ceilings {5: 5, 6: 6, 7: 8, 8: 11, 9: 13, 10: 16, 12: 23, 20: 62}",
+     true
+    ],
+    [
+     "ch17, e=0 family: -W_{8,n} <= I fails for n = 8..13, exact c_8 = -1.6526, -1.4607, -1.2852, -1.1872, -1.1034, -1.0374",
+     true
+    ],
+    [
+     "ch17: exact violation found at all 67 pairs (m,n) with m <= n < 3/(1-cos(2pi/m)), m in 7,8,9,10,12,20 []",
+     true
+    ]
+   ]
+  }
+ }
+}

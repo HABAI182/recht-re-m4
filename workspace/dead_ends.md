@@ -98,3 +98,40 @@
 - For the De Sa family no sum over used index sets is needed: the sum of all entries of a word is the same for every injective t (extend t to a permutation with `Equiv.Perm.isMultiplyPretransitive`).
 - `decide +kernel` over 720 permutations: use the rank-one form `v * (chain of inner products) * vᴴ`, not six matrix products, whose entries are expanded again for every path.
 - `leanchecker` here: every named target costs a full scan of the Mathlib folder (about 25 s), and a prefix target with several threads crashed (segfault, also on the core). Use `workspace/scratch/s14/Replay.lean` (same kernel replay, no scan) with one module per process; ten per process exhausts memory ("failed to read file").
+
+## Step 15: RechtRe7 in Lean
+- RESOLVED: `RechtRe7.target_proof` (lower bound iff n >= 11, upper bound iff n >= 9 for n >= 7, d >= 10). Statement frozen, hash in `m7_statement_sha256.txt`.
+- The audited 9 x 9 upper witness at n = 8 has 9-digit entries and needs a separate bound on lambda_max. `m7_witness_upper_n8_unital.json` is easier: entries below 2400, sum exactly 2400 I, ratio 1.0133. Rounding below scale c = 300 needs so much added identity that the ratio drops below 1.
+- No enumeration of 40320 tuples: recursion on subsets with a stored table (`CounterexampleRecursion.lean`), 255 vectors. Checking the whole table in one `decide +kernel` builds, but its kernel replay exceeds 4096 MB; use eight parts.
+- `audit_lean.py` does not see unused `public import` lines; run `src/m7_check_modules.py`. Six Lean processes at once again gave a false "failed to read file" error in the audit; three are fine.
+
+## Step 16: k = 2 window, Channels 16 and 17
+- RESOLVED (exact, not refereed): k = 2 holds for n = 3..37 and fails for every n >= 50. Open: 38..49. Do not search for certificates at n >= 50.
+- The cut P <= 2I at Level 3 is too weak even at n = 29. Use the n-dependent sharp constant sqrt((sqrt n+1)/2); it is tight up to n = 37 and fails at 38. Level 4 with the cut is loose from n = 45.
+- Violations near n = 50 are about 1e-10, so SLSQP or Adam on the ratio reports "no counterexample". Use the second-order form (`src/wv_k2_second_order.py`), deflate the rotation of phi (exact null vector) and impose T_12 = 0.
+- `center()` returns t = 0.0 on solver failure. Randomising the moment scaling fixes it in seconds (`wv_k2_cut_cert.py n seed`); accept only by the exact test.
+- Theorem L extraction from an SDP optimum is ill-conditioned; average with moments of genuine random tuples first.
+
+## Step 17: referee of step 16, and m = 8 probe
+- RESOLVED: all step 16 claims pass an independent audit (`src/s16_referee_verify.py`, 122 checks, 8 s). The Theorem C family needs r >= 2, and complex phases for odd r.
+- For all n >= 52 use x = 9/(m+8), i.e. v_b = e_b + (2/m) 1, N = 2, q = 1/2000, p = 2n * 1001/1000. No limit argument is needed. Do not formalise a dense n = 52 or n = 100 matrix.
+- m = 8: pruned L9 basis P0 (injective words <= 4, max block 30) is tight numerically at (8,14) lower and (8,11) upper. Scale moments by n^-(word length); n^-(number of letters) stalls at 1e-3.
+- Using one tableau placement per feature instead of all is wrong for shapes with unequal columns, e.g. (2,1). Keep the self-test in `m8_pruned_l9_probe.py`.
+
+## Step 18: WeakVarK2 in Lean, and uniform m = 8 certificates
+- RESOLVED: `WeakVarK2.target_proof` (k = 2 fails for all n >= 52, d >= n - 1). Statement frozen, hash in `weakvark2_statement_sha256.txt`. Work with the frame `a phi phi^T + b I + c J` and one lemma for the sum of conjugates; no dense matrix is needed.
+- RESOLVED (exact, own verifier, not refereed): m = 8 lower side holds iff n >= 14, upper side iff n >= 11 (`m8_p0_uniform_cert_{L,U}.json`). Degree 1 in 1/n with 14 bits is enough on both sides; no need for P1 or for Zhong's range n >= 32.
+- `Replay.lean` on a Mathlib-heavy module can exceed 4096 MB when two modules share a process ("failed to read file"). One module per process works.
+- The lower witness at (8,13) needs kappa to 3 digits (359/1000); with 2 digits (7/20) the value is only -0.976.
+- PSD check without Young tableaux: use mean-zero functions of j letters and Moebius inversion over partial matchings; five polynomial matrices of size <= 54 (see `m8_p0_verify_uniform.py`).
+
+## Step 20: m = 8 referee round 2
+- RESOLVED: `m8_p0_uniform_cert_{L,U}.json` and all nine m = 8 witnesses pass a second audit (`src/m8_referee_r2_verify.py`, 347 checks, 19 s).
+- The stored `num`/denominator is the kernel value K(u,v) itself. Do not add a weight n^L/(n)_#: it agrees on one-letter words only, and the blocks stay positive with the wrong weight, so only the identity exposes the mistake.
+- With features averaged over free letters, direct expansion works: L in s = n - 14 without multiplier; U in s = n - 11 (multiplier n for Ak_1, Ak_2); U:Ak_0 needs n = 11..14 one by one, then s = n - 15.
+
+## Step 21: unified paper and articles
+- PRIOR ART: two-sided thresholds for m = 4..7, n0^-(m) >= ceil(1/(1-cos(pi/m))) and n >= csc^2(pi/(2m)) were announced by others in 2026 (Eriksson, an anonymous Zenodo record, de Vries). Do not call them new. Not found elsewhere by keyword search: (7,8) upper failure, m = 8, the S^(n-2,2) upper bound, the k = 2 results.
+- In Albar-Junge-Zhao (arXiv:1803.02435) `d` is the number of factors, not the matrix dimension.
+- Remark rem:L8 needs m <= 2r+1, so it does not apply to m = 8 at order 3. The paper now argues directly.
+- `audit_lean.py --mod-name RechtRe7` does not read `RechtRe_unified_zh.md`; its empty warning list is vacuous. Call `check_article_hygiene(dir, "RechtRe_unified")` as well.

@@ -9,3 +9,5 @@ import AutoMath.RechtRe6.Statement
 import AutoMath.RechtRe6.Solution
 import AutoMath.RechtRe7.Statement
 import AutoMath.RechtRe7.Solution
+import AutoMath.WeakVarK2.Statement
+import AutoMath.WeakVarK2.Solution

@@ -1,0 +1,208 @@
+{
+ "phase": "step17_referee_s16",
+ "status": "COMPLETE",
+ "overall": "PASS",
+ "corrections_required": 2,
+ "verifier": {
+  "script": "src/s16_referee_verify.py",
+  "sha256": "6dfab2148f07d7c4aa970c5a94cebe20f686f6bd5f33e096c3ec4062598655dc",
+  "checks_passed": 122,
+  "checks_total": 122,
+  "exit_code": 0,
+  "imports_from_src": false
+ },
+ "claims": {
+  "lemma_K_sharp": {
+   "verdict": "PASS",
+   "constant": "(sqrt(n)+1)/2",
+   "basis": "hand proof redone, symbolic identities, 7500 random tuples"
+  },
+  "k2_certificates_29_37": {
+   "verdict": "PASS",
+   "n": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "word_classes": 168,
+   "gram_blocks": 17,
+   "cut_constant_valid": true,
+   "depends_on": "lemma_K_sharp"
+  },
+  "k2_counterexamples": {
+   "verdict": "PASS",
+   "n": [
+    50,
+    51,
+    52,
+    100,
+    2056
+   ]
+  },
+  "k2_fails_all_n_ge_52": {
+   "verdict": "PASS",
+   "simplified": "uniform family x=9/(m+8), N=2, q=1/2000, p=2n*1001/1000, m=n-2"
+  },
+  "theorem_C": {
+   "verdict": "PASS",
+   "after_corrections": [
+    "C1: family needs r >= 2; odd r needs complex phases (r = 1 does not exist)",
+    "C2: the case sqrt(kappa)|P psi| < 1 is missing in the lower bound; closed by n*kappa_n >= 2"
+   ],
+   "lower": "1-rho_n >= 2/(n(sqrt n+1))",
+   "upper": "54/(r^2(r+30)) at n=2r^2, r>=2"
+  },
+  "W55_upper": {
+   "verdict": "PASS",
+   "word_classes": 51,
+   "n0_plus_5": 5,
+   "note": "n >= 6 from Lean RechtRe5; n = 5 not in Lean"
+  },
+  "ch17_witnesses": {
+   "verdict": "PASS",
+   "pairs": [
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "n0_plus_8_lower_bound": 11
+  },
+  "ch17_general_theorem": {
+   "verdict": "PASS",
+   "range": "m <= n < 3/(1-cos(2pi/m))",
+   "empty_for_m": [
+    5,
+    6
+   ]
+  }
+ },
+ "extra_exact": {
+  "n0_8_lower_bound": 14,
+  "c8_at_n13": -1.0374
+ },
+ "k2_status": {
+  "holds": "n <= 37 (n <= 28 from earlier certificates, not rechecked)",
+  "open": [
+   38,
+   49
+  ],
+  "fails": "n >= 50"
+ },
+ "lean_recommendation": {
+  "module": "AutoMath/WeakVarK2",
+  "statement": "for all n >= 52 and d >= n-1, not WeakVarHolds n 2 d",
+  "witness": "uniform family, no dense matrices",
+  "fallback": "n = 52, d = 51"
+ },
+ "m8_probe": {
+  "numeric_only": true,
+  "feasible": true,
+  "recommended_basis": "P0",
+  "runs": [
+   {
+    "basis": "P0",
+    "n": 14,
+    "side": "lower",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.9847552542318969,
+    "dual": 0.9847552652079511,
+    "status": "AlmostSolved",
+    "max_block": 30
+   },
+   {
+    "basis": "P0",
+    "n": 15,
+    "side": "lower",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.9418729738894867,
+    "dual": 0.9418730136969231,
+    "status": "AlmostSolved",
+    "max_block": 30
+   },
+   {
+    "basis": "P0",
+    "n": 12,
+    "side": "upper",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.9999998733435418,
+    "dual": 0.9999998865683231,
+    "status": "AlmostSolved",
+    "max_block": 30
+   },
+   {
+    "basis": "P0",
+    "n": 11,
+    "side": "upper",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.9999987777344264,
+    "dual": 0.9999988832909421,
+    "status": "AlmostSolved",
+    "max_block": 30
+   },
+   {
+    "basis": "P1",
+    "n": 14,
+    "side": "lower",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.9847533470685661,
+    "dual": 0.9847534043770768,
+    "status": "AlmostSolved",
+    "max_block": 44
+   },
+   {
+    "basis": "P1",
+    "n": 15,
+    "side": "lower",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.9418728182586609,
+    "dual": 0.9418728327469787,
+    "status": "AlmostSolved",
+    "max_block": 44
+   },
+   {
+    "basis": "P1",
+    "n": 11,
+    "side": "upper",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.999999940040376,
+    "dual": 0.9999999446842646,
+    "status": "Solved",
+    "max_block": 44
+   },
+   {
+    "basis": "P1",
+    "n": 12,
+    "side": "upper",
+    "scaling": "n^-len*2^(len-k)",
+    "primal": 0.9999995710182572,
+    "dual": 0.9999996083913294,
+    "status": "AlmostSolved",
+    "max_block": 44
+   }
+  ],
+  "suggests": {
+   "n0_8": 14,
+   "n0_plus_8": 11
+  },
+  "not_checked": [
+   "reduced counts 583 and 1352",
+   "exact rounding",
+   "other n"
+  ],
+  "within_timebox": true
+ },
+ "literature_checked": false,
+ "lean": false,
+ "files_under_AutoMath_touched": false
+}

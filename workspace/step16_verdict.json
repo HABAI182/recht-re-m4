@@ -1,0 +1,96 @@
+{
+ "phase": "step16_k2_ch17_audit",
+ "status": "COMPLETE",
+ "k2": {
+  "holds_exact": [
+   3,
+   37
+  ],
+  "holds_new": [
+   29,
+   37
+  ],
+  "open": [
+   38,
+   49
+  ],
+  "fails": "all n >= 50",
+  "depends_on": "n=29..37 use the sharp Lemma K (hand proof in step16_report.md 2.3), not refereed",
+  "witnesses": {
+   "50": 4.577060819372794e-10,
+   "51": 1.867511984546966e-08,
+   "52": 1.2236078321108377e-08,
+   "100": 2.0469515073331673e-05,
+   "2056_rank1": 3.1708960254468013e-06
+  }
+ },
+ "lemma_K": {
+  "channel16_true": true,
+  "sharp_constant": "(sqrt(n)+1)/2",
+  "improved": true
+ },
+ "theorem_C": {
+  "true": true,
+  "lower": "1-rho_n >= 2/(n(sqrt n+1))",
+  "upper": "1-rho_n <= 108 sqrt2 n^(-3/2) along n=2r^2"
+ },
+ "theorem_B": true,
+ "theorem_L": "numerical extraction at n=3,4 only",
+ "conjecture_S_disproved": true,
+ "channel17": {
+  "recurrence": true,
+  "values_exact": true,
+  "general_theorem": true,
+  "vacuous_for_m": [
+   5,
+   6
+  ],
+  "n0_plus_8_lower_bound": 11,
+  "not_checked": [
+   "L8 unbounded",
+   "abcd sufficiency at m=8",
+   "P0-P3 counts",
+   "first-order claims at (8,14)"
+  ]
+ },
+ "W55_upper": {
+  "holds": true,
+  "n0_plus_5": 5,
+  "certificate": "workspace/m5_n5_upper_cert.json"
+ },
+ "pruned_L7_m6": {
+  "certifies": [
+   "L8",
+   "U7",
+   "L12",
+   "U12"
+  ],
+  "max_block": 15,
+  "recommend_pruned_L9": true
+ },
+ "slips": [
+  "task text: x=1/m must be x~1/sqrt(m)",
+  "Lemma K not sharp in Channel 16",
+  "Channel 17 theorem is vacuous for m=5,6"
+ ],
+ "literature_checked": false,
+ "lean": false,
+ "sha256": {
+  "m5_n5_upper_cert.json": "b7a2b5ab8ae2bc4b93b57af6bbc89b3094d59b9278fa5af134caffe0b0c33bd4",
+  "s16_k2_cutcert_n29.json": "03d5db8e902fd11ed9b79e5593dbf7740981f4ff24976095cf1f1f9503d5c05f",
+  "s16_k2_cutcert_n30.json": "d22d2098b0d9cab76c5b31268cfd52f2ee5d276a5b4e5c48d202e945de297e4c",
+  "s16_k2_cutcert_n31.json": "690ba8cbba93d09a14422f7d25ea45d07d55cd624a3de6063d2b1753120ee4a3",
+  "s16_k2_cutcert_n32.json": "30deee3689aee42c5ae5adba68ffad4efc0bae30795a7f6fb84abba7f6d7cd57",
+  "s16_k2_cutcert_n33.json": "d4775fe620918007ba0d2e7efbd8d55661d15f3c177c51e99622aae19d0faa97",
+  "s16_k2_cutcert_n34.json": "b11166f3c65266ac1e300ef7ed41f73d3d9d1d95ffbcd848bcb87a4d0b398527",
+  "s16_k2_cutcert_n35.json": "abb3cb2c1eda5d2d605e8e53c0e3e7eaf954b2deafc0bd9b98b3c972e59bc478",
+  "s16_k2_cutcert_n36.json": "f7731056cc40beb451af11266874788a6505d367e221ac48acc1c5a75b096e87",
+  "s16_k2_cutcert_n37.json": "b34fcf23438c51cda365a37d564734cf41e0aa3df84a01a724f4878022a03431",
+  "s16_k2_rational_witnesses.json": "d254b1e4ba6e65bb8e7f6e757bd2f740a32c9804e562a1083a26668c498569b1",
+  "s16_k2_witness_n50_N1.json": "4663b11bb20b30ded4ea364639188555deb1e9f47f06dcb95ce6b76d913727b4",
+  "s16_k2_witness_n51_N1.json": "48bedfa94f7117c9587be3ad3f3226dc394b749c6dc14bd93b791dcded31d3ee",
+  "s16_k2_witness_n51_N2.json": "070431ec41b41a1dedf1b012b6aa61315ad66c3fe751c9667e7b197cd4f91c62",
+  "s16_m8_n10_upper_rational.json": "a9ef300dd1fcccb1b5d77ac149f2f30fc71f645bbc69de80dababfbb46d326e3",
+  "s16_m8_n9_upper_rational.json": "7ceffeb780291254a8bfea5a9127abe5711cdd6f1f4f88da0a6c26e620dfcccf"
+ }
+}

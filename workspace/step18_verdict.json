@@ -1,0 +1,89 @@
+{
+ "phase": "step18_weakvark2_lean_and_m8_uniform",
+ "status": "COMPLETE",
+ "mission1_weakvark2": {
+  "theorem": "for all n >= 52 and d >= n-1, WeakVarHolds n 2 d is false",
+  "lean_module": "AutoMath/WeakVarK2",
+  "statement_sha256": "bf9871984621c0945364fcdd78dcd5eb6bc4d54f33e55f2004a7a200047fa619",
+  "audit_full_passed": true,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "lint_warnings": [],
+  "kernel_replay": "Statement (16 constants) and Solution (74 constants) accepted; a tampered target_proof is rejected",
+  "public_imports_checked": "both Statement imports are needed; Solution imports only the Statement",
+  "frozen_modules_unchanged": true
+ },
+ "mission2_m8": {
+  "lower": {
+   "holds_iff": "n >= 14 (for n >= 8)",
+   "certificate": "workspace/m8_p0_uniform_cert_L.json"
+  },
+  "upper": {
+   "holds_iff": "n >= 11 (for n >= 8)",
+   "certificate": "workspace/m8_p0_uniform_cert_U.json"
+  },
+  "uniform_in_n": true,
+  "uses_zhong_theorem": false,
+  "degree_in_1_over_n": 1,
+  "rounding_bits": 14,
+  "numeric_table": "workspace/m8_p0_table.json (floating point only)",
+  "verifier": {
+   "script": "src/m8_p0_verify_uniform.py",
+   "passed": true,
+   "checks": 49,
+   "max_random_identity_residual": 4.2205695251499064e-15
+  },
+  "witnesses": {
+   "lower": {
+    "8": {
+     "d": 8,
+     "lambda": -1.6455490084208328
+    },
+    "9": {
+     "d": 9,
+     "lambda": -1.45606861416653
+    },
+    "10": {
+     "d": 10,
+     "lambda": -1.2960804077066552
+    },
+    "11": {
+     "d": 11,
+     "lambda": -1.1871747819140626
+    },
+    "12": {
+     "d": 12,
+     "lambda": -1.097366224484701
+    },
+    "13": {
+     "d": 13,
+     "lambda": -1.034824492725962
+    }
+   },
+   "upper": {
+    "8": {
+     "d": 36,
+     "lambda": 1.8751176304756367
+    },
+    "9": {
+     "d": 45,
+     "lambda": 1.4136355852110798
+    },
+    "10": {
+     "d": 55,
+     "lambda": 1.115023696159884
+    }
+   }
+  },
+  "witness_file": "workspace/m8_rational_witnesses.json"
+ },
+ "not_done": [
+  "m = 8 is not formalised in Lean",
+  "the m = 8 certificates have not been audited by a separate referee session",
+  "no literature search, so priority is unchecked",
+  "k = 2 remains open for n = 38..49, and n = 50, 51 are not in Lean"
+ ]
+}

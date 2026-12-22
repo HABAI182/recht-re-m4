@@ -1,0 +1,3116 @@
+{
+ "phase": "step20_m8_referee_round2",
+ "verdict": "PASS",
+ "passed": true,
+ "claims": {
+  "lower": "W >= -I for all d iff n >= 14 (n >= 8)",
+  "upper": "W <= I for all d iff n >= 11 (n >= 8)",
+  "norm": "|W| <= 1 for all d iff n >= 14 (n >= 8)"
+ },
+ "cleared_for_paper": true,
+ "checks_total": 347,
+ "checks_passed": 347,
+ "checks_by_part": {
+  "check1": 39,
+  "check2": 244,
+  "check3": 64
+ },
+ "exit_code": 0,
+ "seconds": 30.1,
+ "blocks": [
+  {
+   "block": "U:Ak_0",
+   "psd_below": false,
+   "size": 14,
+   "cancelled": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 15,
+   "points": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "power": 0,
+   "matrices": 19,
+   "pivots": 266,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_1",
+   "psd_below": false,
+   "size": 30,
+   "cancelled": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 1,
+   "matrices": 16,
+   "pivots": 480,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_2",
+   "psd_below": false,
+   "size": 25,
+   "cancelled": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 1,
+   "matrices": 13,
+   "pivots": 325,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_11",
+   "psd_below": false,
+   "size": 25,
+   "cancelled": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 8,
+   "pivots": 200,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_3",
+   "psd_below": false,
+   "size": 9,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 9,
+   "pivots": 81,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_21",
+   "psd_below": false,
+   "size": 18,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 72,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_111",
+   "psd_below": false,
+   "size": 9,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 36,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_4",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_31",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_22",
+   "psd_below": true,
+   "size": 2,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 4,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_211",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "U:Ak_1111",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_0",
+   "psd_below": true,
+   "size": 5,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 12,
+   "pivots": 60,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_1",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 12,
+   "pivots": 120,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_2",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 6,
+   "pivots": 60,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_11",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 5,
+   "pivots": 50,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_3",
+   "psd_below": true,
+   "size": 5,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 20,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_21",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 40,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_111",
+   "psd_below": false,
+   "size": 5,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 20,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_4",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_31",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_22",
+   "psd_below": true,
+   "size": 2,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 4,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_211",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "U:A0_1111",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 11,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_0",
+   "psd_below": false,
+   "size": 15,
+   "cancelled": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 9,
+   "pivots": 135,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_1",
+   "psd_below": false,
+   "size": 30,
+   "cancelled": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 9,
+   "pivots": 270,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_2",
+   "psd_below": false,
+   "size": 25,
+   "cancelled": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 9,
+   "pivots": 225,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_11",
+   "psd_below": false,
+   "size": 25,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 5,
+   "pivots": 125,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_3",
+   "psd_below": false,
+   "size": 9,
+   "cancelled": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 9,
+   "pivots": 81,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_21",
+   "psd_below": false,
+   "size": 18,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 72,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_111",
+   "psd_below": false,
+   "size": 9,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 36,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_4",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_31",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_22",
+   "psd_below": true,
+   "size": 2,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 4,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_211",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "L:Ak_1111",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_0",
+   "psd_below": true,
+   "size": 5,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 6,
+   "pivots": 30,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_1",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 6,
+   "pivots": 60,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_2",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 6,
+   "pivots": 60,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_11",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 5,
+   "pivots": 50,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_3",
+   "psd_below": true,
+   "size": 5,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 20,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_21",
+   "psd_below": false,
+   "size": 10,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 40,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_111",
+   "psd_below": false,
+   "size": 5,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 4,
+   "pivots": 20,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_4",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_31",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_22",
+   "psd_below": true,
+   "size": 2,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 4,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_211",
+   "psd_below": true,
+   "size": 3,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 6,
+   "bits": 6
+  },
+  {
+   "block": "L:A0_1111",
+   "psd_below": true,
+   "size": 1,
+   "cancelled": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "start": 14,
+   "points": [],
+   "power": 0,
+   "matrices": 2,
+   "pivots": 2,
+   "bits": 6
+  }
+ ],
+ "checks": {
+  "check1": [
+   {
+    "check": "L: 1795 entries, no duplicate, all 499 + 2885 ordered orbits present",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L: the denominator is n^a prod (n-j)^e_j with 1 <= j <= 7, positive for n >= 8",
+    "ok": true,
+    "detail": "e = [0, 1, 1, 1, 1, 1, 1, 1]"
+   },
+   {
+    "check": "L: patterns receiving a term = patterns with a cut rev(u)v or rev(u)av",
+    "ok": true,
+    "detail": "2396 of 26443"
+   },
+   {
+    "check": "L: no unreachable pattern receives any term",
+    "ok": true,
+    "detail": "24047 unreachable"
+   },
+   {
+    "check": "L: residual is the zero rational function on every pattern",
+    "ok": true,
+    "detail": "nonzero: 0"
+   },
+   {
+    "check": "L: control, wrong sign rejected",
+    "ok": true,
+    "detail": "nonzero: 1"
+   },
+   {
+    "check": "L: control, tampered coefficient rejected",
+    "ok": true,
+    "detail": "4/4"
+   },
+   {
+    "check": "U: 1795 entries, no duplicate, all 499 + 2885 ordered orbits present",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U: the denominator is n^a prod (n-j)^e_j with 1 <= j <= 7, positive for n >= 8",
+    "ok": true,
+    "detail": "e = [0, 1, 1, 1, 1, 1, 1, 1]"
+   },
+   {
+    "check": "U: patterns receiving a term = patterns with a cut rev(u)v or rev(u)av",
+    "ok": true,
+    "detail": "2396 of 26443"
+   },
+   {
+    "check": "U: no unreachable pattern receives any term",
+    "ok": true,
+    "detail": "24047 unreachable"
+   },
+   {
+    "check": "U: residual is the zero rational function on every pattern",
+    "ok": true,
+    "detail": "nonzero: 0"
+   },
+   {
+    "check": "U: control, wrong sign rejected",
+    "ok": true,
+    "detail": "nonzero: 1"
+   },
+   {
+    "check": "U: control, tampered coefficient rejected",
+    "ok": true,
+    "detail": "4/4"
+   },
+   {
+    "check": "U: random complex tuple n=11 d=2 A0 = 0: identity, and all 12 summands >= 0",
+    "ok": true,
+    "detail": "err=2.2e-15 min over k=2.95e-02 A0 part=-4.7e-16"
+   },
+   {
+    "check": "U: random complex tuple n=11 d=2 A0 > 0: identity, and all 12 summands >= 0",
+    "ok": true,
+    "detail": "err=6.7e-16 min over k=2.46e-02 A0 part=1.5e-01"
+   },
+   {
+    "check": "U: random complex tuple n=11 d=3 A0 = 0: identity, and all 12 summands >= 0",
+    "ok": true,
+    "detail": "err=2.4e-15 min over k=3.75e-02 A0 part=-7.3e-15"
+   },
+   {
+    "check": "U: random complex tuple n=11 d=3 A0 > 0: identity, and all 12 summands >= 0",
+    "ok": true,
+    "detail": "err=5.1e-15 min over k=3.43e-02 A0 part=1.4e-01"
+   },
+   {
+    "check": "U: random complex tuple n=11 d=4 A0 = 0: identity, and all 12 summands >= 0",
+    "ok": true,
+    "detail": "err=4.4e-15 min over k=4.76e-02 A0 part=-6.4e-15"
+   },
+   {
+    "check": "U: random complex tuple n=11 d=4 A0 > 0: identity, and all 12 summands >= 0",
+    "ok": true,
+    "detail": "err=3.1e-15 min over k=1.06e-02 A0 part=3.0e-01"
+   },
+   {
+    "check": "U: random complex tuple n=12 d=2 A0 = 0: identity, and all 13 summands >= 0",
+    "ok": true,
+    "detail": "err=3.3e-15 min over k=2.59e-02 A0 part=2.3e-15"
+   },
+   {
+    "check": "U: random complex tuple n=12 d=2 A0 > 0: identity, and all 13 summands >= 0",
+    "ok": true,
+    "detail": "err=4.7e-16 min over k=1.96e-02 A0 part=3.7e-01"
+   },
+   {
+    "check": "U: random complex tuple n=12 d=3 A0 = 0: identity, and all 13 summands >= 0",
+    "ok": true,
+    "detail": "err=4.4e-15 min over k=2.15e-02 A0 part=-3.5e-15"
+   },
+   {
+    "check": "U: random complex tuple n=12 d=3 A0 > 0: identity, and all 13 summands >= 0",
+    "ok": true,
+    "detail": "err=2.7e-15 min over k=2.60e-02 A0 part=2.1e-01"
+   },
+   {
+    "check": "U: random complex tuple n=12 d=4 A0 = 0: identity, and all 13 summands >= 0",
+    "ok": true,
+    "detail": "err=5.1e-15 min over k=3.70e-02 A0 part=-8.8e-15"
+   },
+   {
+    "check": "U: random complex tuple n=12 d=4 A0 > 0: identity, and all 13 summands >= 0",
+    "ok": true,
+    "detail": "err=4.9e-15 min over k=2.14e-02 A0 part=1.4e-01"
+   },
+   {
+    "check": "L: random complex tuple n=14 d=2 A0 = 0: identity, and all 15 summands >= 0",
+    "ok": true,
+    "detail": "err=8.7e-15 min over k=9.87e-03 A0 part=-2.7e-15"
+   },
+   {
+    "check": "L: random complex tuple n=14 d=2 A0 > 0: identity, and all 15 summands >= 0",
+    "ok": true,
+    "detail": "err=3.8e-15 min over k=9.28e-03 A0 part=7.4e-02"
+   },
+   {
+    "check": "L: random complex tuple n=14 d=3 A0 = 0: identity, and all 15 summands >= 0",
+    "ok": true,
+    "detail": "err=4.4e-15 min over k=1.42e-02 A0 part=-2.7e-15"
+   },
+   {
+    "check": "L: random complex tuple n=14 d=3 A0 > 0: identity, and all 15 summands >= 0",
+    "ok": true,
+    "detail": "err=3.1e-15 min over k=1.14e-02 A0 part=1.5e-01"
+   },
+   {
+    "check": "L: random complex tuple n=14 d=4 A0 = 0: identity, and all 15 summands >= 0",
+    "ok": true,
+    "detail": "err=5.8e-15 min over k=2.00e-02 A0 part=-5.3e-15"
+   },
+   {
+    "check": "L: random complex tuple n=14 d=4 A0 > 0: identity, and all 15 summands >= 0",
+    "ok": true,
+    "detail": "err=3.3e-15 min over k=1.14e-02 A0 part=8.8e-02"
+   },
+   {
+    "check": "L: random complex tuple n=15 d=2 A0 = 0: identity, and all 16 summands >= 0",
+    "ok": true,
+    "detail": "err=2.7e-15 min over k=1.90e-02 A0 part=2.1e-15"
+   },
+   {
+    "check": "L: random complex tuple n=15 d=2 A0 > 0: identity, and all 16 summands >= 0",
+    "ok": true,
+    "detail": "err=3.6e-15 min over k=1.34e-02 A0 part=1.6e-01"
+   },
+   {
+    "check": "L: random complex tuple n=15 d=3 A0 = 0: identity, and all 16 summands >= 0",
+    "ok": true,
+    "detail": "err=1.2e-14 min over k=1.35e-02 A0 part=-8.5e-15"
+   },
+   {
+    "check": "L: random complex tuple n=15 d=3 A0 > 0: identity, and all 16 summands >= 0",
+    "ok": true,
+    "detail": "err=3.6e-15 min over k=7.97e-03 A0 part=1.8e-01"
+   },
+   {
+    "check": "L: random complex tuple n=15 d=4 A0 = 0: identity, and all 16 summands >= 0",
+    "ok": true,
+    "detail": "err=5.3e-15 min over k=1.88e-02 A0 part=-5.7e-15"
+   },
+   {
+    "check": "L: random complex tuple n=15 d=4 A0 > 0: identity, and all 16 summands >= 0",
+    "ok": true,
+    "detail": "err=5.3e-15 min over k=1.41e-02 A0 part=1.3e-01"
+   },
+   {
+    "check": "subset DP equals the literal sum over injective words (n=5, length 4)",
+    "ok": true,
+    "detail": "7.1e-14"
+   }
+  ],
+  "check2": [
+   {
+    "check": "U:Ak_0: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "15"
+   },
+   {
+    "check": "U:Ak_0: y_w = n^-|w| in the kernel identically in n",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_0: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-15, n^0, 15 matrices, points [11, 12, 13, 14]"
+   },
+   {
+    "check": "U:Ak_0: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_0: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_1: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "30"
+   },
+   {
+    "check": "U:Ak_1: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^1, 16 matrices"
+   },
+   {
+    "check": "U:Ak_1: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_1: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_2: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "25"
+   },
+   {
+    "check": "U:Ak_2: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^1, 13 matrices"
+   },
+   {
+    "check": "U:Ak_2: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_2: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_11: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "25"
+   },
+   {
+    "check": "U:Ak_11: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 8 matrices"
+   },
+   {
+    "check": "U:Ak_11: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_11: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_3: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "9"
+   },
+   {
+    "check": "U:Ak_3: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 9 matrices"
+   },
+   {
+    "check": "U:Ak_3: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_3: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_21: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "18"
+   },
+   {
+    "check": "U:Ak_21: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 4 matrices"
+   },
+   {
+    "check": "U:Ak_21: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_21: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "9"
+   },
+   {
+    "check": "U:Ak_111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 4 matrices"
+   },
+   {
+    "check": "U:Ak_111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_4: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "U:Ak_4: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:Ak_4: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_4: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_31: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "U:Ak_31: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:Ak_31: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_31: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_22: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "2"
+   },
+   {
+    "check": "U:Ak_22: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:Ak_22: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_22: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_211: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "U:Ak_211: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:Ak_211: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_211: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:Ak_1111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "U:Ak_1111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:Ak_1111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:Ak_1111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_0: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "5"
+   },
+   {
+    "check": "U:A0_0: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 12 matrices"
+   },
+   {
+    "check": "U:A0_0: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_0: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_1: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "U:A0_1: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 12 matrices"
+   },
+   {
+    "check": "U:A0_1: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_1: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_2: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "U:A0_2: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 6 matrices"
+   },
+   {
+    "check": "U:A0_2: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_2: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_11: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "U:A0_11: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 5 matrices"
+   },
+   {
+    "check": "U:A0_11: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_11: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_3: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "5"
+   },
+   {
+    "check": "U:A0_3: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 4 matrices"
+   },
+   {
+    "check": "U:A0_3: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_3: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_21: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "U:A0_21: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 4 matrices"
+   },
+   {
+    "check": "U:A0_21: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_21: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "5"
+   },
+   {
+    "check": "U:A0_111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 4 matrices"
+   },
+   {
+    "check": "U:A0_111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_4: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "U:A0_4: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:A0_4: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_4: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_31: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "U:A0_31: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:A0_31: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_31: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_22: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "2"
+   },
+   {
+    "check": "U:A0_22: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:A0_22: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_22: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_211: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "U:A0_211: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:A0_211: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_211: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "U:A0_1111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "U:A0_1111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-11, n^0, 2 matrices"
+   },
+   {
+    "check": "U:A0_1111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "U:A0_1111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_0: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "15"
+   },
+   {
+    "check": "L:Ak_0: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 9 matrices"
+   },
+   {
+    "check": "L:Ak_0: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_0: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_1: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "30"
+   },
+   {
+    "check": "L:Ak_1: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 9 matrices"
+   },
+   {
+    "check": "L:Ak_1: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_1: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_2: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "25"
+   },
+   {
+    "check": "L:Ak_2: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 9 matrices"
+   },
+   {
+    "check": "L:Ak_2: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_2: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_11: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "25"
+   },
+   {
+    "check": "L:Ak_11: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 5 matrices"
+   },
+   {
+    "check": "L:Ak_11: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_11: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_3: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "9"
+   },
+   {
+    "check": "L:Ak_3: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 9 matrices"
+   },
+   {
+    "check": "L:Ak_3: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_3: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_21: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "18"
+   },
+   {
+    "check": "L:Ak_21: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 4 matrices"
+   },
+   {
+    "check": "L:Ak_21: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_21: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "9"
+   },
+   {
+    "check": "L:Ak_111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 4 matrices"
+   },
+   {
+    "check": "L:Ak_111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_4: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "L:Ak_4: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:Ak_4: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_4: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_31: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "L:Ak_31: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:Ak_31: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_31: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_22: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "2"
+   },
+   {
+    "check": "L:Ak_22: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:Ak_22: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_22: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_211: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "L:Ak_211: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:Ak_211: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_211: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:Ak_1111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "L:Ak_1111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:Ak_1111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:Ak_1111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_0: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "5"
+   },
+   {
+    "check": "L:A0_0: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 6 matrices"
+   },
+   {
+    "check": "L:A0_0: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_0: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_1: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "L:A0_1: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 6 matrices"
+   },
+   {
+    "check": "L:A0_1: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_1: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_2: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "L:A0_2: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 6 matrices"
+   },
+   {
+    "check": "L:A0_2: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_2: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_11: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "L:A0_11: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 5 matrices"
+   },
+   {
+    "check": "L:A0_11: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_11: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_3: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "5"
+   },
+   {
+    "check": "L:A0_3: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 4 matrices"
+   },
+   {
+    "check": "L:A0_3: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_3: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_21: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "L:A0_21: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 4 matrices"
+   },
+   {
+    "check": "L:A0_21: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_21: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "5"
+   },
+   {
+    "check": "L:A0_111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 4 matrices"
+   },
+   {
+    "check": "L:A0_111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_4: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "L:A0_4: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:A0_4: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_4: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_31: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "L:A0_31: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:A0_31: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_31: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_22: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "2"
+   },
+   {
+    "check": "L:A0_22: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:A0_22: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_22: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_211: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "3"
+   },
+   {
+    "check": "L:A0_211: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:A0_211: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_211: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L:A0_1111: size = multiplicity, symmetric",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "check": "L:A0_1111: every coefficient matrix positive definite, Fraction LDL^T",
+    "ok": true,
+    "detail": "s=n-14, n^0, 2 matrices"
+   },
+   {
+    "check": "L:A0_1111: every coefficient matrix has a dyadic lower-triangular T, T^tCT strictly diagonally dominant",
+    "ok": true,
+    "detail": "bits <= 6"
+   },
+   {
+    "check": "L:A0_1111: control, negated and altered matrices rejected by both tests",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak, kernel random, N=8: dense spectrum = spectrum of the 12 blocks with multiplicities",
+    "ok": true,
+    "detail": "size 3610, rel err 3.5e-15"
+   },
+   {
+    "check": "Ak, kernel L, N=8: dense spectrum = spectrum of the 12 blocks with multiplicities",
+    "ok": true,
+    "detail": "size 3610, rel err 3.3e-15"
+   },
+   {
+    "check": "Ak, kernel U, N=8: dense spectrum = spectrum of the 12 blocks with multiplicities",
+    "ok": true,
+    "detail": "size 3610, rel err 2.8e-15"
+   },
+   {
+    "check": "A0, kernel random, N=8: dense spectrum = spectrum of the 12 blocks with multiplicities",
+    "ok": true,
+    "detail": "size 2081, rel err 7.6e-15"
+   },
+   {
+    "check": "A0, kernel L, N=8: dense spectrum = spectrum of the 12 blocks with multiplicities",
+    "ok": true,
+    "detail": "size 2081, rel err 2.2e-15"
+   },
+   {
+    "check": "A0, kernel U, N=8: dense spectrum = spectrum of the 12 blocks with multiplicities",
+    "ok": true,
+    "detail": "size 2081, rel err 4.0e-15"
+   },
+   {
+    "check": "S_9, tuples of length 4: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "5 shapes, size 3024"
+   },
+   {
+    "check": "S_9, tuples of length 3: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "3 shapes, size 504"
+   },
+   {
+    "check": "S_9, tuples of length 2: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "2 shapes, size 72"
+   },
+   {
+    "check": "S_9, tuples of length 1: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "1 shapes, size 9"
+   },
+   {
+    "check": "S_8, tuples of length 4: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "5 shapes, size 1680"
+   },
+   {
+    "check": "S_8, tuples of length 3: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "3 shapes, size 336"
+   },
+   {
+    "check": "S_8, tuples of length 2: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "2 shapes, size 56"
+   },
+   {
+    "check": "S_8, tuples of length 1: Young projectors idempotent, mutually orthogonal, right traces (exact)",
+    "ok": true,
+    "detail": "1 shapes, size 8"
+   },
+   {
+    "check": "Ak_0: the 15 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_1: the 30 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_2: the 25 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_11: the 25 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_3: the 9 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_21: the 18 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_111: the 9 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_4: the 1 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_31: the 3 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_22: the 2 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_211: the 3 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak_1111: the 1 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_0: the 5 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_1: the 10 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_2: the 10 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_11: the 10 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_3: the 5 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_21: the 10 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_111: the 5 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_4: the 1 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_31: the 3 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_22: the 2 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_211: the 3 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0_1111: the 1 features are independent for every N >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "S_8: Murnaghan-Nakayama table satisfies row orthogonality",
+    "ok": true,
+    "detail": "22 classes"
+   },
+   {
+    "check": "S_8: the 12 symbolic characters agree with Murnaghan-Nakayama on every class",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "S_9: Murnaghan-Nakayama table satisfies row orthogonality",
+    "ok": true,
+    "detail": "30 classes"
+   },
+   {
+    "check": "S_9: the 12 symbolic characters agree with Murnaghan-Nakayama on every class",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "A0: multiplicities from characters, constant in N",
+    "ok": true,
+    "detail": "[5, 10, 10, 10, 5, 10, 5, 1, 3, 2, 3, 1]"
+   },
+   {
+    "check": "A0: sum of multiplicity*dim = |P0| as polynomials in N (12 shapes are partitions for N >= 8)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "Ak: multiplicities from characters, constant in N",
+    "ok": true,
+    "detail": "[15, 30, 25, 25, 9, 18, 9, 1, 3, 2, 3, 1]"
+   },
+   {
+    "check": "Ak: sum of multiplicity*dim = |P0| as polynomials in N (12 shapes are partitions for N >= 8)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "rational irreps of S_c, c <= 4: homomorphism, characters, invariant positive form",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "L kernel is not PSD at n = 13",
+    "ok": true,
+    "detail": "['L:Ak_0', 'L:Ak_1', 'L:Ak_2', 'L:Ak_11', 'L:Ak_3', 'L:Ak_21', 'L:Ak_111', 'L:A0_1', 'L:A0_2', 'L:A0_11', 'L:A0_21', 'L:A0_111']"
+   },
+   {
+    "check": "U kernel is not PSD at n = 10",
+    "ok": true,
+    "detail": "['U:Ak_0', 'U:Ak_1', 'U:Ak_2', 'U:Ak_11', 'U:Ak_3', 'U:Ak_21', 'U:Ak_111', 'U:A0_1', 'U:A0_2', 'U:A0_11', 'U:A0_21', 'U:A0_111']"
+   },
+   {
+    "check": "L: all 24 blocks processed",
+    "ok": true,
+    "detail": "24"
+   },
+   {
+    "check": "U: all 24 blocks processed",
+    "ok": true,
+    "detail": "24"
+   }
+  ],
+  "check3": [
+   {
+    "check": "lower n=8: dimension matches the file",
+    "ok": true,
+    "detail": "8"
+   },
+   {
+    "check": "lower n=8: all 8 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=8: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=8: recurrence value equals the file and is < -1",
+    "ok": true,
+    "detail": "-1.645549008"
+   },
+   {
+    "check": "lower n=8: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=8: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=8: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=9: dimension matches the file",
+    "ok": true,
+    "detail": "9"
+   },
+   {
+    "check": "lower n=9: all 9 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=9: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=9: recurrence value equals the file and is < -1",
+    "ok": true,
+    "detail": "-1.456068614"
+   },
+   {
+    "check": "lower n=9: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=9: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=9: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=10: dimension matches the file",
+    "ok": true,
+    "detail": "10"
+   },
+   {
+    "check": "lower n=10: all 10 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=10: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=10: recurrence value equals the file and is < -1",
+    "ok": true,
+    "detail": "-1.296080408"
+   },
+   {
+    "check": "lower n=10: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=10: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=10: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=11: dimension matches the file",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "check": "lower n=11: all 11 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=11: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=11: recurrence value equals the file and is < -1",
+    "ok": true,
+    "detail": "-1.187174782"
+   },
+   {
+    "check": "lower n=11: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=11: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=11: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=12: dimension matches the file",
+    "ok": true,
+    "detail": "12"
+   },
+   {
+    "check": "lower n=12: all 12 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=12: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=12: recurrence value equals the file and is < -1",
+    "ok": true,
+    "detail": "-1.097366224"
+   },
+   {
+    "check": "lower n=12: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=12: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=12: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=13: dimension matches the file",
+    "ok": true,
+    "detail": "13"
+   },
+   {
+    "check": "lower n=13: all 13 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=13: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=13: recurrence value equals the file and is < -1",
+    "ok": true,
+    "detail": "-1.034824493"
+   },
+   {
+    "check": "lower n=13: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=13: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "lower n=13: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=8: dimension matches the file",
+    "ok": true,
+    "detail": "36"
+   },
+   {
+    "check": "upper n=8: all 8 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=8: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=8: recurrence value equals the file and is > 1",
+    "ok": true,
+    "detail": "1.875117630"
+   },
+   {
+    "check": "upper n=8: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=8: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=8: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=9: dimension matches the file",
+    "ok": true,
+    "detail": "45"
+   },
+   {
+    "check": "upper n=9: all 9 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=9: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=9: recurrence value equals the file and is > 1",
+    "ok": true,
+    "detail": "1.413635585"
+   },
+   {
+    "check": "upper n=9: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=9: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=9: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=10: dimension matches the file",
+    "ok": true,
+    "detail": "55"
+   },
+   {
+    "check": "upper n=10: all 10 matrices symmetric and PSD (exact LDL^T)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=10: sum A_j = n I",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=10: recurrence value equals the file and is > 1",
+    "ok": true,
+    "detail": "1.115023696"
+   },
+   {
+    "check": "upper n=10: full-matrix subset DP gives W 1 = c 1 exactly, W symmetric",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=10: literal products in 3 random orders have the same 1-component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "upper n=10: control, altered matrix rejected by LDL^T",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "exact subset DP with CRT equals the literal sum in Fractions (n=5, length 4)",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ }
+}
