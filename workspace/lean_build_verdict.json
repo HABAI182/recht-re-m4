@@ -1,0 +1,43 @@
+{
+  "phase": "step3b_lean4_solution",
+  "audit_full_passed": true,
+  "statement_sha256_verified": "8fdd6efbdf0f7f79e9a596b4536aed1b83b185560712e0c0f3cd7e1a4d935dd9",
+  "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warnings_count": 0,
+  "unused_imports_count": 0,
+  "modules": [
+    "Statement.lean",
+    "Certificate.lean",
+    "SumIdentities.lean",
+    "Blocks.lean",
+    "UpperWords.lean",
+    "LowerWords.lean",
+    "AlgebraicIdentity.lean",
+    "Positivity.lean",
+    "Solution.lean"
+  ],
+  "module_sha256": {
+    "Statement": "8fdd6efbdf0f7f79e9a596b4536aed1b83b185560712e0c0f3cd7e1a4d935dd9",
+    "Certificate": "0cd802b970df139e337777675594186ce121b6fac2428962718671b3f867db88",
+    "SumIdentities": "bd793d8b7599c139be939da231794792a1e8d7ad7e71412819f82d4f3f116e05",
+    "Blocks": "ed53e5ff4c1e6b7f43b95bc410ab2757d1ffb5ee8000d049cbb7597748d61b06",
+    "UpperWords": "2809f105d20a7239cd429e2d086b740e91da939c5841c4c844630e69a3d3f971",
+    "LowerWords": "e606f9ef2c0fc333d76aa40e924230cc6f25631c4c9359069288ad438f2e3d64",
+    "AlgebraicIdentity": "20fb6c5f6c42a26c26fcf7097cab757aabda6e5cf00265a89106c057d403a75c",
+    "Positivity": "7bd515ba68bfb274bdaa42f299ae9590131d901b8fc8d6eb3106f611d3f77bd7",
+    "Solution": "a6860b86cd9862b7a1cd890b7a9894225c64ae7457b9a1ef47b55dfce3ebf919"
+  },
+  "audit_command": "AUTOMATH_LEAN_MEMORY_MB=4096 python scripts/audit_lean.py --mode full --lean-root . --mod-name RechtRe4 --stmt-hash <hash> --strict-lint --out-json workspace/audit_full.json",
+  "notes": [
+    "The audit exceeds its default 1536 MB Lean memory cap at the import step; it passes with the cap set to 4096 MB. The audit script was not changed.",
+    "The audit script lints only Solution.lean and does not test `public import` lines. Tokens, warnings and unused imports of all modules were checked with src/check_modules.py and direct lean runs (workspace/logs).",
+    "lean4checker is not installed, so the optional fresh kernel replay was not run.",
+    "UpperWords.lean and LowerWords.lean each raise maxHeartbeats for one theorem (52 rational-function identities).",
+    "The verdict covers the frozen TargetProp only (first inequality, k = 4). No literature or novelty check was made."
+  ],
+  "summary": "theorem target_proof : TargetProp is proved for all n >= 4 and d >= 1. The certificate is stated with its exact rational entries; the noncommutative identity is proved for symbolic n and both signs by comparing word coefficients of length 0 to 5; each Gram matrix is an explicit nonnegative combination of rank-one matrices in s = n - 4; the slice inequality gives the norm bound by the spectral bound for self-adjoint matrices and scaling."
+}

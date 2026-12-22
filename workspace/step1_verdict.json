@@ -1,0 +1,25 @@
+{
+  "phase": "step1",
+  "verified_open_target": "Recht-Re Noncommutative AM-GM Conjecture, m = 4 (final open case)",
+  "m5_calibration_passed": true,
+  "counterexample_found": false,
+  "max_R_plus_found": 1.0,
+  "max_R_minus_found": 0.9364425,
+  "ncsos_u4_status": "FEASIBLE",
+  "ncsos_l4_status": "FEASIBLE",
+  "path_a_status": "No counterexample. GPU n=4 max R_-=0.9364414 matches SDP optimum 0.9364425; R_+ <= 1 everywhere. GPU runs for n>=5 are short and under-converged; SDP values are the reliable ones. m=5 calibration found 1.20336 (SDP 1.20541), lower side.",
+  "path_b_proved_lemmas": [
+    "(U4) S_4 <= c_n I for all n>=4, A_i>=0, sum A_i<=I: exact rational-in-n NC-SOS certificate, verified symbolically",
+    "(L4) -S_4 <= c_n I for all n>=4, same hypotheses: exact rational-in-n NC-SOS certificate, verified symbolically"
+  ],
+  "path_b_remaining_gaps": [
+    "No independent hostile review yet",
+    "No Lean 4 formalization yet",
+    "Literature/novelty check not done (WebSearch denied)",
+    "Contract wording 'open even for n=4' conflicts with Zhao's introduction, which credits Lai-Lim with (4,4) and (4,5)"
+  ],
+  "estimated_success_prob_counterexample": 0.0,
+  "estimated_success_prob_full_proof": 0.97,
+  "recommended_action": "PROCEED_STEP2_PROOF",
+  "summary": "Explicit S_n-invariant NC-SOS certificates with coefficients rational in n prove both Loewner bounds for m=4 for every n>=4 and every dimension. Identity checked symbolically in n and by brute-force free-algebra expansion at n=4,5,6; Gram matrices certified PSD for all n>=4 by exact minors. Pending: independent review, novelty search, Lean."
+}

@@ -1,0 +1,19 @@
+{
+  "round": 1,
+  "verdict": "PASS",
+  "n4_edge_case_clean": true,
+  "free_algebra_exact_n4_to_n7": true,
+  "symbolic_all_n_identity_verified": true,
+  "exact_ldlt_psd_all_n_ge_4": true,
+  "operator_norm_reduction_airtight": true,
+  "blocking_issues": [],
+  "minor_notes": [
+    "Blueprint check 3: both A1_sym2 blocks vanish at n=4, so L:A0_triv is not the only exception to 'positive constant term'; PSD is unaffected.",
+    "Blueprint check 1: there are 76 patterns (51 up to reversal); 30 is the number that occur. The remaining 21 classes are zero on both sides and should be mentioned.",
+    "State explicitly that G is real symmetric and include the B_r^* A_k B_r argument for complex Hermitian A_k.",
+    "Write out the scaling reduction and the P_1 = 0 case in the final text.",
+    "Contract ('open even for n=4') and blueprint disagree on prior status; novelty and all citations were not checked in this review.",
+    "Lean: L:A1_triv has a pivot of degree 21/20 with 16-digit coefficients; its LDL^T identity may be slow to check."
+  ],
+  "summary": "Independent verifier (no shared code) confirms the certificate. Blueprint formulas equal the JSON. The free-algebra identity is exact for n=4..7 and both signs, and holds for all n>=4 by a symbolic derivation and by a separate degree-bounded interpolation. At n=4 the k>=1 sym2 term is an empty sum and is not needed. All 12 Gram blocks have exact LDL^T factorizations over Q(n) with nonnegative pivots for all real n>=4; the exceptional L:A0_triv quartic has an explicit half-line certificate. The reduction to the operator-norm statement is valid for complex Hermitian PSD matrices, including P_1=0. Literature and novelty were outside this review."
+}

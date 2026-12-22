@@ -1,0 +1,35 @@
+# Lean 4 / Lake build artifacts & caches (never commit)
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+build/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw downloaded paper archives & temporary logs/scratch
+papers/*.tar.gz
+papers/*_src/
+workspace/logs/
+workspace/scratch/
+workspace/quota_status.json
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp

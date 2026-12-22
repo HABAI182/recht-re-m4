@@ -1,0 +1,23 @@
+{
+  "phase": "step3a_freeze_statement",
+  "verified_against_1202_4184": true,
+  "verified_against_1202_4184_note": "Checked against papers/1202.4184_src/amgm-tr.tex, lines 216-235 (label conj:ncamgm). TargetProp is the first inequality (bias-conj) at k = 4, for all n >= 4 and d >= 1, over complex Hermitian PSD matrices. The conjecture writes only ||.||; the paper's proofs call it the operator norm. It does not say real or complex; complex Hermitian includes real symmetric.",
+  "second_inequality_in_1202_4184_note": "Yes, the conjecture has a second inequality (weak-variance-conj): ||E_wo[A_{i_k}...A_{i_1} A_{i_1}...A_{i_k}]|| <= ||E_wr[same product]||. At k = 4 it has degree 8. It is NOT part of TargetProp and is not claimed to follow from it. The discussion section also asks about a third, stronger inequality (variance-conj): E_wo ||prod A_{i_j}||^2 <= ||(1/n) sum A_i||^(2k). It is not covered either. Do not describe the target as settling the whole conjecture for m = 4.",
+  "statement_path": "AutoMath/RechtRe4/Statement.lean",
+  "statement_sha256": "8fdd6efbdf0f7f79e9a596b4536aed1b83b185560712e0c0f3cd7e1a4d935dd9",
+  "audit_statement_passed": true,
+  "audit_command": "D:\\python\\python.exe scripts\\audit_lean.py --mode statement --lean-root D:\\AutoMath\\recht_re4 --mod-name RechtRe4 --out-json workspace\\audit_statement.json",
+  "audit_command_note": "The flags --project-root and --module named in the step prompt do not exist in this script; these are the equivalent ones.",
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "compiler_warnings": 0,
+  "compiler_warnings_note": "The Mathlib copyright-header style check is switched off inside Statement.lean, because it requires a copyright and Apache licence line and the project has not chosen a licence. No other check is disabled. The audit script does not itself count warnings; zero was confirmed by lake build and a separate lint run.",
+  "norm_definition_used": "Mathlib scoped instance Matrix.Norms.L2Operator, i.e. ||LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin M)||, the operator norm on EuclideanSpace C (Fin d). Proved as norm_eq_opNorm in Statement.lean; workspace/scratch/check_contract.lean confirms by Iff.rfl that TargetProp unfolds to this form.",
+  "index_sum_used": "Sum over f : Fin 4 embedded in Fin n; card_quadruples proves the number of terms equals n(n-1)(n-2)(n-3) in the reals for n >= 4.",
+  "nonvacuity_witness": "n = 4, d = 2, A_i = v v^H with v = (1, i), i = 0..3: PSD and pairwise non-commuting.",
+  "open_items_before_publication": [
+    "No online literature search has been possible: web search was denied in this session too.",
+    "Unverified status claims, now marked as such in conjecture_contract.md: m = 3 for all n >= 3; failure for all m >= 5; m = 4 being the sole remaining open case.",
+    "According to Zhao's introduction, (m,n) = (4,4) and (4,5) were already verified by Lai and Lim, so the earlier contract wording 'open even for n = 4' was wrong and has been removed."
+  ],
+  "ready_for_solution": true
+}
