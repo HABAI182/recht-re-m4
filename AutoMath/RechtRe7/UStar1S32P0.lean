@@ -1,0 +1,20 @@
+module
+
+public import AutoMath.RechtRe7.UKernel
+public import AutoMath.RechtRe7.UData
+
+/-!
+# The frame identity with 1 marked letters, lengths 3 and 2, part 0
+-/
+
+@[expose] public section
+
+namespace AutoMath.RechtRe7.U
+
+open AutoMath.RechtReL7Core
+
+theorem star1_32_0 :
+    starAll t1 D1 fams1 9 1 3 (((rgsFrom 5 1).drop (0 * 50)).take 50) = true := by
+  decide +kernel
+
+end AutoMath.RechtRe7.U

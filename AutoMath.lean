@@ -7,3 +7,5 @@ import AutoMath.WeakVar77.Solution
 import AutoMath.RechtReL7Core
 import AutoMath.RechtRe6.Statement
 import AutoMath.RechtRe6.Solution
+import AutoMath.RechtRe7.Statement
+import AutoMath.RechtRe7.Solution

@@ -2,23 +2,23 @@
   "engine": "claude-duet",
   "promo_weekly_limit_usd": 500,
   "promo_daily_limit_usd": 75,
-  "guard_daily_cap_usd": 65,
+  "guard_daily_cap_usd": 70,
   "promo_expires": "2027-01-08",
   "poll_interval_sec": 360,
   "max_concurrent_channels": 3,
   "mandatory_prompt_guard": "CRITICAL CONSTRAINTS: (1) Do NOT launch, invoke, or connect to any Claude Code session or local CLI/terminal tool. Work strictly inside Claude Duet's cloud/browser environment. (2) Do NOT create an Artifact or separate document link — print your COMPLETE, unabridged Markdown analysis directly inline in the chat message.",
   "browser_subagent_id": "d0df5f9d-5dcd-4dab-a546-154f87a759b4",
   "latest_usage_check": {
-    "checked_utc": "2026-12-22T06:16:00Z",
-    "duet_24h_usd": 50.14,
+    "checked_utc": "2026-12-22T09:13:00Z",
+    "duet_24h_usd": 64.03,
     "duet_24h_limit_usd": 75.0,
     "duet_24h_resets": "Tue 6:55 PM PST",
-    "duet_weekly_usd": 50.14,
+    "duet_weekly_usd": 64.03,
     "duet_weekly_limit_usd": 500.0,
     "duet_weekly_resets": "Sat 10:00 AM PST",
-    "pro_5h_pct": 57,
+    "pro_5h_pct": 100,
     "pro_5h_resets": "Tue 1:30 AM PST (17:30 Beijing)",
-    "pro_weekly_pct": 36,
+    "pro_weekly_pct": 39,
     "verified_independent_promo_pool": true
   },
   "tasks": [
@@ -122,6 +122,27 @@
       "url": "https://claude.ai/duet/chan_01NdfhF6eemefCZ3kFAeiFhY",
       "status": "COMPLETED",
       "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_m6_lean4_dyadic_sdd_report.md"
+    },
+    {
+      "task_id": "duet-wave9-ch15",
+      "channel": "unified-paper-m4-to-m7-draft",
+      "url": "https://claude.ai/duet/chan_01VjJwchchyUUK8cssEPsM3M",
+      "status": "COMPLETED",
+      "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_unified_paper_m4_m7_draft.md"
+    },
+    {
+      "task_id": "duet-wave10-ch16",
+      "channel": "weak-var-k2-large-n-attack",
+      "url": "https://claude.ai/duet/chan_01R8jjTKpbNo7CGjJJBizD6L",
+      "status": "COMPLETED",
+      "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_weak_var_k2_large_n_report.md"
+    },
+    {
+      "task_id": "duet-wave10-ch17",
+      "channel": "m8-threshold-and-paper-audit",
+      "url": "https://claude.ai/duet/chan_01H62EMJ3cwnFY9AmspNgQcN",
+      "status": "COMPLETED",
+      "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_m8_and_audit_report.md"
     }
   ]
 }
