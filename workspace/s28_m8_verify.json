@@ -1,0 +1,184 @@
+{
+ "checks": [
+  {
+   "check": "A L kernel equals the certificate (1795 stored orbits, 3384 ordered, 34 points, 0 mismatches)",
+   "ok": true
+  },
+  {
+   "check": "A U kernel equals the certificate (1795 stored orbits, 3384 ordered, 52 points, 0 mismatches)",
+   "ok": true
+  },
+  {
+   "check": "B L ratio R (n)_8 = sigma Q n^8, sigma = 1",
+   "ok": true
+  },
+  {
+   "check": "B L word identity, 26443 patterns, 0 errors",
+   "ok": true
+  },
+  {
+   "check": "B U ratio R (n)_8 = sigma Q n^8, sigma = -1",
+   "ok": true
+  },
+  {
+   "check": "B U word identity, 26443 patterns, 0 errors",
+   "ok": true
+  },
+  {
+   "check": "C L h=0 frame identity, 6815 patterns, 0 errors",
+   "ok": true
+  },
+  {
+   "check": "C L h=1 frame identity, 33210 patterns, 0 errors",
+   "ok": true
+  },
+  {
+   "check": "C U h=0 frame identity, 6815 patterns, 0 errors",
+   "ok": true
+  },
+  {
+   "check": "C U h=1 frame identity, 33210 patterns, 0 errors",
+   "ok": true
+  },
+  {
+   "check": "D L h=0 tables = sum E M W on 499 entries, sizes [5, 10, 10, 10, 5, 10, 5, 1, 3, 2, 3, 1]",
+   "ok": true
+  },
+  {
+   "check": "D L h=1 tables = sum E M W on 2885 entries, sizes [15, 30, 25, 25, 9, 18, 9, 1, 3, 2, 3, 1]",
+   "ok": true
+  },
+  {
+   "check": "D U h=0 tables = sum E M W on 499 entries, sizes [5, 10, 10, 10, 5, 10, 5, 1, 3, 2, 3, 1]",
+   "ok": true
+  },
+  {
+   "check": "D U h=1 tables = sum E M W on 2885 entries, sizes [15, 30, 25, 25, 9, 18, 9, 1, 3, 2, 3, 1]",
+   "ok": true
+  },
+  {
+   "check": "E L h=0: 46 coefficient matrices diagonally dominant, max size 10, C <= 39 bits, T <= 7 bits",
+   "ok": true
+  },
+  {
+   "check": "E L h=1: 60 coefficient matrices diagonally dominant, max size 30, C <= 52 bits, T <= 14 bits",
+   "ok": true
+  },
+  {
+   "check": "E U h=0: 58 coefficient matrices diagonally dominant, max size 10, C <= 56 bits, T <= 8 bits",
+   "ok": true
+  },
+  {
+   "check": "E U h=1: 84 coefficient matrices diagonally dominant, max size 30, C <= 73 bits, T <= 13 bits",
+   "ok": true
+  },
+  {
+   "check": "F lower n=10 d=10 c=1000: integer, symmetric, PSD, sum n c I, value < -1: -1.296080",
+   "ok": true
+  },
+  {
+   "check": "F lower n=11 d=11 c=440: integer, symmetric, PSD, sum n c I, value < -1: -1.187175",
+   "ok": true
+  },
+  {
+   "check": "F lower n=12 d=12 c=6000: integer, symmetric, PSD, sum n c I, value < -1: -1.097366",
+   "ok": true
+  },
+  {
+   "check": "F lower n=13 d=13 c=13000: integer, symmetric, PSD, sum n c I, value < -1: -1.034824",
+   "ok": true
+  },
+  {
+   "check": "F lower n=8 d=8 c=4000: integer, symmetric, PSD, sum n c I, value < -1: -1.645549",
+   "ok": true
+  },
+  {
+   "check": "F lower n=9 d=9 c=9000: integer, symmetric, PSD, sum n c I, value < -1: -1.456069",
+   "ok": true
+  },
+  {
+   "check": "F upper n=10 d=55 c=1440: integer, symmetric, PSD, sum n c I, value > 1: 1.115024",
+   "ok": true
+  },
+  {
+   "check": "F upper n=8 d=36 c=10080: integer, symmetric, PSD, sum n c I, value > 1: 1.875118",
+   "ok": true
+  },
+  {
+   "check": "F upper n=9 d=45 c=10080: integer, symmetric, PSD, sum n c I, value > 1: 1.413636",
+   "ok": true
+  },
+  {
+   "check": "G L frame identity rejects a changed table entry",
+   "ok": true
+  },
+  {
+   "check": "G L h=0: all altered matrices rejected",
+   "ok": true
+  },
+  {
+   "check": "G L h=1: all altered matrices rejected",
+   "ok": true
+  },
+  {
+   "check": "G L word identity rejects a changed kernel entry",
+   "ok": true
+  },
+  {
+   "check": "G U frame identity rejects a changed table entry",
+   "ok": true
+  },
+  {
+   "check": "G U h=0: all altered matrices rejected",
+   "ok": true
+  },
+  {
+   "check": "G U h=1: all altered matrices rejected",
+   "ok": true
+  },
+  {
+   "check": "G U word identity rejects a changed kernel entry",
+   "ok": true
+  },
+  {
+   "check": "G lower n=10: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G lower n=11: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G lower n=12: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G lower n=13: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G lower n=8: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G lower n=9: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G upper n=10: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G upper n=8: altered matrix rejected",
+   "ok": true
+  },
+  {
+   "check": "G upper n=9: altered matrix rejected",
+   "ok": true
+  }
+ ],
+ "total": 44,
+ "passed": 44,
+ "ok": true,
+ "seconds": 5.8
+}

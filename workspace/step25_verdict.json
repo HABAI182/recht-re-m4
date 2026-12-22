@@ -1,0 +1,23 @@
+{
+ "status": "DONE",
+ "verdict": "PASS",
+ "flaws_found": [],
+ "cosmetic": ["docstring in src/s24_k2_uniform_pairs.py says seven polynomials, there are nine"],
+ "mission1": {
+  "verdict": "PASS", "script": "src/s25_k2_cert38_referee.py", "exit_code": 0,
+  "lemma_K_direction_exact": true, "word_patterns": 5296, "nonzero_residuals": 0,
+  "psd_levels_checked": 16, "zero_pivots": {"S0": 1, "Ak": 1, "T": 0, "P": 1}, "dimension_count": true,
+  "dense_tuples": 6, "dense_max_error": 1.6e-12, "dense_min_gram_eigenvalue": 0.447,
+  "negative_controls_rejected": ["n=39", "sign flip", "+1e-15", "diagonal sign flip by PSD test alone"],
+  "reduction_selftest": {"script": "src/s25_k2_level_selftest.py", "exit_code": 0},
+  "depends_on": "Lemma K (hand proof; re-derived by hand in this step)"
+ },
+ "mission2": {
+  "family_audit": {"verdict": "PASS", "range": [39, 9834496], "script": "src/s25_k2_family_audit.py", "exit_code": 0, "step24_rerun_exit_code": 0},
+  "witnesses": ["workspace/s25_k2_witness_n50.json", "workspace/s25_k2_witness_n51.json"],
+  "verify_script": "src/s25_k2_verify_50_51.py", "verify_exit_code": 0, "n_checked": [39, 51],
+  "exact_excess_relative_to_mu": {"50": 1.3750e-05, "51": 2.1360e-05}
+ },
+ "not_rechecked": ["n = 2..37", "n >= 52 (Lean)"],
+ "in_lean": false, "frozen_lean_modules_touched": false, "committed": false
+}

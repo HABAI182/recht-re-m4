@@ -1,0 +1,1011 @@
+{
+ "sides": {
+  "L": {
+   "n0": 14,
+   "blocks": {
+    "A0_0": {
+     "size": 5,
+     "features": 5,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       6
+      ]
+     ],
+     "C_bits": 37,
+     "T_bits": 6
+    },
+    "A0_1": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       6
+      ]
+     ],
+     "C_bits": 37,
+     "T_bits": 7
+    },
+    "A0_2": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       6
+      ]
+     ],
+     "C_bits": 39,
+     "T_bits": 6
+    },
+    "A0_11": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       5
+      ]
+     ],
+     "C_bits": 34,
+     "T_bits": 6
+    },
+    "A0_3": {
+     "size": 5,
+     "features": 5,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       4
+      ]
+     ],
+     "C_bits": 34,
+     "T_bits": 4
+    },
+    "A0_21": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       5
+      ]
+     ],
+     "C_bits": 36,
+     "T_bits": 5
+    },
+    "A0_111": {
+     "size": 5,
+     "features": 5,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       4
+      ]
+     ],
+     "C_bits": 31,
+     "T_bits": 5
+    },
+    "A0_4": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 28,
+     "T_bits": 1
+    },
+    "A0_31": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 28,
+     "T_bits": 3
+    },
+    "A0_22": {
+     "size": 2,
+     "features": 2,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 26,
+     "T_bits": 3
+    },
+    "A0_211": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 25,
+     "T_bits": 4
+    },
+    "A0_1111": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 22,
+     "T_bits": 1
+    },
+    "Ak_0": {
+     "size": 15,
+     "features": 15,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       9
+      ]
+     ],
+     "C_bits": 49,
+     "T_bits": 13
+    },
+    "Ak_1": {
+     "size": 30,
+     "features": 30,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       9
+      ]
+     ],
+     "C_bits": 50,
+     "T_bits": 14
+    },
+    "Ak_2": {
+     "size": 25,
+     "features": 25,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       9
+      ]
+     ],
+     "C_bits": 52,
+     "T_bits": 10
+    },
+    "Ak_11": {
+     "size": 25,
+     "features": 25,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       5
+      ]
+     ],
+     "C_bits": 37,
+     "T_bits": 11
+    },
+    "Ak_3": {
+     "size": 9,
+     "features": 9,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       9
+      ]
+     ],
+     "C_bits": 52,
+     "T_bits": 7
+    },
+    "Ak_21": {
+     "size": 18,
+     "features": 18,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       5
+      ]
+     ],
+     "C_bits": 37,
+     "T_bits": 8
+    },
+    "Ak_111": {
+     "size": 9,
+     "features": 9,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       4
+      ]
+     ],
+     "C_bits": 33,
+     "T_bits": 7
+    },
+    "Ak_4": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 28,
+     "T_bits": 1
+    },
+    "Ak_31": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 28,
+     "T_bits": 3
+    },
+    "Ak_22": {
+     "size": 2,
+     "features": 2,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 26,
+     "T_bits": 3
+    },
+    "Ak_211": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 25,
+     "T_bits": 4
+    },
+    "Ak_1111": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 22,
+     "T_bits": 1
+    }
+   },
+   "coefficient_matrices": 106,
+   "max_block": 30,
+   "max_C_bits": 52,
+   "max_T_bits": 14,
+   "K_bits": 52,
+   "X_bits": 66,
+   "M_bits": 52,
+   "QR_bits": 46,
+   "DEF_bits": 48,
+   "D_degree": [
+    7,
+    7
+   ],
+   "orbits": [
+    499,
+    2885
+   ],
+   "X_degree": [
+    11,
+    11
+   ]
+  },
+  "U": {
+   "n0": 11,
+   "blocks": {
+    "A0_0": {
+     "size": 5,
+     "features": 5,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       12
+      ]
+     ],
+     "C_bits": 56,
+     "T_bits": 6
+    },
+    "A0_1": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       12
+      ]
+     ],
+     "C_bits": 56,
+     "T_bits": 6
+    },
+    "A0_2": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       6
+      ]
+     ],
+     "C_bits": 37,
+     "T_bits": 6
+    },
+    "A0_11": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       5
+      ]
+     ],
+     "C_bits": 33,
+     "T_bits": 8
+    },
+    "A0_3": {
+     "size": 5,
+     "features": 5,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       4
+      ]
+     ],
+     "C_bits": 33,
+     "T_bits": 5
+    },
+    "A0_21": {
+     "size": 10,
+     "features": 10,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       5
+      ]
+     ],
+     "C_bits": 33,
+     "T_bits": 6
+    },
+    "A0_111": {
+     "size": 5,
+     "features": 5,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       4
+      ]
+     ],
+     "C_bits": 30,
+     "T_bits": 4
+    },
+    "A0_4": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 26,
+     "T_bits": 1
+    },
+    "A0_31": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 25,
+     "T_bits": 2
+    },
+    "A0_22": {
+     "size": 2,
+     "features": 2,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 23,
+     "T_bits": 2
+    },
+    "A0_211": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 23,
+     "T_bits": 3
+    },
+    "A0_1111": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 22,
+     "T_bits": 1
+    },
+    "Ak_0": {
+     "size": 14,
+     "features": 15,
+     "power": 0,
+     "singular": true,
+     "pieces": [
+      [
+       "point",
+       0,
+       1
+      ],
+      [
+       "point",
+       1,
+       1
+      ],
+      [
+       "point",
+       2,
+       1
+      ],
+      [
+       "point",
+       3,
+       1
+      ],
+      [
+       "tail",
+       4,
+       15
+      ]
+     ],
+     "C_bits": 73,
+     "T_bits": 11
+    },
+    "Ak_1": {
+     "size": 30,
+     "features": 30,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       15
+      ]
+     ],
+     "C_bits": 67,
+     "T_bits": 13
+    },
+    "Ak_2": {
+     "size": 25,
+     "features": 25,
+     "power": 2,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       14
+      ]
+     ],
+     "C_bits": 65,
+     "T_bits": 12
+    },
+    "Ak_11": {
+     "size": 25,
+     "features": 25,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       8
+      ]
+     ],
+     "C_bits": 45,
+     "T_bits": 10
+    },
+    "Ak_3": {
+     "size": 9,
+     "features": 9,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       9
+      ]
+     ],
+     "C_bits": 48,
+     "T_bits": 7
+    },
+    "Ak_21": {
+     "size": 18,
+     "features": 18,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       5
+      ]
+     ],
+     "C_bits": 34,
+     "T_bits": 8
+    },
+    "Ak_111": {
+     "size": 9,
+     "features": 9,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       4
+      ]
+     ],
+     "C_bits": 31,
+     "T_bits": 6
+    },
+    "Ak_4": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 26,
+     "T_bits": 1
+    },
+    "Ak_31": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 25,
+     "T_bits": 2
+    },
+    "Ak_22": {
+     "size": 2,
+     "features": 2,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 23,
+     "T_bits": 2
+    },
+    "Ak_211": {
+     "size": 3,
+     "features": 3,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 23,
+     "T_bits": 3
+    },
+    "Ak_1111": {
+     "size": 1,
+     "features": 1,
+     "power": 0,
+     "singular": false,
+     "pieces": [
+      [
+       "tail",
+       0,
+       2
+      ]
+     ],
+     "C_bits": 22,
+     "T_bits": 1
+    }
+   },
+   "coefficient_matrices": 142,
+   "max_block": 30,
+   "max_C_bits": 73,
+   "max_T_bits": 13,
+   "K_bits": 69,
+   "X_bits": 73,
+   "M_bits": 67,
+   "QR_bits": 64,
+   "DEF_bits": 39,
+   "D_degree": [
+    6,
+    7
+   ],
+   "orbits": [
+    499,
+    2885
+   ],
+   "X_degree": [
+    11,
+    15
+   ]
+  }
+ },
+ "witnesses": [
+  {
+   "kind": "lower",
+   "n": 8,
+   "d": 8,
+   "c": 4000,
+   "p": 6639,
+   "q": 3623,
+   "r": 1131,
+   "s": -377,
+   "value": "-1645549008420832951725119/1000000000000000000000000",
+   "w": null,
+   "schur": null,
+   "chain_bits": 99,
+   "margin_positive": true,
+   "psd_margin": [
+    6639,
+    4000,
+    81552
+   ]
+  },
+  {
+   "kind": "lower",
+   "n": 9,
+   "d": 9,
+   "c": 9000,
+   "p": 14648,
+   "q": 8294,
+   "r": 2471,
+   "s": -706,
+   "value": "-1456068614166529924899839/1000000000000000000000000",
+   "w": null,
+   "schur": null,
+   "chain_bits": 108,
+   "margin_positive": true,
+   "psd_margin": [
+    14648,
+    9000,
+    253368
+   ]
+  },
+  {
+   "kind": "lower",
+   "n": 10,
+   "d": 10,
+   "c": 1000,
+   "p": 1837,
+   "q": 907,
+   "r": 272,
+   "s": -68,
+   "value": "-3317965843729037319/2560000000000000000",
+   "w": null,
+   "schur": null,
+   "chain_bits": 83,
+   "margin_positive": true,
+   "psd_margin": [
+    1837,
+    975,
+    975
+   ]
+  },
+  {
+   "kind": "lower",
+   "n": 11,
+   "d": 11,
+   "c": 440,
+   "p": 810,
+   "q": 403,
+   "r": 117,
+   "s": -26,
+   "value": "-30391674417/25600000000",
+   "w": null,
+   "schur": null,
+   "chain_bits": 73,
+   "margin_positive": true,
+   "psd_margin": [
+    810,
+    429,
+    0
+   ]
+  },
+  {
+   "kind": "lower",
+   "n": 12,
+   "d": 12,
+   "c": 6000,
+   "p": 12809,
+   "q": 5381,
+   "r": 1595,
+   "s": -319,
+   "value": "-1097366224484700937697759/1000000000000000000000000",
+   "w": null,
+   "schur": null,
+   "chain_bits": 103,
+   "margin_positive": true,
+   "psd_margin": [
+    12809,
+    5700,
+    80244
+   ]
+  },
+  {
+   "kind": "lower",
+   "n": 13,
+   "d": 13,
+   "c": 13000,
+   "p": 28216,
+   "q": 11732,
+   "r": 3399,
+   "s": -618,
+   "value": "-1034824492725962075570079/1000000000000000000000000",
+   "w": null,
+   "schur": null,
+   "chain_bits": 112,
+   "margin_positive": true,
+   "psd_margin": [
+    28216,
+    12350,
+    579332
+   ]
+  },
+  {
+   "kind": "upper",
+   "n": 8,
+   "d": 36,
+   "c": 10080,
+   "p": 25515,
+   "q": 7875,
+   "r": 2835,
+   "s": -945,
+   "value": "3240812423675807/1728324864000000",
+   "w": [
+    488,
+    -1220,
+    7320
+   ],
+   "schur": [
+    257191200,
+    4364640,
+    28576800,
+    2976960
+   ],
+   "chain_bits": 110,
+   "margin_positive": true,
+   "psd_margin": [
+    257191200,
+    1387680,
+    0
+   ]
+  },
+  {
+   "kind": "upper",
+   "n": 9,
+   "d": 45,
+   "c": 10080,
+   "p": 30464,
+   "q": 7532,
+   "r": 2744,
+   "s": -784,
+   "value": "4150452172715221/2936012800000000",
+   "w": [
+    351,
+    -1053,
+    7371
+   ],
+   "schur": [
+    307077120,
+    3480372,
+    27659520,
+    2446164
+   ],
+   "chain_bits": 110,
+   "margin_positive": true,
+   "psd_margin": [
+    307077120,
+    1034208,
+    206477210419200
+   ]
+  },
+  {
+   "kind": "upper",
+   "n": 10,
+   "d": 55,
+   "c": 1440,
+   "p": 4896,
+   "q": 1056,
+   "r": 384,
+   "s": -96,
+   "value": "1463134094101/1312200000000",
+   "w": [
+    38,
+    -133,
+    1064
+   ],
+   "schur": [
+    7050240,
+    65088,
+    552960,
+    43704
+   ],
+   "chain_bits": 87,
+   "margin_positive": true,
+   "psd_margin": [
+    7050240,
+    21384,
+    171992678400
+   ]
+  }
+ ],
+ "seconds": 3.8,
+ "files": [
+  "s28_m8_int_L.json",
+  "s28_m8_int_U.json",
+  "s28_m8_int_witnesses.json"
+ ]
+}

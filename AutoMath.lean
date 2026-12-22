@@ -13,3 +13,6 @@ import AutoMath.WeakVarK2.Statement
 import AutoMath.WeakVarK2.Solution
 import AutoMath.RechtRe5Upper.Statement
 import AutoMath.RechtRe5Upper.Solution
+import AutoMath.WeakVarK2Sharp.Statement
+import AutoMath.WeakVarK2Sharp.Solution
+import AutoMath.WeakVarK2Sharp.LemmaK
