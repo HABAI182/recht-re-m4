@@ -1,0 +1,23 @@
+{
+  "phase": "step4_paper_and_articles",
+  "zhong_2610_04874_checked": true,
+  "zhong_exact_scope": "Main theorem: both bounds of the first inequality hold for n >= 2*ceil(m/2)^2, i.e. n >= 8 for m = 4. A second theorem in the same paper needs only n >= 2*ceil(m/2) and n*sin^2(pi/(2m)) >= ceil(m/2)-1; for m = 4 this is n >= 4+2*sqrt(2) = 6.83, so n = 7 is covered as well. n = 4, 5, 6 are not covered. The step prompt's gap 'n = 6, 7' was therefore corrected to n = 6 in all texts. For m = 5 the main theorem gives n >= 18; the paper cites Lai-Lim for the failure at (m,n) = (5,5). It is stated for PSD matrices without specifying real or complex.",
+  "paper_tex_path": "paper/recht_re_m4.tex",
+  "articles_paths": [
+    "articles/RechtRe4.md",
+    "articles/RechtRe4_zh.md"
+  ],
+  "audit_with_articles_passed": true,
+  "article_hygiene_warnings": 0,
+  "latex_compiled": false,
+  "latex_note": "No TeX engine is installed. Braces, environments, math delimiters, citations and references were checked with src/check_paper.py.",
+  "certificate_transcription_checked": true,
+  "lean_files_unchanged": true,
+  "open_items": [
+    "Author name in the .tex file is a placeholder.",
+    "Compile the paper once with a TeX engine.",
+    "No full literature search (WebSearch denied); no priority claim is made.",
+    "https://github.com/HABAI182/recht-re-m4 returned 404 without login."
+  ],
+  "summary": "Paper, English and Chinese articles and README written. The paper reduces the identity to 30 explicit coefficient equations per sign and lists all Gram entries and pivots. Entries and pivots were read back from the LaTeX source and verified exactly against the certificate for symbolic n. The full audit with articles passed with no errors, lint warnings or hygiene warnings."
+}

@@ -1,0 +1,21 @@
+{
+  "mode": "full",
+  "passed": true,
+  "errors": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "nonvacuous_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lint_warnings": [],
+  "articles_checked": [
+    "D:\\AutoMath\\recht_re4\\articles\\RechtRe4.md",
+    "D:\\AutoMath\\recht_re4\\articles\\RechtRe4_zh.md"
+  ],
+  "article_hygiene_warnings": []
+}

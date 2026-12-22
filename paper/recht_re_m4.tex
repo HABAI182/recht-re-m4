@@ -1,0 +1,501 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\iv}[1]{[\,#1\,]}
+% \pivot{block}{step}{index}{numerator coefficients}{denominator coefficients}
+\newcommand{\pivot}[5]{\par\noindent\hangindent=2em $D_{#2}$ (index $#3$): \ numerator (#4); \ denominator (#5).}
+
+\title[Products of four matrices]{The Recht--R\'e noncommutative arithmetic--geometric mean inequality for products of four matrices}
+\author{[Author name]}
+\date{}
+\subjclass[2020]{Primary 15A45, 47A63; Secondary 46L05, 90C22, 68V20}
+\keywords{noncommutative arithmetic--geometric mean inequality, positive semidefinite matrices, sums of squares, operator norm, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Let $A_1,\dots,A_n$ be complex positive semidefinite $d\times d$ matrices. We prove that the operator norm of the average of $A_{i_1}A_{i_2}A_{i_3}A_{i_4}$ over all ordered quadruples of distinct indices is at most $\norm{\frac1n\sum_i A_i}^4$, for every $n\ge 4$ and every $d\ge 1$. This is the first of the two inequalities conjectured by Recht and R\'e, for products of length four. It is known to hold for products of length at most three and to fail for length five with $n=5$. For length four, a theorem of Zhong covers all $n\ge 7$, and the cases $n=4,5$ were supported by numerical semidefinite programming. Our proof treats all $n\ge 4$ at once. It consists of two explicit weighted sum-of-squares identities, invariant under permutations of the matrices, whose coefficients are rational functions of $n$. The proof is independent of the dimension and is valid in every unital $C^*$-algebra. The theorem for matrices has been formally verified in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Recht and R\'e \cite{RechtRe2012} compared sampling with and without replacement in randomized algorithms and were led to the following question. Let $A_1,\dots,A_n$ be positive semidefinite matrices and let $1\le m\le n$. Is it true that
+\begin{equation}\label{eq:RR}
+\Bigl\lVert \frac{(n-m)!}{n!}\sum_{\substack{i_1,\dots,i_m\\ \text{distinct}}} A_{i_1}A_{i_2}\cdots A_{i_m}\Bigr\rVert
+\ \le\ \Bigl\lVert \Bigl(\frac1n\sum_{i=1}^n A_i\Bigr)^{m}\Bigr\rVert\, ?
+\end{equation}
+Here $\norm{\cdot}$ is the operator norm. For scalars this is Maclaurin's inequality. The conjecture in \cite{RechtRe2012} consists of two inequalities. The first is \eqref{eq:RR}. The second replaces the product $A_{i_1}\cdots A_{i_m}$ by $A_{i_m}\cdots A_{i_1}A_{i_1}\cdots A_{i_m}$, which has degree $2m$. This paper concerns only the first one, with $m=4$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge4$ and $d\ge1$, and let $A_1,\dots,A_n\in\CC^{d\times d}$ be Hermitian positive semidefinite. Then
+\begin{equation}\label{eq:main}
+\Bigl\lVert \frac{1}{n(n-1)(n-2)(n-3)}\sum_{\substack{i,j,k,l\\ \text{distinct}}} A_iA_jA_kA_l\Bigr\rVert
+\ \le\ \Bigl\lVert \Bigl(\frac1n\sum_{i=1}^n A_i\Bigr)^{4}\Bigr\rVert .
+\end{equation}
+\end{theorem}
+
+Real symmetric positive semidefinite matrices are a special case. Equality holds when all $A_i$ are equal.
+
+\begin{theorem}\label{thm:cstar}
+The inequality \eqref{eq:main} holds for positive elements $A_1,\dots,A_n$ of any unital $C^*$-algebra, for every $n\ge4$. In particular it holds for bounded positive operators on a complex Hilbert space.
+\end{theorem}
+
+\subsection*{Relation to earlier work}
+Recht and R\'e \cite{RechtRe2012} proved both of their inequalities for $n=2$. Zhang \cite{Zhang2018} proved \eqref{eq:RR} for $m=3$ when $n$ is a multiple of $3$. Lai and Lim \cite{LaiLim2020} proved it for $m=2$ and $m=3$ and all $n\ge m$. Israel, Krahmer and Ward \cite{IsraelKrahmerWard2016} proved, for $m\le3$, a different inequality in which the norm is taken inside both sums.
+
+Lai and Lim also showed that \eqref{eq:RR} is false for $m=n=5$. They used a noncommutative Positivstellensatz to express the best constants, for fixed $(m,n)$, as optimal values of semidefinite programs. For $(m,n)=(4,4)$ and $(4,5)$ their computed values are consistent with \eqref{eq:RR}. These values are floating-point output, and no exact certificate was given for them. They asked whether \eqref{eq:RR} holds for $m=4$ and wrote that they suspected it to be true for all $n\ge4$.
+
+Zhong \cite{Zhong2026} proved \eqref{eq:RR} whenever $n\ge 2\lceil m/2\rceil^2$, which for $m=4$ means $n\ge8$. The same paper contains a second sufficient condition, namely $n\ge2\lceil m/2\rceil$ and $n\sin^2\frac{\pi}{2m}\ge\lceil m/2\rceil-1$. For $m=4$ this reads $n\sin^2(\pi/8)\ge1$, that is, $n\ge 4+2\sqrt2=6.82\ldots$, so it also covers $n=7$ but not $n=6$. For $m=4$, among the results cited here, the case $n=6$ was therefore not covered at all, and $n=4,5$ rested on numerical computation. Theorem \ref{thm:main} settles these three cases, and it gives a single proof for all $n\ge4$ that does not depend on \cite{LaiLim2020} or \cite{Zhong2026}. For $n\ge7$ the inequality itself is due to Zhong; there our contribution is a different proof.
+
+Zhang \cite{Zhang2018} proposed a route to the case $m=n=4$ through the stronger estimate $\norm{A(BC+CB)D+D(BC+CB)A}\le\frac1{64}\norm{A+B+C+D}^4$. Zhao \cite{Zhao2026} disproved this estimate with four rank-one $2\times2$ matrices, for which the left side exceeds the right side by the factor $1+\sqrt2$. This closes that route but says nothing against \eqref{eq:main}. In a proof of \eqref{eq:main} the $24$ products for $n=4$ cannot be estimated in blocks of four with this constant, and our certificate treats all of them together.
+
+\subsection*{Method}
+As in \cite{Zhang2018,LaiLim2020}, inequality \eqref{eq:main} is equivalent to two inequalities in the Loewner order on the set $\sum_i A_i\preceq I$. With the slack variable $A_0=I-\sum_iA_i\succeq0$ we write both differences as sums of terms $B^*A_kB$ with nonnegative coefficients, where $0\le k\le n$ and $B$ is a polynomial of degree at most two in $A_1,\dots,A_n$. The identity is invariant under permutations of $A_1,\dots,A_n$. For this reason it is described by a few matrices of size at most $5$ whose entries are rational functions of $n$. The certificate was found with the help of numerical optimization and then rounded to exact rational functions. The proof below uses only the exact result.
+
+Section \ref{sec:reduction} contains the reduction and Section \ref{sec:identity} states the identity. Section \ref{sec:cert} lists the certificate, Section \ref{sec:proofid} proves the identity, and Section \ref{sec:psd} proves positivity. Section \ref{sec:formal} describes the formal verification. The appendix lists the pivots used in Section \ref{sec:psd}.
+
+\section{Reduction to two operator inequalities}\label{sec:reduction}
+
+For $n\ge4$ put
+\[
+c_n=\frac{n(n-1)(n-2)(n-3)}{n^4}=\frac{(n-1)(n-2)(n-3)}{n^3},\qquad
+S_4=\sum_{\substack{i,j,k,l\\ \text{distinct}}}A_iA_jA_kA_l .
+\]
+
+\begin{proposition}\label{prop:slice}
+Let $A_1,\dots,A_n$ be positive elements of a unital $C^*$-algebra with $\sum_{i=1}^nA_i\le\id$. Then
+\begin{align}
+S_4&\le c_n\id, \tag{U}\label{eq:U}\\
+-S_4&\le c_n\id. \tag{L}\label{eq:L}
+\end{align}
+\end{proposition}
+
+\begin{proof}[Proof of Theorems \ref{thm:main} and \ref{thm:cstar} from Proposition \ref{prop:slice}]
+It is enough to prove Theorem \ref{thm:cstar}, because $\CC^{d\times d}$ with the operator norm is a unital $C^*$-algebra. Let $P=\sum_iA_i\ge0$ and $\lambda=\norm P$.
+
+If $\lambda=0$, then $0\le A_i\le P=0$ for every $i$, so all $A_i$ vanish and both sides of \eqref{eq:main} are $0$.
+
+Let $\lambda>0$. Since $P\le\lambda\id$, the elements $A_i/\lambda$ satisfy the hypothesis of Proposition \ref{prop:slice}. As $S_4$ is homogeneous of degree $4$, we obtain $-c_n\lambda^4\id\le S_4\le c_n\lambda^4\id$. Taking adjoints reverses each product $A_iA_jA_kA_l$, and reversal permutes the ordered quadruples of distinct indices, so $S_4^*=S_4$. The spectrum of the self-adjoint element $S_4$ lies in $[-c_n\lambda^4,c_n\lambda^4]$, hence $\norm{S_4}\le c_n\lambda^4$. Finally $P=P^*$ gives $\norm{P^4}=\norm{P^2}^2=\norm{P}^4=\lambda^4$, so
+\[
+\frac{\norm{S_4}}{n(n-1)(n-2)(n-3)}\le\frac{c_n\,\norm{P^4}}{n(n-1)(n-2)(n-3)}=\frac{\norm{P^4}}{n^4}=\Bigl\lVert\Bigl(\frac1nP\Bigr)^4\Bigr\rVert .\qedhere
+\]
+\end{proof}
+
+\section{The identity}\label{sec:identity}
+
+Let $\mathcal F$ be the free unital algebra over $\QQ$ on self-adjoint letters $A_1,\dots,A_n$, with the involution $*$ that reverses words. Put
+\[
+A_0=\id-\sum_{i=1}^nA_i .
+\]
+For $0\le k\le n$ let $O_k=\{1,\dots,n\}\setminus\{k\}$ and $N_k=|O_k|$. Thus $N_0=n$, and $N_k=n-1$ for $k\ge1$. In this section and the next the letters $x,y,z,w$ denote elements of $O_k$.
+
+\begin{definition}[Vectors]\label{def:vectors}
+\emph{Trivial block.} For $k=0$ let
+\[
+E^{(0)}=\Bigl(\id,\ \sum_{x\ne y}A_xA_y\Bigr),
+\]
+and for $k\ge1$ let
+\[
+E^{(k)}=\Bigl(\id,\ \sum_xA_x,\ \sum_xA_kA_x,\ \sum_xA_xA_k,\ \sum_{x\ne y}A_xA_y\Bigr).
+\]
+\emph{Standard block.} For $x\in O_k$ and $k=0$ let
+\[
+e^{(0)}(x)=\Bigl(\sum_{y\ne x}A_xA_y,\ \sum_{y\ne x}A_yA_x\Bigr),
+\]
+and for $k\ge1$ let
+\[
+e^{(k)}(x)=\Bigl(A_x,\ A_kA_x,\ A_xA_k,\ \sum_{y\ne x}A_xA_y,\ \sum_{y\ne x}A_yA_x\Bigr).
+\]
+The centered vectors are $\hat e^{(k)}(x)=e^{(k)}(x)-\frac1{N_k}\sum_{x'\in O_k}e^{(k)}(x')$.
+
+\emph{Two-row block.} For distinct $x,y,z,w\in O_k$ let
+\[
+f_{xyzw}=(A_x-A_z)(A_y-A_w)+(A_y-A_w)(A_x-A_z).
+\]
+The components of all vectors are numbered from $0$.
+\end{definition}
+
+The symmetric group of $O_k$ permutes these elements. The components of $E^{(k)}$ are invariant. The components of $\hat e^{(k)}(x)$ span copies of the standard representation, which belongs to the partition $(N_k-1,1)$. The elements $f_{xyzw}$ span a copy of the representation of the partition $(N_k-2,2)$. This explains why no mixed terms between the blocks occur.
+
+A \emph{certificate} consists of real symmetric matrices
+\[
+g=(g_{ij})_{0\le i,j\le1},\quad h=(h_{ij})_{0\le i,j\le1},\quad t=(t_{ij})_{0\le i,j\le4},\quad s=(s_{ij})_{0\le i,j\le4}
+\]
+and two numbers $\rho_0,\rho_1$. Given a certificate, define
+\begin{align*}
+\mathcal B_0&=\sum_{i,j}g_{ij}\,E_i^{(0)*}A_0E_j^{(0)}+\frac1{n-1}\sum_{x\in O_0}\sum_{i,j}h_{ij}\,\hat e_i^{(0)}(x)^*A_0\,\hat e_j^{(0)}(x)
++\rho_0\sum_{x,y,z,w}f_{xyzw}^*A_0f_{xyzw},\\
+\mathcal B_k&=\sum_{i,j}t_{ij}\,E_i^{(k)*}A_kE_j^{(k)}+\frac1{n-2}\sum_{x\in O_k}\sum_{i,j}s_{ij}\,\hat e_i^{(k)}(x)^*A_k\,\hat e_j^{(k)}(x)
++\rho_1\sum_{x,y,z,w}f_{xyzw}^*A_kf_{xyzw}
+\end{align*}
+for $1\le k\le n$. The sums over $x,y,z,w$ run over all ordered quadruples of distinct elements of $O_k$.
+
+\begin{remark}[The case $n=4$]\label{rem:n4}
+For $n=4$ and $k\ge1$ the set $O_k$ has three elements, so the sum over quadruples is empty. The weight $\rho_1$ given below is finite for all real $n\ge4$, so no expression of the form $0/0$ arises and $n=4$ needs no separate treatment.
+\end{remark}
+
+\begin{theorem}\label{thm:identity}
+Let $n\ge4$. With the certificate \emph{(U)} of Section \ref{sec:cert} and $\eps=1$, and with the certificate \emph{(L)} and $\eps=-1$,
+\begin{equation}\label{eq:identity}
+c_n\id-\eps S_4=\mathcal B_0+\frac1n\sum_{k=1}^n\mathcal B_k
+\qquad\text{in }\mathcal F .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:psd}
+For both certificates and all real $n\ge4$, the matrices $g,h,t,s$ are positive semidefinite and $\rho_0,\rho_1>0$.
+\end{theorem}
+
+\begin{proof}[Proof of Proposition \ref{prop:slice} from Theorems \ref{thm:identity} and \ref{thm:psd}]
+Evaluate \eqref{eq:identity} at the given elements $A_1,\dots,A_n$. This is legitimate, since evaluation is a homomorphism of $*$-algebras from $\mathcal F$. By hypothesis $A_k\ge0$ for $0\le k\le n$.
+
+Let $G$ be a real positive semidefinite $r\times r$ matrix and write $G=\sum_qD_q\ell_q\ell_q^{\mathsf T}$ with $D_q\ge0$ and real vectors $\ell_q$. For elements $X_0,\dots,X_{r-1}$ of the algebra put $Y_q=\sum_i(\ell_q)_iX_i$. Then
+\begin{equation}\label{eq:rankone}
+\sum_{i,j}G_{ij}X_i^*A_kX_j=\sum_qD_q\,Y_q^*A_kY_q\ \ge\ 0,
+\end{equation}
+because $A_k=C^*C$ for some $C$ and $Y_q^*C^*CY_q=(CY_q)^*(CY_q)$. We apply this to $G\in\{g,h,t,s\}$, with $X_i=E^{(k)}_i$ and with $X_i=\hat e^{(k)}_i(x)$ for each fixed $x$. The terms $f_{xyzw}^*A_kf_{xyzw}$ are positive for the same reason, and their coefficients $\rho_0,\rho_1$ are positive. Hence the right side of \eqref{eq:identity} is positive, so $\eps S_4\le c_n\id$ for $\eps=\pm1$.
+\end{proof}
+
+\section{The certificates}\label{sec:cert}
+
+The matrices $g,h,t,s$ are symmetric, and we list the entries with $i\le j$.
+
+\subsection*{Certificate (U)}
+% BEGIN CERT U
+\begin{align*}
+g_{00}&=\frac{(n-3)(n-2)(n-1)}{n^{3}}\\
+g_{01}&=\frac{n^{2}-6n+11}{2n^{2}}\\
+g_{11}&=\frac{2n-7}{n}
+\end{align*}
+\begin{align*}
+h_{00}&=3n-11\\
+h_{01}&=\frac{(n-2)(n^{3}+n^{2}-20n+10)}{2n^{3}}\\
+h_{11}&=\frac{2(n-1)(3n^{3}-11n^{2}+25n-10)}{n^{3}}
+\end{align*}
+\begin{align*}
+t_{00}&=\frac{(n-3)(n-2)(n-1)}{n^{2}}\\
+t_{01}&=-\frac{n^{2}-6n+11}{2n}\\
+t_{02}&=\frac{n^{2}-6n+11}{2n}\\
+t_{03}&=-\frac{(2n-5)(2n-3)}{2n}\\
+t_{04}&=-\frac{n^{3}-7n^{2}+11n-4}{2n(n-2)}\\
+t_{11}&=\frac{2(n-3)(n-2)}{n-1}\\
+t_{12}&=-\frac{5n^{2}-24n+25}{2(n-1)}\\
+t_{13}&=\frac{2n+1}{2(n-1)}\\
+t_{14}&=-\frac{3n^{3}-19n^{2}+39n-24}{2(n-2)(n-1)}\\
+t_{22}&=\frac{5n^{2}-24n+25}{n-1}\\
+t_{23}&=\frac{5n^{5}-43n^{4}+110n^{3}-144n^{2}+120n-40}{2n^{2}(n-1)^{2}}\\
+t_{24}&=\frac{4n^{5}-29n^{4}+75n^{3}-72n^{2}+50n-20}{2n^{2}(n-1)^{2}}\\
+t_{33}&=\frac{8n^{5}-52n^{4}+155n^{3}-239n^{2}+160n-40}{n^{2}(n-1)^{2}}\\
+t_{34}&=\frac{4n^{5}-35n^{4}+109n^{3}-216n^{2}+190n-60}{2n^{2}(n-1)^{2}}\\
+t_{44}&=\frac{2n^{3}-7n^{2}+10n-20}{n^{2}}
+\end{align*}
+\begin{align*}
+s_{00}&=\frac{3n^{3}-17n^{2}+36n-26}{n}\\
+s_{01}&=-\frac{5n^{4}-29n^{3}+65n^{2}-60n+20}{n^{2}}\\
+s_{02}&=-\frac{7n^{2}-42n+62}{2}\\
+s_{03}&=-n^{2}+10n-19\\
+s_{04}&=-\frac{5n^{4}-36n^{3}+106n^{2}-120n+40}{2n^{2}}\\
+s_{11}&=\frac{2(5n^{4}-29n^{3}+65n^{2}-60n+20)}{n^{2}}\\
+s_{12}&=\frac{9n^{5}-59n^{4}+100n^{3}+22n^{2}-120n+40}{2n^{2}(n-1)}\\
+s_{13}&=\frac{n^{5}-11n^{4}+12n^{3}+70n^{2}-120n+40}{2n^{2}(n-1)}\\
+s_{14}&=\frac{2(3n^{4}-19n^{3}+53n^{2}-60n+20)}{n^{2}}\\
+s_{22}&=\frac{7n^{3}-45n^{2}+82n-36}{n-1}\\
+s_{23}&=\frac{3n^{3}-21n^{2}+38n-12}{n-1}\\
+s_{24}&=\frac{n^{5}-11n^{4}+12n^{3}+70n^{2}-120n+40}{2n^{2}(n-1)}\\
+s_{33}&=\frac{3n^{3}-17n^{2}+26n-4}{n-1}\\
+s_{34}&=\frac{n^{5}-3n^{4}-12n^{3}+86n^{2}-120n+40}{2n^{2}(n-1)}\\
+s_{44}&=\frac{2(3n^{4}-17n^{3}+49n^{2}-60n+20)}{n^{2}}
+\end{align*}
+\begin{align*}
+\rho_0&=\frac{n-3}{2n(n-2)(n-1)}\\
+\rho_1&=\frac{1}{2(n-2)}
+\end{align*}
+% END CERT U
+
+\subsection*{Certificate (L)}
+% BEGIN CERT L
+\begin{align*}
+g_{00}&=\frac{(n-3)(n-2)(n-1)}{n^{3}}\\
+g_{01}&=\frac{9n^{2}-137}{16n^{2}}\\
+g_{11}&=\frac{8n-27}{8n}
+\end{align*}
+\begin{align*}
+h_{00}&=\frac{11n-32}{8}\\
+h_{01}&=-\frac{n^{2}+56n-288}{8n}\\
+h_{11}&=\frac{83n^{3}-252n^{2}-60n-212}{8n^{2}}
+\end{align*}
+\begin{align*}
+t_{00}&=\frac{(n-3)(n-2)(n-1)}{n^{2}}\\
+t_{01}&=-\frac{9n^{2}-137}{16n}\\
+t_{02}&=\frac{9n^{2}-137}{16n}\\
+t_{03}&=-\frac{44n^{2}-187n+139}{16n}\\
+t_{04}&=\frac{1}{4}\\
+t_{11}&=\frac{9n^{2}+40n-276}{8n}\\
+t_{12}&=-\frac{19n^{5}-95n^{4}+330n^{3}-999n^{2}+516n-212}{16n^{2}(n-1)^{2}}\\
+t_{13}&=\frac{2n^{5}-7n^{4}+396n^{3}-2903n^{2}+5056n+636}{16n^{2}(n-3)(n-1)}\\
+t_{14}&=\frac{12n^{6}-102n^{5}+113n^{4}+1373n^{3}-4446n^{2}+2660n+1272}{16n^{2}(n-3)(n-2)(n-1)^{2}}\\
+t_{22}&=\frac{19n^{5}-95n^{4}+330n^{3}-999n^{2}+516n-212}{8n^{2}(n-1)^{2}}\\
+t_{23}&=\frac{7n^{5}-191n^{4}+838n^{3}-939n^{2}+728n-212}{8n^{2}(n-1)^{2}}\\
+t_{24}&=\frac{8n^{5}-53n^{4}+242n^{3}-711n^{2}+516n-212}{8n^{2}(n-1)^{2}}\\
+t_{33}&=\frac{91n^{5}-459n^{4}+710n^{3}-1091n^{2}+940n-212}{8n^{2}(n-1)^{2}}\\
+t_{34}&=\frac{8n^{5}-125n^{4}+462n^{3}-651n^{2}+728n-212}{8n^{2}(n-1)^{2}}\\
+t_{44}&=\frac{8n^{3}-27n^{2}+92n-212}{8n^{2}}
+\end{align*}
+\begin{align*}
+s_{00}&=\frac{(n-2)(n-1)(44n-139)}{8n}\\
+s_{01}&=-\frac{147n^{4}-930n^{3}+1692n^{2}-892n+424}{16n(n-1)}\\
+s_{02}&=-\frac{9n^{4}-113n^{3}+532n^{2}-1102n+852}{2n(n-3)}\\
+s_{03}&=-\frac{n^{3}-20n^{2}+103n-142}{n}\\
+s_{04}&=-\frac{91n^{5}-779n^{4}+2298n^{3}-2720n^{2}+1500n-1272}{16n(n-3)(n-1)}\\
+s_{11}&=\frac{147n^{4}-930n^{3}+1692n^{2}-892n+424}{8n(n-1)}\\
+s_{12}&=\frac{63n^{3}-566n^{2}+1648n-1376}{8(n-1)}\\
+s_{13}&=-\frac{(n-4)(n^{3}+119n^{2}-598n+632)}{8(n-3)(n-1)}\\
+s_{14}&=\frac{83n^{5}-731n^{4}+2210n^{3}-2672n^{2}+1500n-1272}{8n(n-3)(n-1)}\\
+s_{22}&=\frac{75n^{3}-566n^{2}+1312n-800}{8(n-1)}\\
+s_{23}&=\frac{(n-4)(11n^{3}-107n^{2}+310n-200)}{8(n-3)(n-1)}\\
+s_{24}&=-\frac{(n-4)(n^{3}+119n^{2}-598n+632)}{8(n-3)(n-1)}\\
+s_{33}&=\frac{11n^{5}-120n^{4}+551n^{3}-1382n^{2}+1824n-800}{8(n-3)^{2}(n-1)}\\
+s_{34}&=-\frac{n^{5}+48n^{4}-779n^{3}+3974n^{2}-8304n+5984}{8(n-3)^{2}(n-1)}\\
+s_{44}&=\frac{83n^{6}-916n^{5}+3763n^{4}-7030n^{3}+6220n^{2}-4172n+3816}{8n(n-3)^{2}(n-1)}
+\end{align*}
+\begin{align*}
+\rho_0&=\frac{2n^{2}-14n+25}{2n(n-3)(n-2)(n-1)}\\
+\rho_1&=\frac{2n^{2}-14n+25}{2(n-3)^{2}(n-2)}
+\end{align*}
+% END CERT L
+
+All denominators are products of powers of $2$, $n$, $n-1$, $n-2$ and $n-3$, so they do not vanish for $n\ge4$.
+
+\section{Proof of the identity}\label{sec:proofid}
+
+We compute the coefficient of every word on the right side of \eqref{eq:identity}. For words $u,v$ in the letters $A_1,\dots,A_n$ let $K_k(u,v)$ be the coefficient of $u^*A_kv$ in $\mathcal B_k$, where $A_k$ is treated as a separate middle letter, also for $k=0$. We abbreviate words by their indices, so $pq$ means $A_pA_q$, and $\emptyset$ is the empty word. The Iverson bracket $\iv{\cdot}$ is $1$ if the statement inside is true and $0$ otherwise. Put
+\[
+\sigma_2(N)=8(N-2)(N-3),\qquad \sigma_1(N)=-8(N-3),\qquad \sigma_0(N)=16 .
+\]
+
+\begin{lemma}\label{lem:kernel}
+In the following formulas $p\ne q$ and $p'\ne q'$, and $j=|\{p,q\}\cap\{p',q'\}|$.
+
+\noindent\emph{(a)} For $k=0$,
+\begin{align*}
+K_0(\emptyset,\emptyset)&=g_{00},\qquad K_0(\emptyset,pq)=K_0(pq,\emptyset)=g_{01},\\
+K_0(pq,p'q')&=g_{11}+\tfrac{1}{n-1}\Bigl(h_{00}\bigl(\iv{p=p'}-\tfrac1n\bigr)+h_{01}\bigl(\iv{p=q'}+\iv{q=p'}-\tfrac2n\bigr)+h_{11}\bigl(\iv{q=q'}-\tfrac1n\bigr)\Bigr)\\
+&\quad+\rho_0\,\sigma_j(n).
+\end{align*}
+\noindent\emph{(b)} For $k\ge1$ let $p,q,p',q'$ be different from $k$, and write $\delta=\iv{p=p'}-\frac1{n-1}$. Then
+\begin{align*}
+K_k(\emptyset,\emptyset)&=t_{00},\quad K_k(\emptyset,p)=t_{01},\quad K_k(\emptyset,kp)=t_{02},\quad K_k(\emptyset,pk)=t_{03},\quad K_k(\emptyset,pq)=t_{04},\\
+K_k(p,p')&=t_{11}+\tfrac{\delta}{n-2}s_{00},\quad
+K_k(p,kp')=t_{12}+\tfrac{\delta}{n-2}s_{01},\quad
+K_k(p,p'k)=t_{13}+\tfrac{\delta}{n-2}s_{02},\\
+K_k(kp,kp')&=t_{22}+\tfrac{\delta}{n-2}s_{11},\quad
+K_k(kp,p'k)=t_{23}+\tfrac{\delta}{n-2}s_{12},\quad
+K_k(pk,p'k)=t_{33}+\tfrac{\delta}{n-2}s_{22},\\
+K_k(p,p'q')&=t_{14}+\tfrac1{n-2}\Bigl(s_{03}\bigl(\iv{p=p'}-\tfrac1{n-1}\bigr)+s_{04}\bigl(\iv{p=q'}-\tfrac1{n-1}\bigr)\Bigr),\\
+K_k(kp,p'q')&=t_{24}+\tfrac1{n-2}\Bigl(s_{13}\bigl(\iv{p=p'}-\tfrac1{n-1}\bigr)+s_{14}\bigl(\iv{p=q'}-\tfrac1{n-1}\bigr)\Bigr),\\
+K_k(pk,p'q')&=t_{34}+\tfrac1{n-2}\Bigl(s_{23}\bigl(\iv{p=p'}-\tfrac1{n-1}\bigr)+s_{24}\bigl(\iv{p=q'}-\tfrac1{n-1}\bigr)\Bigr),\\
+K_k(pq,p'q')&=t_{44}+\tfrac1{n-2}\Bigl(s_{33}\bigl(\iv{p=p'}-\tfrac1{n-1}\bigr)+s_{34}\bigl(\iv{p=q'}+\iv{q=p'}-\tfrac2{n-1}\bigr)+s_{44}\bigl(\iv{q=q'}-\tfrac1{n-1}\bigr)\Bigr)\\
+&\quad+\rho_1\,\sigma_j(n-1).
+\end{align*}
+\noindent\emph{(c)} $K_k(u,v)=K_k(v,u)$, and $K_k(u,v)=0$ for all pairs not listed. In particular $K_k(u,v)=0$ if $u$ or $v$ has a repeated letter, or is the one-letter word $k$.
+\end{lemma}
+
+\begin{proof}
+Every word $u$ listed above occurs in exactly one component of $E^{(k)}$, with coefficient $1$. This gives the terms $g_{ij}$ and $t_{ij}$.
+
+For the standard block let $N=N_k$. For families $a(x),b(x)$ indexed by $O_k$ with sums $a,b$ one has
+\[
+\sum_x\Bigl(a(x)-\frac aN\Bigr)^*A_k\Bigl(b(x)-\frac bN\Bigr)=\sum_xa(x)^*A_kb(x)-\frac1Na^*A_kb .
+\]
+A word $u$ which occurs in the component $e_i^{(k)}(x)$ does so for exactly one $x=x_i(u)$ and with coefficient $1$. So the coefficient of $u^*A_kv$ in $\sum_x\hat e_i^{(k)}(x)^*A_k\hat e_j^{(k)}(x)$ is $\iv{x_i(u)=x_j(v)}-\frac1N$. A word $pq$ occurs in the component $\sum_yA_xA_y$ with $x=p$ and in $\sum_yA_yA_x$ with $x=q$. The words $p$, $kp$ and $pk$ occur in one component each, with $x=p$. Multiplication by the prefactor $\frac1{N-1}$ gives the terms with $h_{ij}$ and $s_{ij}$.
+
+For the two-row block write $X_{xy}=A_xA_y+A_yA_x$. Then
+\[
+f_{xyzw}=X_{xy}-X_{yz}+X_{zw}-X_{wx},
+\]
+a signed sum over the four edges of the cycle $x,y,z,w$. The coefficient of $u^*A_kv$ in $\sum f^*A_kf$, for $u=pq$ and $v=p'q'$, is the sum over all quadruples of the product of the signs of the edges $\{p,q\}$ and $\{p',q'\}$. If $j=2$, there are $4$ edges, $2$ orientations and $(N-2)(N-3)$ choices for the other two vertices, and each contribution is $+1$. If $j=1$, there are $8$ ordered pairs of adjacent edges, each of which fixes three vertices, and $N-3$ choices for the fourth, and each contribution is $-1$. If $j=0$, there are $4$ ordered pairs of opposite edges and $4$ ways to place the four vertices, and each contribution is $+1$. These numbers are $\sigma_2(N),\sigma_1(N),\sigma_0(N)$. They are also correct when $N=3$, where the sum is empty: the case $j=0$ does not occur and $\sigma_2(3)=\sigma_1(3)=0$.
+\end{proof}
+
+Now let $w=w_1w_2\cdots w_\ell$ be a word in the letters $1,\dots,n$. Since $A_0=\id-\sum_kA_k$, each $\mathcal B_0$-term $u^*A_0v$ contributes to the word $u^*v$ with sign $+$ and to the words $u^*A_kv$ with sign $-$. The coefficient of $w$ on the right side of \eqref{eq:identity} is therefore obtained by summing over all ways to cut $w$ and over all ways to choose a middle letter. In $K_0(u,v)$ only words of length $0$ and $2$ matter, and in $K_k(u,v)$ only words of length at most $2$. So the right side has no words of length greater than $5$, and \eqref{eq:identity} is equivalent to the following conditions for all letters $w_i$:
+\begin{align}
+&K_0(\emptyset,\emptyset)=c_n, \tag{C0}\label{C0}\\
+&-K_0(\emptyset,\emptyset)+\tfrac1nK_{w_1}(\emptyset,\emptyset)=0, \tag{C1}\\
+&K_0(\emptyset,w_1w_2)+K_0(w_2w_1,\emptyset)+\tfrac1n\bigl(K_{w_1}(\emptyset,w_2)+K_{w_2}(w_1,\emptyset)\bigr)=0, \tag{C2}\\
+&-K_0(\emptyset,w_2w_3)-K_0(w_2w_1,\emptyset)\notag\\
+&\qquad+\tfrac1n\bigl(K_{w_1}(\emptyset,w_2w_3)+K_{w_2}(w_1,w_3)+K_{w_3}(w_2w_1,\emptyset)\bigr)=0, \tag{C3}\\
+&K_0(w_2w_1,w_3w_4)+\tfrac1n\bigl(K_{w_2}(w_1,w_3w_4)+K_{w_3}(w_2w_1,w_4)\bigr)\notag\\
+&\qquad=-\eps\,\iv{w_1,w_2,w_3,w_4\text{ distinct}}, \tag{C4}\\
+&-K_0(w_2w_1,w_4w_5)+\tfrac1nK_{w_3}(w_2w_1,w_4w_5)=0. \tag{C5}\label{C5}
+\end{align}
+By Lemma \ref{lem:kernel} each condition depends only on which of the letters $w_i$ are equal. Reversing $w$ does not change the condition, because $K_k$ is symmetric. If $w_1=w_2$ or $w_{\ell-1}=w_\ell$ in (C2), (C4) or (C5), all terms vanish. The words that remain, up to renaming and reversal, are listed in Table \ref{tab:words}. There are $30$ of them. A word with $b$ different letters occurs only when $n\ge b$, and the conditions are identities between rational functions of $n$ without poles in $n\ge4$, so it suffices to verify them in the field $\QQ(n)$.
+
+\begin{table}[ht]
+\caption{The word patterns for which the conditions (C0)--(C5) are not trivial. Different letters stand for different indices.}\label{tab:words}
+\begin{tabular}{@{}cl@{}}
+\toprule
+condition & words\\
+\midrule
+(C0), (C1), (C2) & $\emptyset$; \ $a$; \ $ab$\\
+(C3) & $aab$, \ $aba$, \ $abc$\\
+(C4) & $abcd$, \ $abbc$, \ $abba$, \ $abac$, \ $abca$, \ $abab$\\
+(C5), middle letter in $w_1w_2$ and in $w_4w_5$ & $accca$, \ $acccb$, \ $accac$, \ $accbc$, \ $cacac$, \ $cacbc$\\
+(C5), middle letter in $w_1w_2$ or in $w_4w_5$ only & $accab$, \ $accba$, \ $accbd$, \ $cacab$, \ $cacba$, \ $cacbd$\\
+(C5), middle letter nowhere else & $bacab$, \ $bacba$, \ $bacad$, \ $abcad$, \ $abcda$, \ $abcde$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The conditions of length at most three are
+\begin{gather}
+g_{00}=c_n,\qquad t_{00}=n\,g_{00},\qquad t_{01}=-n\,g_{01},\qquad t_{02}=n\,g_{01},\label{eq:low1}\\
+2n\,g_{01}=2t_{03}+t_{11}+\frac{s_{00}}{n-1},\qquad
+2n\,g_{01}=2t_{04}+t_{11}-\frac{s_{00}}{(n-1)(n-2)}.\label{eq:low2}
+\end{gather}
+The four equations in \eqref{eq:low1} are visible in the lists of Section \ref{sec:cert}. As an example, for certificate (U) the first equation in \eqref{eq:low2}, multiplied by $n(n-1)$, reads
+\[
+(n-1)(n^2-6n+11)=-(n-1)(2n-5)(2n-3)+2n(n-2)(n-3)+3n^3-17n^2+36n-26,
+\]
+and both sides are equal to $n^3-7n^2+17n-11$. The condition for $abcd$ is the only one in which $\eps$ occurs:
+\begin{equation}\label{eq:abcd}
+g_{11}-\frac{h_{00}+2h_{01}+h_{11}}{n(n-1)}+16\rho_0+\frac2n\Bigl(t_{14}-\frac{s_{03}+s_{04}}{(n-1)(n-2)}\Bigr)=-\eps .
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{thm:identity}]
+Insert the formulas of Lemma \ref{lem:kernel} and the entries of Section \ref{sec:cert} into the conditions (C0)--(C5) for the $30$ words of Table \ref{tab:words}. Each condition becomes an identity between two explicit rational functions of $n$, which is checked by multiplying with the common denominator and comparing coefficients. We carried this out in exact rational arithmetic for both certificates, and all $60$ identities hold. The formal proof described in Section \ref{sec:formal} verifies \eqref{eq:identity} independently of this computation.
+\end{proof}
+
+\section{Positivity}\label{sec:psd}
+
+Let $G$ be a real symmetric matrix. Symmetric Gaussian elimination with the pivot indices $i_1,i_2,\dots$ produces $G^{(0)}=G$ and
+\[
+D_q=G^{(q-1)}_{i_qi_q},\qquad \ell_q=\frac1{D_q}G^{(q-1)}e_{i_q},\qquad G^{(q)}=G^{(q-1)}-D_q\,\ell_q\ell_q^{\mathsf T},
+\]
+as long as the pivots $D_q$ do not vanish. If $G^{(r)}=0$, then $G=\sum_{q\le r}D_q\ell_q\ell_q^{\mathsf T}$. This is the factorization $G=LDL^{\mathsf T}$ up to a permutation of the indices, and $G$ is positive semidefinite if all $D_q$ are positive.
+
+\begin{proof}[Proof of Theorem \ref{thm:psd}]
+Put $s=n-4\ge0$. (This $s$ should not be confused with the matrix entries $s_{ij}$.) The weights $\rho_0$ and $\rho_1$ are positive, because $n-3=s+1$ and
+\[
+2n^2-14n+25=2s^2+2s+1 .
+\]
+
+Appendix \ref{app:pivots} lists the pivots of $g,h,t,s$ for both certificates as quotients of integer polynomials in $s$. All denominators have nonnegative coefficients and a positive constant term. The same is true of all numerators except one, which we treat now.
+
+The exception is the second pivot of the matrix $g$ of certificate (L). The pivots of this matrix are
+\[
+D_1=g_{11}=\frac{8s+5}{8(s+4)},\qquad
+D_2=g_{00}-\frac{g_{01}^2}{g_{11}}=\frac{p(s)}{32(s+4)^3(8s+5)},
+\]
+with
+\[
+p(s)=175s^4+400s^3-1534s^2+2288s+911=175s^4+s\,(400s^2-1534s+2288)+911 .
+\]
+The quadratic factor is positive for all real $s$, because
+\begin{equation}\label{eq:square}
+1600\,(400s^2-1534s+2288)=(800s-1534)^2+1307644 .
+\end{equation}
+Hence $p(s)\ge911>0$ for $s\ge0$.
+
+So all listed pivots are positive for $s\ge0$. For the matrices $g$ and $h$ and for the matrix $t$ of certificate (L), the number of pivots is equal to the size of the matrix, and the elimination is complete. For the other three matrices of size $5$, four pivots are listed and the index $4$ remains. These matrices satisfy $Gv=0$ with
+\begin{align*}
+v&=(0,1,-1,1,-1)&&\text{for the matrix }s\text{ of (U) and of (L)},\\
+v&=\Bigl(1,\ \frac{n-1}n,\ \frac{n-1}{n^2},\ \frac{n-1}{n^2},\ \frac{(n-1)(n-2)}{n^2}\Bigr)&&\text{for the matrix }t\text{ of (U)}.
+\end{align*}
+Each elimination step preserves the relation $G^{(q)}v=0$, since $D_q\ell_q^{\mathsf T}v=e_{i_q}^{\mathsf T}G^{(q-1)}v=0$. After four steps only the entry $G^{(4)}_{44}$ can be different from zero, and $v_4\ne0$, so $G^{(4)}=0$.
+\end{proof}
+
+\begin{remark}
+The vector $v$ for the matrix $t$ of (U) reflects the equality case. For $A_1=\dots=A_n=\frac1n\id$ we have $A_0=0$ and $S_4=c_n\id$, so every term on the right side of \eqref{eq:identity} must vanish. The components of $v$ are the values of $E^{(k)}$ at this point.
+\end{remark}
+
+\section{Formal verification}\label{sec:formal}
+
+Theorem \ref{thm:main} has been formalized and proved in the proof assistant Lean~4 \cite{Lean4}, version 4.36.0, on the basis of the library Mathlib \cite{Mathlib2020}. The formal statement quantifies over all natural numbers $n\ge4$ and $d\ge1$ and over all $n$-tuples of positive semidefinite matrices in $\CC^{d\times d}$. The sum runs over the injective maps from a set of four elements to a set of $n$ elements. The norm is the operator norm for the Euclidean norm on $\CC^d$, and the scalars are real numbers, so no truncated subtraction or integer division occurs. The proof depends only on the three standard axioms of Lean's classical mathematics: propositional extensionality, the axiom of choice, and the soundness of quotients.
+
+The formal proof follows the structure of this paper with two differences. First, the identity \eqref{eq:identity} is proved in an arbitrary associative unital algebra over $\RR$ and for a symbolic number $n$. All sums over distinct indices are rewritten in terms of $P=\sum_iA_i$, $\sum_iA_i^2$ and a few sums such as $\sum_iA_iMA_i$, and words are compared separately for each length. The equality of the coefficients is an identity between rational functions, as in Section \ref{sec:proofid}. Second, the two-row term is written as a sum over ordered pairs $(x,y)$ of the projections of $A_xA_y+A_yA_x$ to the two-row component. This is the same quadratic form.
+
+For positivity, each of the matrices $g,h,t,s$ is written as an explicit nonnegative combination of rank-one matrices, with $n=s+4$, and the exceptional pivot is treated through \eqref{eq:square}. The last step passes from the two operator inequalities to the norm by the spectral bound for self-adjoint matrices and by scaling, as in Section \ref{sec:reduction}, including the case $\sum_iA_i=0$. The formal statement concerns matrices. Theorem \ref{thm:cstar} for general $C^*$-algebras is proved in this paper but was not formalized.
+
+\section{Remarks}
+
+(1) The second inequality of Recht and R\'e, which for products of length four has degree eight, does not follow from Theorem \ref{thm:main}, and we make no claim about it.
+
+(2) For $m=5$ the inequality \eqref{eq:RR} fails for $n=5$ by \cite{LaiLim2020} and holds for $n\ge18$ by \cite{Zhong2026}. An analogous symmetric certificate, with multipliers of higher degree, could be sought for the values of $n$ in between.
+
+(3) The bound \eqref{eq:U} is attained at $A_i=\frac1n\id$. We do not claim that the constant in \eqref{eq:L} is optimal. The numerical values in \cite{LaiLim2020} suggest that it is not.
+
+\appendix
+\section{The pivots}\label{app:pivots}
+
+The pivots $D_q$ of Section \ref{sec:psd} are given as quotients of polynomials in $s=n-4$. A list $(a_0,a_1,\dots,a_r)$ stands for $a_0+a_1s+\dots+a_rs^r$. The index is the index $i_q$ of the pivot row, with rows numbered from $0$ as in Definition \ref{def:vectors}.
+
+\subsection*{Certificate (U)}
+{\small\raggedright
+% BEGIN PIVOTS U
+\medskip\noindent\emph{Matrix $g$.}
+\pivot{g}{1}{1}{1, 2}{4, 1}
+\pivot{g}{2}{0}{15, 80, 102, 48, 7}{256, 704, 432, 100, 8}
+\medskip\noindent\emph{Matrix $h$.}
+\pivot{h}{1}{0}{1, 3}{1}
+\pivot{h}{2}{1}{162416, 785968, 1137612, 835840, 366096, 100720, 17203, 1674, 71}{16384, 73728, 89088, 51200, 16320, 2976, 292, 12}
+\medskip\noindent\emph{Matrix $t$.}
+\pivot{t}{1}{2}{9, 16, 5}{3, 1}
+\pivot{t}{2}{1}{7, 8, 3}{12, 4}
+\pivot{t}{3}{0}{270, 1455, 3050, 3355, 2138, 793, 158, 13}{1008, 3448, 4575, 3112, 1134, 208, 15}
+\pivot{t}{4}{3}{743456, 12214832, 53977592, 113049428, 140196016, 114017000, 64095618, 25618557, 7377996, 1532539, 226314, 22795, 1416, 41}{1244160, 8156160, 22584960, 35847360, 36844924, 26023672, 13003144, 4643384, 1178576, 207752, 24184, 1672, 52}
+\medskip\noindent\emph{Matrix $s$.}
+\pivot{s}{1}{2}{20, 58, 39, 7}{3, 1}
+\pivot{s}{2}{3}{128, 608, 816, 472, 124, 12}{20, 58, 39, 7}
+\pivot{s}{3}{0}{656, 3136, 3644, 1854, 469, 53}{128, 480, 304, 48}
+\pivot{s}{4}{1}{8456192, 153008128, 565362944, 1029946432, 1151281536, 869369120, 465914736, 181564820, 51794800, 10713140, 1560304, 150697, 8542, 209}{8060928, 51298304, 114188288, 136759296, 103104256, 52652480, 18838144, 4758832, 835304, 97204, 6752, 212}
+% END PIVOTS U
+\par}
+
+\subsection*{Certificate (L)}
+{\small\raggedright
+% BEGIN PIVOTS L
+\medskip\noindent\emph{Matrix $g$.}
+\pivot{g}{1}{1}{5, 8}{32, 8}
+\pivot{g}{2}{0}{911, 2288, $-$1534, 400, 175}{10240, 24064, 14208, 3232, 256}
+\medskip\noindent\emph{Matrix $h$.}
+\pivot{h}{1}{0}{12, 11}{8}
+\pivot{h}{2}{1}{1908, 9537, 6479, 2263, 228}{384, 544, 200, 22}
+\medskip\noindent\emph{Matrix $t$.}
+\pivot{t}{1}{4}{236, 260, 69, 8}{128, 64, 8}
+\pivot{t}{2}{2}{260352, 1249728, 1669424, 1187844, 506088, 133907, 21982, 2087, 88}{152928, 372384, 371304, 199776, 63568, 12160, 1320, 64}
+\pivot{t}{3}{3}{152640, 1083504, 2252188, 1942829, 921771, 246283, 33836, 1824}{32544, 139944, 136672, 71398, 19020, 2766, 176}
+\pivot{t}{4}{0}{1084788, 100268580, 545543536, 995270220, 862381332, 459630461, 173584296, 45994970, 7701944, 639481, 15656}{312606720, 2375319552, 5741527040, 6423842816, 4165523968, 1696963200, 439476608, 69907840, 6198784, 233472}
+\pivot{t}{5}{1}{1718461440, 219902584320, 6649715480640, 54180361775424, 247507979698432, 697577674043840, 1280610681724412, 1625638127501324, 1506878838778544, 1068420177219028, 602194793477212, 277735984967407, 106437142510344, 33846750195278, 8780006609960, 1805485986319, 283546084268, 32433094728, 2528785928, 120344652, 2741684, 10784}{319916998656, 31063353458688, 301890678571008, 1325823325249536, 3458693227149824, 6053121601246208, 7621001722994816, 7225868336614016, 5328729080708864, 3127961712450816, 1484587934240640, 574601133075488, 181600664543488, 46586350082432, 9571203022720, 1541378396992, 188499128576, 16695574656, 992780416, 34491168, 500992}
+\medskip\noindent\emph{Matrix $s$.}
+\pivot{s}{1}{2}{192, 384, 334, 75}{24, 8}
+\pivot{s}{2}{3}{1536, 7168, 15456, 18640, 13000, 5148, 1064, 88}{192, 768, 1294, 1127, 484, 75}
+\pivot{s}{3}{1}{3816, 20982, 22495, 11005, 2719, 228}{288, 432, 178, 22}
+\pivot{s}{4}{0}{4091904, 52180992, 189417984, 447267968, 749560256, 879618976, 1115942816, 1735598744, 2083618024, 1593384044, 799275024, 271446089, 60464668, 7881763, 455062, 1146}{93782016, 992378880, 4277968896, 10595704832, 17010132736, 18677520768, 14444041728, 8001045376, 3190399360, 907011584, 178728576, 23080192, 1746688, 58368}
+% END PIVOTS L
+\par}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

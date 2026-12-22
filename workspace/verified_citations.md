@@ -36,3 +36,13 @@ All entries below were verified online (plus full local LaTeX sources under `pap
    - Title: *A Rank-One Counterexample to a Four-Matrix Operator-Norm Conjecture*
    - Preprint: `arXiv:2612.13728` (December 2026).
    - Result: Disproved Zhang's stronger sufficient four-matrix estimate (factor $1 + \sqrt{2}$) via four rank-one $2 \times 2$ PSD matrices, confirming the general $m = 4$ Recht–Ré inequality remained open.
+
+## Corrections (step 4, 2026-12-21; checked against the arXiv sources, Crossref and PMLR pages)
+
+- **Israel-Krahmer-Ward** prove a *different* inequality for m <= 3: the norms are inside both sums. It is not the case m = 3 of the first Recht-Re inequality.
+- **Zhang** proves m = 3 only for n = 3k. The case m = 3 for all n >= 3 (and m = 2 for all n) is due to **Lai-Lim**.
+- **Lai-Lim** at m = 4: floating-point SDP values only, for n = 4 (22.4746 <= 24) and n = 5 (80.2349 <= 120). They write that they suspect the inequality for all n >= 4.
+- **Zhong** covers more than n >= 8 at m = 4. His second criterion, n sin^2(pi/(2m)) >= ceil(m/2) - 1 with n >= 2 ceil(m/2), gives n >= 4 + 2 sqrt 2 = 6.83, hence n = 7. The case not covered by any cited work is **n = 6 only**, not n = 6, 7. Published: Frontiers in Applied Mathematics 2 (2026), 25-48, doi:10.3934/fam.2026008.
+- **Zhao**: the arXiv API gives the submission date 2026-08-11; cite with the year only.
+- Added: Lean 4 (doi:10.1007/978-3-030-79876-5_37), Mathlib (doi:10.1145/3372885.3373824).
+- WebSearch was denied. There was one arXiv keyword query, which showed no further m = 4 result. This is not a full literature search, so no priority claim is made.

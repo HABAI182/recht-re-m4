@@ -17,6 +17,9 @@ papers/*_src/
 workspace/logs/
 workspace/scratch/
 workspace/quota_status.json
+workspace/pylibs/
+workspace/*.pkl
+papers/
 
 # LaTeX build artifacts
 paper/*.aux
