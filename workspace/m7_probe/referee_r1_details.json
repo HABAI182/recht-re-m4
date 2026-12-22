@@ -1,0 +1,1453 @@
+{
+ "checks": [
+  {
+   "part": "a1_basis",
+   "name": "A1.3 completeness: sum(multiplicity*dim) = number of words (degree 3 in N, 6 values)",
+   "ok": true,
+   "detail": "{0: [9, 14, 7, 7, 1, 2, 1], 1: [23, 28, 10, 10, 1, 2, 1]}"
+  },
+  {
+   "part": "a1_basis",
+   "name": "A1.3 block basis independent for every n >= 8 (Gram minors)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_blocks_L",
+   "name": "A1.3 L all 14 isotypic blocks positive on 0 <= 1/n <= 1/11, exact LDL^T, no gaps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_blocks_L",
+   "name": "A1.4 L control: kernel not PSD at n = 10 (exact pivots)",
+   "ok": true,
+   "detail": "['A0_11', 'Ak_0', 'Ak_1', 'Ak_11']"
+  },
+  {
+   "part": "a1_blocks_U",
+   "name": "A1.3 U:Ak_0 kernel vector n^-|w| exact as polynomial identity; empty word has entry 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_blocks_U",
+   "name": "U:Ak_0 finite points n=9..31 positive definite exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_blocks_U",
+   "name": "A1.3 U all 14 isotypic blocks positive on 0 <= 1/n <= 1/9, exact LDL^T, no gaps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_blocks_U",
+   "name": "A1.4 U control: kernel not PSD at n = 8 (exact pivots)",
+   "ok": true,
+   "detail": "['A0_0', 'A0_1', 'A0_11', 'A0_21', 'Ak_0', 'Ak_1', 'Ak_2', 'Ak_11', 'Ak_21']"
+  },
+  {
+   "part": "a1_frob_L0",
+   "name": "A1.4 L:K_0 at n=11: exact PSD via S_(N-3)-fixed vectors, size 99",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_frob_L1",
+   "name": "A1.4 L:K_1 at n=11: exact PSD via S_(N-3)-fixed vectors, size 173",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_frob_U0",
+   "name": "A1.4 U:K_0 at n=9: exact PSD via S_(N-3)-fixed vectors, size 99",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_frob_U1",
+   "name": "A1.4 U:K_1 at n=9: exact PSD via S_(N-3)-fixed vectors, size 173",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_full_L",
+   "name": "A1.4 L:K_0 full kernel n=11 size 1464: symmetric, nullity 0 (rank mod p full), PSD",
+   "ok": true,
+   "detail": "eig 0.0458, 0.168 .. 2.95e+05"
+  },
+  {
+   "part": "a1_full_L",
+   "name": "A1.4 L:K_1 full kernel n=11 size 1464: symmetric, nullity 0 (rank mod p full), PSD",
+   "ok": true,
+   "detail": "eig 0.000548, 0.00212 .. 3.36e+05"
+  },
+  {
+   "part": "a1_full_L",
+   "name": "A1.2 L random complex PSD tuples n=(11, 12) d=2,3, A_0 = 0 and A_0 > 0",
+   "ok": true,
+   "detail": "max error 1.62e-13, smallest eigenvalue of a summand -6.42e-15"
+  },
+  {
+   "part": "a1_full_U",
+   "name": "A1.4 U:K_0 full kernel n=9 size 820: symmetric, nullity 0 (rank mod p full), PSD",
+   "ok": true,
+   "detail": "eig 0.0357, 0.167 .. 1.35e+05"
+  },
+  {
+   "part": "a1_full_U",
+   "name": "A1.4 U:K_1 full kernel n=9 size 820: symmetric, nullity 1 (rank mod p and exact kernel vector), PSD",
+   "ok": true,
+   "detail": "eig 2.36e-12, 0.00749 .. 1.57e+05"
+  },
+  {
+   "part": "a1_full_U",
+   "name": "A1.2 U random complex PSD tuples n=(9, 10) d=2,3, A_0 = 0 and A_0 > 0",
+   "ok": true,
+   "detail": "max error 1.70e-13, smallest eigenvalue of a summand -3.94e-16"
+  },
+  {
+   "part": "a1_identity_L",
+   "name": "A1 L format: 1008 entries, symmetric data consistent, den = prod_(j=1..6)(1-jx)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_identity_L",
+   "name": "A1.1 L identity on all word patterns, rational functions of n",
+   "ok": true,
+   "detail": "1156 patterns, 0 nonzero"
+  },
+  {
+   "part": "a1_identity_L",
+   "name": "A1.1 L control: wrong sign and changed entry are detected",
+   "ok": true,
+   "detail": "(1, 5)"
+  },
+  {
+   "part": "a1_identity_U",
+   "name": "A1 U format: 1008 entries, symmetric data consistent, den = prod_(j=1..6)(1-jx)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a1_identity_U",
+   "name": "A1.1 U identity on all word patterns, rational functions of n",
+   "ok": true,
+   "detail": "1156 patterns, 0 nonzero"
+  },
+  {
+   "part": "a1_identity_U",
+   "name": "A1.1 U control: wrong sign and changed entry are detected",
+   "ok": true,
+   "detail": "(1, 5)"
+  },
+  {
+   "part": "a1_lean_L",
+   "name": "LEAN L cubic-cubic block: K_1 = K_0, plus sign*n^7/(n)_7 at the all-distinct pattern",
+   "ok": true,
+   "detail": "876 of 877 equal; 1899 of 1900 ordered entries are a + b/n"
+  },
+  {
+   "part": "a1_lean_U",
+   "name": "LEAN U cubic-cubic block: K_1 = K_0, plus sign*n^7/(n)_7 at the all-distinct pattern",
+   "ok": true,
+   "detail": "876 of 877 equal; 1 of 1900 ordered entries are a + b/n"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,7) De Sa: PSD, sum = nI, all 5040 tuples",
+   "ok": true,
+   "detail": "-337/216"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,8) De Sa: PSD, sum = nI, all 40320 tuples",
+   "ok": true,
+   "detail": "-64/49"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,9) De Sa: PSD, sum = nI, all 181440 tuples",
+   "ok": true,
+   "detail": "-559/512"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,7) rational matrices, kappa=2/5, beta=-1/125",
+   "ok": true,
+   "detail": "-1195201720503/762939453125 = -1.566575"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,8) rational matrices, kappa=3/8, beta=-1/384",
+   "ok": true,
+   "detail": "-2415630402625/1855425871872 = -1.301928"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,8) rational matrices, kappa=1/2, beta=1/8",
+   "ok": true,
+   "detail": "-4187/4096 = -1.022217"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,9) rational matrices, kappa=1/3, beta=-1/63",
+   "ok": true,
+   "detail": "-9125708288/8931928887 = -1.021695"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,10) rational matrices, kappa=2/5, beta=11/200",
+   "ok": true,
+   "detail": "-65667056049/62500000000 = -1.050673"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,10) rational matrices, kappa=3/7, beta=4/49",
+   "ok": true,
+   "detail": "-14334875000/13841287201 = -1.035661"
+  },
+  {
+   "part": "a2",
+   "name": "A2.1 (7,10) step-10 file: symmetric PSD, sum = 725/72 I + -1/144 J, lambda_max(sum/10) = 145/144, all 604800 tuples",
+   "ok": true,
+   "detail": "-<u,Wu>/lambda^7 = 1383778589539536/1347646586640625 = 1.026811"
+  },
+  {
+   "part": "a2",
+   "name": "A2.2 (7,7) upper file: n=7 matrices, symmetric PSD, bound*I - sum >= 0, all 5040 tuples",
+   "ok": true,
+   "detail": "exact ratio >= 1.55689456; float lambda_max ratio 1.55699896"
+  },
+  {
+   "part": "a2",
+   "name": "A2.2 (7,8) upper file: n=8 matrices, symmetric PSD, bound*I - sum >= 0, all 40320 tuples",
+   "ok": true,
+   "detail": "exact ratio >= 1.03987710; float lambda_max ratio 1.03987712"
+  },
+  {
+   "part": "a2",
+   "name": "A2.2 extra: spin-1 octahedron W = 81/80 at (6,6); adding I gives 81/80 at (7,7) and (8,8), d = 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a2",
+   "name": "A2.2 extra: Fano frame (7,7), d = 3, W = (437/360) I exactly",
+   "ok": true,
+   "detail": "437/360"
+  },
+  {
+   "part": "a3_table",
+   "name": "A3 table: thresholds of the family are 6, 8, 11, 14, 18, 22 (root counts, n up to threshold+7)",
+   "ok": true,
+   "detail": "{5: (6, True), 6: (8, True), 7: (11, True), 8: (14, True), 9: (18, True), 10: (22, True)}"
+  },
+  {
+   "part": "a3_table",
+   "name": "A3 table: approximate thresholds m = 20 (83) and m = 50 (510), float scan",
+   "ok": true,
+   "detail": "{20: 83, 50: 510}"
+  },
+  {
+   "part": "a3_table",
+   "name": "A3 table: De Sa column",
+   "ok": true,
+   "detail": "{5: (6, 6), 6: (8, 8), 7: (10, 10), 8: (12, 12), 9: (15, 15), 10: (18, 18), 20: (61, 61), 50: (330, 330)}"
+  },
+  {
+   "part": "a3_table",
+   "name": "A3 De Sa first upper violation is at (29,29)",
+   "ok": true,
+   "detail": "1.076903"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.1 Lemma 1: state recursion gives M = [[1,-k],[k,1-2b]], characteristic polynomial gives the recurrence, c_0 = c_1 = 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.1 (5,5) beta=1/10: explicit product of matrices over all 120 tuples = recurrence",
+   "ok": true,
+   "detail": "-47061/40000 = -1.176525"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.1 (6,7) beta=1/9: explicit product of matrices over all 5040 tuples = recurrence",
+   "ok": true,
+   "detail": "-193216/177147 = -1.090710"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.1 (6,8) beta=1/12: explicit product of matrices over all 20160 tuples = recurrence",
+   "ok": true,
+   "detail": "-294151/296352 = -0.992573"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.1 (7,10) beta=1/16: explicit product of matrices over all 604800 tuples = recurrence",
+   "ok": true,
+   "detail": "-1859375/1769472 = -1.050808"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.2 2x2 block has trace 2+beta(n-2), det 0; complement (1-beta)I; valid for -1/(n-2) <= beta <= 1 (report range is a subset)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.2 sum A_j = nI and PSD exactly for sampled beta in the interval, n = 3..9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 closed form: rho^2, omega^2, sin^2 phi, cos phi = (1-beta)/rho > 0, phi increasing from 0 to s_n, rho > 1 iff beta < 1/n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 simplification: s_n = arccos(1-1/n); at beta = 1/n: kappa^2 = 2/n, det = 1, c_m = cos((m-1/2)s)/cos(s/2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 closed form against the exact recurrence",
+   "ok": true,
+   "detail": "4.9e-15"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 corollary lower, m = 5..30: every n in [m, bound] fails (exact half-turn count)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 lower: explicit rational beta in (-1/(n-1),1/n) with |c_m| > 1 for every one of these (m,n)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 lower sharper form: fails iff-criterion n < 1/(1-cos(pi/m)), which is > C m^2 (the -1 is not needed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 corollary upper, m = 20..40: every n in [m, bound] fails (exact half-turn count)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 upper: explicit rational beta in (-1/(n-1),1/n) with |c_m| > 1 for every one of these (m,n)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 upper sharper form: fails iff-criterion n < 1/(1-cos(2pi/m)), which is > C m^2 (the -1 is not needed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 corollary algebra: roots of p^2 n^2 - 2 m^2 n + m^2, lower root <= 1, upper root >= 2m^2/p^2 - 1, and >= m from m = 6 / m = 21",
+   "ok": true,
+   "detail": "at m=5 (4.5036) and m=20 (19.7513) the root is below m: the diagonal needs the exact criterion"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 edge m = n = 5: (4+3i)^5 = -3116-237i, one half turn",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 edge m = n = 20 upper: two half turns; m = n = 19 has only one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 edge witnesses",
+   "ok": true,
+   "detail": "beta=1819/10000: c_5=-1.057574; beta=479/10000: c_20=1.022399"
+  },
+  {
+   "part": "a3_theorem",
+   "name": "A3.3 diagonal n = m: lower for m = 5..300, upper for m = 20..300 (exact); m sqrt(2/m) increasing covers the rest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_witnesses",
+   "name": "A3.4 (6,8) beta=1/12 kappa^2=3/14: PSD, sum = nI, exact value",
+   "ok": true,
+   "detail": "also all index subsets; -294151/296352 = -0.992573"
+  },
+  {
+   "part": "a3_witnesses",
+   "name": "A3.4 (7,10) beta=1/16 kappa^2=1/6: PSD, sum = nI, exact value",
+   "ok": true,
+   "detail": "also all index subsets; -1859375/1769472 = -1.050808"
+  },
+  {
+   "part": "a3_witnesses",
+   "name": "A3.4 (8,13) beta=1/22 kappa^2=1/8: PSD, sum = nI, exact value",
+   "ok": true,
+   "detail": "also all index subsets; -7518028007/7256313856 = -1.036067"
+  },
+  {
+   "part": "a3_witnesses",
+   "name": "A3.4 (9,17) beta=1/20 kappa^2=7/64: PSD, sum = nI, exact value",
+   "ok": true,
+   "detail": "Y_9 = -35345020219568842342400; also all index subsets; -1316704609229/1310720000000 = -1.004566"
+  },
+  {
+   "part": "a3_witnesses",
+   "name": "A3.4 (10,21) beta=1/25 kappa^2=11/125: PSD, sum = nI, exact value",
+   "ok": true,
+   "detail": "-19103419735776/19073486328125 = -1.001569"
+  },
+  {
+   "part": "a3_witnesses",
+   "name": "A3.4 (6,8) distance to the stored float SDP value (not a proof of optimality)",
+   "ok": true,
+   "detail": "0.9925905981"
+  },
+  {
+   "part": "a3_zhong",
+   "name": "NOVELTY the matrices are exactly those of arXiv:2610.04874 eq. (ai): alpha = 1-beta, beta_Z^2 = kappa^2 (n-1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "a3_zhong",
+   "name": "NOVELTY that paper already gives failure for n < 1/(1-cos(l pi/(m-1))), i.e. constants 2/pi^2 (lower) and 1/(2 pi^2) (upper)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "info": {
+  "blocks_L": {
+   "A0_0": {
+    "size": 9,
+    "degree": 12,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 6,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_1": {
+    "size": 14,
+    "degree": 11,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 5,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_2": {
+    "size": 7,
+    "degree": 9,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 3,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_11": {
+    "size": 7,
+    "degree": 9,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 3,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_3": {
+    "size": 1,
+    "degree": 7,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 1,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_21": {
+    "size": 2,
+    "degree": 7,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 1,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_111": {
+    "size": 1,
+    "degree": 7,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 1,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_0": {
+    "size": 23,
+    "degree": 13,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 7,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_1": {
+    "size": 28,
+    "degree": 11,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 7,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_2": {
+    "size": 10,
+    "degree": 9,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     5,
+     6
+    ],
+    "degree_after_cancelling": 7,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_11": {
+    "size": 10,
+    "degree": 9,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 3,
+    "n_power_multiplier": 1,
+    "tail": null
+   },
+   "Ak_3": {
+    "size": 1,
+    "degree": 7,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [],
+    "degree_after_cancelling": 7,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_21": {
+    "size": 2,
+    "degree": 7,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 1,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_111": {
+    "size": 1,
+    "degree": 7,
+    "intervals": [
+     [
+      "0",
+      "1/11"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 1,
+    "n_power_multiplier": 0,
+    "tail": null
+   }
+  },
+  "blocks_U": {
+   "A0_0": {
+    "size": 9,
+    "degree": 13,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 8,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_1": {
+    "size": 14,
+    "degree": 12,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 7,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_2": {
+    "size": 7,
+    "degree": 10,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 4,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_11": {
+    "size": 7,
+    "degree": 10,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 4,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_3": {
+    "size": 1,
+    "degree": 8,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 2,
+    "n_power_multiplier": 2,
+    "tail": null
+   },
+   "A0_21": {
+    "size": 2,
+    "degree": 8,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 2,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "A0_111": {
+    "size": 1,
+    "degree": 8,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 2,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_0": {
+    "size": 22,
+    "degree": 14,
+    "intervals": [
+     [
+      "0",
+      "1/36"
+     ],
+     [
+      "1/36",
+      "1/18"
+     ],
+     [
+      "1/18",
+      "1/12"
+     ],
+     [
+      "1/12",
+      "7/72"
+     ],
+     [
+      "7/72",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 9,
+    "n_power_multiplier": null,
+    "tail": [
+     32,
+     6
+    ]
+   },
+   "Ak_1": {
+    "size": 28,
+    "degree": 12,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 8,
+    "n_power_multiplier": 2,
+    "tail": null
+   },
+   "Ak_2": {
+    "size": 10,
+    "degree": 10,
+    "intervals": [
+     [
+      "0",
+      "1/18"
+     ],
+     [
+      "1/18",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     5,
+     6
+    ],
+    "degree_after_cancelling": 8,
+    "n_power_multiplier": 4,
+    "tail": null
+   },
+   "Ak_11": {
+    "size": 10,
+    "degree": 10,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 4,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_3": {
+    "size": 1,
+    "degree": 8,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [],
+    "degree_after_cancelling": 8,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_21": {
+    "size": 2,
+    "degree": 8,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 2,
+    "n_power_multiplier": 0,
+    "tail": null
+   },
+   "Ak_111": {
+    "size": 1,
+    "degree": 8,
+    "intervals": [
+     [
+      "0",
+      "1/9"
+     ]
+    ],
+    "cancelled_factors": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "degree_after_cancelling": 2,
+    "n_power_multiplier": 0,
+    "tail": null
+   }
+  },
+  "full_L_K0_n11": {
+   "size": 1464,
+   "rank": 1464,
+   "eig_low": [
+    0.04579464980784015,
+    0.16847555518865778,
+    0.16847555520032714
+   ],
+   "eig_max": 294541.2820485992
+  },
+  "full_L_K1_n11": {
+   "size": 1464,
+   "rank": 1464,
+   "eig_low": [
+    0.0005475307969072838,
+    0.0021182527448856806,
+    0.00211825278027472
+   ],
+   "eig_max": 335809.8574794335
+  },
+  "full_U_K0_n9": {
+   "size": 820,
+   "rank": 820,
+   "eig_low": [
+    0.03567747473436107,
+    0.16653319577249137,
+    0.1665331958055414
+   ],
+   "eig_max": 135058.2895893943
+  },
+  "full_U_K1_n9": {
+   "size": 820,
+   "rank": 819,
+   "eig_low": [
+    2.3647560374376883e-12,
+    0.007485606934882593,
+    0.007485606935528806
+   ],
+   "eig_max": 156850.8198912838
+  },
+  "lean_L": {
+   "cubic_equal": 876,
+   "cubic_total": 877,
+   "linear_entries": 1899,
+   "ordered_entries": 1900
+  },
+  "lean_U": {
+   "cubic_equal": 876,
+   "cubic_total": 877,
+   "linear_entries": 1,
+   "ordered_entries": 1900
+  },
+  "rational_kappa_variants": {
+   "n=7 kappa=2/5 beta=-1/125": "-1195201720503/762939453125",
+   "n=8 kappa=3/8 beta=-1/384": "-2415630402625/1855425871872",
+   "n=8 kappa=1/2 beta=1/8": "-4187/4096",
+   "n=9 kappa=1/3 beta=-1/63": "-9125708288/8931928887",
+   "n=10 kappa=2/5 beta=11/200": "-65667056049/62500000000",
+   "n=10 kappa=9/20 beta=329/3200": "-4182699036805441031/4194304000000000000",
+   "n=10 kappa=3/7 beta=4/49": "-14334875000/13841287201"
+  },
+  "step10_n10": {
+   "sum_diag": "161/16",
+   "sum_off": "-1/144",
+   "lam": "145/144",
+   "W_u": "-9609573538469/8916100448256",
+   "ratio": "1383778589539536/1347646586640625",
+   "ranks": [
+    9
+   ]
+  },
+  "upper_n7": {
+   "ratio_exact": "47952677337557248539444755108969/30800208758043318106066453948104",
+   "ratio": 1.556894555951172,
+   "ranks": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  "upper_n8": {
+   "ratio_exact": "599381294108985063376017440079090735196302078310768171308544/576396280954453434624228892409094914257222356809407395077295",
+   "ratio": 1.0398771017683717,
+   "ranks": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "family_float_thresholds": {
+   "20": 83,
+   "50": 510
+  },
+  "corollary_rows [first n not covered, 1/(1-cos), report bound, C m^2 - 1]": {
+   "lower": {
+    "5": [
+     6,
+     5.2361,
+     4.5036,
+     4.0661
+    ],
+    "6": [
+     8,
+     7.4641,
+     6.7552,
+     6.2951
+    ],
+    "7": [
+     11,
+     10.0978,
+     9.4014,
+     8.9295
+    ],
+    "8": [
+     14,
+     13.1371,
+     12.4482,
+     11.9691
+    ],
+    "9": [
+     17,
+     16.5817,
+     15.8978,
+     15.414
+    ],
+    "10": [
+     21,
+     20.4317,
+     19.7513,
+     19.2642
+    ],
+    "11": [
+     25,
+     24.6871,
+     24.0091,
+     23.5197
+    ],
+    "12": [
+     30,
+     29.3477,
+     28.6716,
+     28.1805
+    ],
+    "13": [
+     35,
+     34.4137,
+     33.739,
+     33.2466
+    ],
+    "14": [
+     40,
+     39.885,
+     39.2114,
+     38.7179
+    ],
+    "15": [
+     46,
+     45.7616,
+     45.0889,
+     44.5945
+    ],
+    "16": [
+     53,
+     52.0434,
+     51.3715,
+     50.8764
+    ],
+    "17": [
+     59,
+     58.7306,
+     58.0593,
+     57.5636
+    ],
+    "18": [
+     66,
+     65.823,
+     65.1523,
+     64.6561
+    ],
+    "19": [
+     74,
+     73.3208,
+     72.6504,
+     72.1539
+    ],
+    "20": [
+     82,
+     81.2238,
+     80.5538,
+     80.0569
+    ],
+    "21": [
+     90,
+     89.5321,
+     88.8625,
+     88.3653
+    ],
+    "22": [
+     99,
+     98.2457,
+     97.5763,
+     97.0789
+    ],
+    "23": [
+     108,
+     107.3646,
+     106.6955,
+     106.1978
+    ],
+    "24": [
+     117,
+     116.8888,
+     116.2198,
+     115.722
+    ],
+    "25": [
+     127,
+     126.8183,
+     126.1495,
+     125.6515
+    ],
+    "26": [
+     138,
+     137.153,
+     136.4844,
+     135.9862
+    ],
+    "27": [
+     148,
+     147.8931,
+     147.2246,
+     146.7263
+    ],
+    "28": [
+     160,
+     159.0384,
+     158.37,
+     157.8716
+    ],
+    "29": [
+     171,
+     170.589,
+     169.9208,
+     169.4222
+    ],
+    "30": [
+     183,
+     182.5449,
+     181.8768,
+     181.3781
+    ]
+   },
+   "upper": {
+    "20": [
+     21,
+     20.4317,
+     19.7513,
+     19.2642
+    ],
+    "21": [
+     23,
+     22.5087,
+     21.8296,
+     21.3413
+    ],
+    "22": [
+     25,
+     24.6871,
+     24.0091,
+     23.5197
+    ],
+    "23": [
+     27,
+     26.9667,
+     26.2898,
+     25.7995
+    ],
+    "24": [
+     30,
+     29.3477,
+     28.6716,
+     28.1805
+    ],
+    "25": [
+     32,
+     31.8301,
+     31.1547,
+     30.6629
+    ],
+    "26": [
+     35,
+     34.4137,
+     33.739,
+     33.2466
+    ],
+    "27": [
+     38,
+     37.0987,
+     36.4246,
+     35.9316
+    ],
+    "28": [
+     40,
+     39.885,
+     39.2114,
+     38.7179
+    ],
+    "29": [
+     43,
+     42.7726,
+     42.0995,
+     41.6056
+    ],
+    "30": [
+     46,
+     45.7616,
+     45.0889,
+     44.5945
+    ],
+    "31": [
+     49,
+     48.8518,
+     48.1796,
+     47.6848
+    ],
+    "32": [
+     53,
+     52.0434,
+     51.3715,
+     50.8764
+    ],
+    "33": [
+     56,
+     55.3364,
+     54.6648,
+     54.1694
+    ],
+    "34": [
+     59,
+     58.7306,
+     58.0593,
+     57.5636
+    ],
+    "35": [
+     63,
+     62.2262,
+     61.5551,
+     61.0592
+    ],
+    "36": [
+     66,
+     65.823,
+     65.1523,
+     64.6561
+    ],
+    "37": [
+     70,
+     69.5213,
+     68.8507,
+     68.3544
+    ],
+    "38": [
+     74,
+     73.3208,
+     72.6504,
+     72.1539
+    ],
+    "39": [
+     78,
+     77.2216,
+     76.5515,
+     76.0548
+    ],
+    "40": [
+     82,
+     81.2238,
+     80.5538,
+     80.0569
+    ]
+   }
+  },
+  "Y_9": "-35345020219568842342400",
+  "zhong_vs_report_lower [1/(1-cos(pi/(m-1))), 1/(1-cos(pi/m))]": {
+   "5": [
+    3.414,
+    5.236
+   ],
+   "6": [
+    5.236,
+    7.464
+   ],
+   "7": [
+    7.464,
+    10.098
+   ],
+   "8": [
+    10.098,
+    13.137
+   ],
+   "9": [
+    13.137,
+    16.582
+   ],
+   "10": [
+    16.582,
+    20.432
+   ],
+   "11": [
+    20.432,
+    24.687
+   ]
+  }
+ },
+ "failed": [],
+ "seconds": 30.0
+}

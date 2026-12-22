@@ -1,0 +1,192 @@
+[
+ {
+  "n": 5,
+  "c": 0.0384,
+  "R_plus_primal": 0.9999999980530266,
+  "R_plus_dual": 1.0000000002359195,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 1.2054061960748819,
+  "R_minus_dual": 1.2054063161099293,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 6,
+  "c": 0.09259259259259259,
+  "R_plus_primal": 0.9999999948983144,
+  "R_plus_dual": 1.0000000046995317,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.9349843436763069,
+  "R_minus_dual": 0.9349843786288596,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 7,
+  "c": 0.1499375260308205,
+  "R_plus_primal": 1.0000000015096016,
+  "R_plus_dual": 1.000000003446352,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.7913799619177737,
+  "R_minus_dual": 0.7913800246681849,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 8,
+  "c": 0.205078125,
+  "R_plus_primal": 1.0000000181398585,
+  "R_plus_dual": 1.0000000722795248,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.7031139112645549,
+  "R_minus_dual": 0.7031139659028924,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 9,
+  "c": 0.25605852766346593,
+  "R_plus_primal": 1.0000000081755807,
+  "R_plus_dual": 1.0000000461584293,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.6436360889637732,
+  "R_minus_dual": 0.6436361630680214,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 10,
+  "c": 0.3024,
+  "R_plus_primal": 1.000000003608921,
+  "R_plus_dual": 1.0000000086467846,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.6009467936151626,
+  "R_minus_dual": 0.6009468249053652,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 11,
+  "c": 0.3442387815039956,
+  "R_plus_primal": 1.000000012207549,
+  "R_plus_dual": 1.0000000409702963,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.5688673845878747,
+  "R_minus_dual": 0.5688674025733435,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 12,
+  "c": 0.3819444444444444,
+  "R_plus_primal": 1.0000000173191168,
+  "R_plus_dual": 1.0000000429335227,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.5439049443421012,
+  "R_minus_dual": 0.543904962865498,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 13,
+  "c": 0.4159518224151815,
+  "R_plus_primal": 1.0000000246620497,
+  "R_plus_dual": 1.0000000478190185,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.5239412818368532,
+  "R_minus_dual": 0.5239412987069605,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 14,
+  "c": 0.446688879633486,
+  "R_plus_primal": 1.0000000060007306,
+  "R_plus_dual": 1.000000009615978,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.5076193890571635,
+  "R_minus_dual": 0.5076194042666788,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 15,
+  "c": 0.47454814814814816,
+  "R_plus_primal": 1.0000000377202305,
+  "R_plus_dual": 1.0000000564641716,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.49403078575680354,
+  "R_minus_dual": 0.4940307987869013,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 16,
+  "c": 0.4998779296875,
+  "R_plus_primal": 1.000000043259167,
+  "R_plus_dual": 1.0000000601056847,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.48254489169309994,
+  "R_minus_dual": 0.48254490691863144,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 17,
+  "c": 0.5229822439865424,
+  "R_plus_primal": 1.0000000483044984,
+  "R_plus_dual": 1.0000000634659145,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.47271060861295194,
+  "R_minus_dual": 0.47271062520883417,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 18,
+  "c": 0.5441243712848651,
+  "R_plus_primal": 1.0000000045339152,
+  "R_plus_dual": 1.0000000156112938,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.46419686776647806,
+  "R_minus_dual": 0.46419688780492385,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 20,
+  "c": 0.5814,
+  "R_plus_primal": 1.0000000607650956,
+  "R_plus_dual": 1.000000071835083,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.45019596573887743,
+  "R_minus_dual": 0.45019599428306256,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 25,
+  "c": 0.65286144,
+  "R_plus_primal": 1.000000076811975,
+  "R_plus_dual": 1.000000083409985,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.4264056824268607,
+  "R_minus_dual": 0.42640572339140204,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 50,
+  "c": 0.81360384,
+  "R_plus_primal": 1.000000113391583,
+  "R_plus_dual": 1.0000001107546945,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.3836967762382953,
+  "R_minus_dual": 0.383696782830173,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 100,
+  "c": 0.90345024,
+  "R_plus_primal": 1.0000001357441437,
+  "R_plus_dual": 1.0000001285216997,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.3644960324609003,
+  "R_minus_dual": 0.3644960422629346,
+  "status_minus": "AlmostSolved"
+ },
+ {
+  "n": 1000,
+  "c": 0.990034950024,
+  "R_plus_primal": 1.0000001617521541,
+  "R_plus_dual": 1.0000001505220473,
+  "status_plus": "AlmostSolved",
+  "R_minus_primal": 0.34830656934767473,
+  "R_minus_dual": 0.3483066010174336,
+  "status_minus": "AlmostSolved"
+ }
+]

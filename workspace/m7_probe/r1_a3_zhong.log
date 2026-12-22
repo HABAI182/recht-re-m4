@@ -1,0 +1,4 @@
+[PASS]    0.2s NOVELTY the matrices are exactly those of arXiv:2610.04874 eq. (ai): alpha = 1-beta, beta_Z^2 = kappa^2 (n-1) 
+[PASS]    0.2s NOVELTY that paper already gives failure for n < 1/(1-cos(l pi/(m-1))), i.e. constants 2/pi^2 (lower) and 1/(2 pi^2) (upper) 
+    {5: [3.414, 5.236], 6: [5.236, 7.464], 7: [7.464, 10.098], 8: [10.098, 13.137], 9: [13.137, 16.582], 10: [16.582, 20.432], 11: [20.432, 24.687]}
+@@{"checks": [{"name": "NOVELTY the matrices are exactly those of arXiv:2610.04874 eq. (ai): alpha = 1-beta, beta_Z^2 = kappa^2 (n-1)", "ok": true, "detail": ""}, {"name": "NOVELTY that paper already gives failure for n < 1/(1-cos(l pi/(m-1))), i.e. constants 2/pi^2 (lower) and 1/(2 pi^2) (upper)", "ok": true, "detail": ""}], "info": {"zhong_vs_report_lower [1/(1-cos(pi/(m-1))), 1/(1-cos(pi/m))]": {"5": [3.414, 5.236], "6": [5.236, 7.464], "7": [7.464, 10.098], "8": [10.098, 13.137], "9": [13.137, 16.582], "10": [16.582, 20.432], "11": [20.432, 24.687]}}}

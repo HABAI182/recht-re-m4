@@ -2,3 +2,8 @@ import AutoMath.RechtRe4.Statement
 import AutoMath.RechtRe4.Solution
 import AutoMath.RechtRe5.Statement
 import AutoMath.RechtRe5.Solution
+import AutoMath.WeakVar77.Statement
+import AutoMath.WeakVar77.Solution
+import AutoMath.RechtReL7Core
+import AutoMath.RechtRe6.Statement
+import AutoMath.RechtRe6.Solution

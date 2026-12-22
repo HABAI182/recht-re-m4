@@ -1,0 +1,1 @@
+{"n": 8, "side": "upper", "d": 7, "r": 2, "field": "complex", "init": "random", "seed": 24, "best": 0.9931430997231273, "recheck": 0.9931430997231382, "finished_runs": 14, "top": [0.993143, 0.993079, 0.993079, 0.993079], "evals": 4708}

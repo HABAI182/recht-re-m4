@@ -1,0 +1,2 @@
+[PASS]   28.8s A1.4 U:K_1 at n=9: exact PSD via S_(N-3)-fixed vectors, size 173 
+@@{"checks": [{"name": "A1.4 U:K_1 at n=9: exact PSD via S_(N-3)-fixed vectors, size 173", "ok": true, "detail": ""}], "info": {}}

@@ -1,0 +1,2 @@
+[PASS]    0.1s LEAN U cubic-cubic block: K_1 = K_0, plus sign*n^7/(n)_7 at the all-distinct pattern 876 of 877 equal; 1 of 1900 ordered entries are a + b/n
+@@{"checks": [{"name": "LEAN U cubic-cubic block: K_1 = K_0, plus sign*n^7/(n)_7 at the all-distinct pattern", "ok": true, "detail": "876 of 877 equal; 1 of 1900 ordered entries are a + b/n"}], "info": {"lean_U": {"cubic_equal": 876, "cubic_total": 877, "linear_entries": 1, "ordered_entries": 1900}}}

@@ -1,0 +1,466 @@
+[
+ {
+  "n": 7,
+  "lower": {
+   "primal": 1.568167745674189,
+   "dual": 1.5681765591327617,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0004687557348965754,
+   "res_primal": 6.20601243076235e-07,
+   "res_dual": 5.926607889457387e-07,
+   "seconds": 0.25,
+   "spread": 0.0,
+   "runs": 2
+  },
+  "upper": {
+   "primal": 1.8059567604510327,
+   "dual": 1.8059722247006098,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0004545738874668359,
+   "res_primal": 4.784472956429103e-07,
+   "res_dual": 8.743738073493094e-07,
+   "seconds": 0.18,
+   "spread": 0.0,
+   "runs": 2
+  }
+ },
+ {
+  "n": 8,
+  "lower": {
+   "primal": 1.3192733398843015,
+   "dual": 1.3192776752296222,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.00029328503089054436,
+   "res_primal": 4.948427833582194e-07,
+   "res_dual": 5.075482946243536e-07,
+   "seconds": 0.23,
+   "spread": 0.0,
+   "runs": 2
+  },
+  "upper": {
+   "primal": 1.162839614213136,
+   "dual": 1.1628471149608348,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0002712324286804346,
+   "res_primal": 4.755439412241021e-07,
+   "res_dual": 6.760496244700947e-07,
+   "seconds": 0.17,
+   "spread": 0.0,
+   "runs": 2
+  }
+ },
+ {
+  "n": 9,
+  "lower": {
+   "primal": 1.1605756026999592,
+   "dual": 1.1605782265179434,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0001628777857280994,
+   "res_primal": 3.5279052726657215e-07,
+   "res_dual": 3.83483598042725e-07,
+   "seconds": 0.21,
+   "spread": 0.0,
+   "runs": 2
+  },
+  "upper": {
+   "primal": 0.9999995316512341,
+   "dual": 1.0000003999534197,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 4.530527679991181e-05,
+   "res_primal": 6.873975880286284e-08,
+   "res_dual": 1.0770161379009132e-07,
+   "seconds": 0.2,
+   "spread": 2.6358307195439856e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 10,
+  "lower": {
+   "primal": 1.051233121509587,
+   "dual": 1.0512355960475814,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.00014371745183971996,
+   "res_primal": 3.7092242766864644e-07,
+   "res_dual": 4.1927922524975754e-07,
+   "seconds": 0.2,
+   "spread": 0.0,
+   "runs": 2
+  },
+  "upper": {
+   "primal": 1.0000371792244331,
+   "dual": 1.0000464109380447,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0008023299524875238,
+   "res_primal": 1.180505040623397e-06,
+   "res_dual": 1.6086549435963644e-06,
+   "seconds": 0.18,
+   "spread": 1.5093595794990478e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 11,
+  "lower": {
+   "primal": 0.9715975258346811,
+   "dual": 0.9715997370502754,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.00012442530468259605,
+   "res_primal": 3.6525879017045186e-07,
+   "res_dual": 4.2321771969212326e-07,
+   "seconds": 0.17,
+   "spread": 0.0,
+   "runs": 2
+  },
+  "upper": {
+   "primal": 1.000001481033544,
+   "dual": 1.0000020323578611,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 6.0419290407898174e-05,
+   "res_primal": 9.780762902699578e-08,
+   "res_dual": 1.256042935954226e-07,
+   "seconds": 0.19,
+   "spread": 0.0,
+   "runs": 2
+  }
+ },
+ {
+  "n": 12,
+  "lower": {
+   "primal": 0.9111516634982457,
+   "dual": 0.9111538860917261,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.00012138961347485377,
+   "res_primal": 3.937484710669875e-07,
+   "res_dual": 4.680211452574187e-07,
+   "seconds": 0.19,
+   "spread": 0.0,
+   "runs": 2
+  },
+  "upper": {
+   "primal": 1.000026167283939,
+   "dual": 1.0000308923497496,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0007143485375120662,
+   "res_primal": 1.1109413685415147e-06,
+   "res_dual": 1.2757158579998902e-06,
+   "seconds": 0.18,
+   "spread": 3.168870925573941e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 13,
+  "lower": {
+   "primal": 0.8637765617695338,
+   "dual": 0.8637787998025734,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0001177638723888208,
+   "res_primal": 4.1494736446028735e-07,
+   "res_dual": 5.032928660419121e-07,
+   "seconds": 0.22,
+   "spread": 0.0002624892928638767,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000273500226622,
+   "dual": 1.0000310350567716,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0006269250737123144,
+   "res_primal": 1.0071472132146294e-06,
+   "res_dual": 1.098595447100807e-06,
+   "seconds": 0.22,
+   "spread": 3.240542742588559e-06,
+   "runs": 4
+  }
+ },
+ {
+  "n": 14,
+  "lower": {
+   "primal": 0.8256859692263799,
+   "dual": 0.8256881078085422,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.00010957214591611475,
+   "res_primal": 4.123321016357928e-07,
+   "res_dual": 5.090163526302649e-07,
+   "seconds": 0.18,
+   "spread": 0.0002420975268527803,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000282016175372,
+   "dual": 1.00003095064999,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0005229638217403298,
+   "res_primal": 8.66363002631721e-07,
+   "res_dual": 9.09174641703012e-07,
+   "seconds": 0.17,
+   "spread": 7.13422567664157e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 15,
+  "lower": {
+   "primal": 0.7944152093724076,
+   "dual": 0.7944168984503736,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 8.547256610613729e-05,
+   "res_primal": 3.402678887196158e-07,
+   "res_dual": 4.2615379137035846e-07,
+   "seconds": 0.23,
+   "spread": 0.00024225392513621546,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000163550971086,
+   "dual": 1.0000180737392892,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0003585185147287895,
+   "res_primal": 6.097164013684505e-07,
+   "res_dual": 6.193937811826889e-07,
+   "seconds": 0.2,
+   "spread": 6.151199121884332e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 16,
+  "lower": {
+   "primal": 0.768303666338552,
+   "dual": 0.7683052766860632,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 8.100343484906958e-05,
+   "res_primal": 3.3758195721073734e-07,
+   "res_dual": 4.280278838667489e-07,
+   "seconds": 0.18,
+   "spread": 0.0002390781377207274,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000060442265835,
+   "dual": 1.0000074602961693,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0003294652192038505,
+   "res_primal": 5.768804110636107e-07,
+   "res_dual": 5.729080930331508e-07,
+   "seconds": 0.15,
+   "spread": 5.8502931916226686e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 18,
+  "lower": {
+   "primal": 0.7272009577939788,
+   "dual": 0.7272026693247464,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 8.534903040180453e-05,
+   "res_primal": 3.8422546074200207e-07,
+   "res_dual": 4.96633890857255e-07,
+   "seconds": 0.2,
+   "spread": 2.9175750267951273e-06,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000145840907486,
+   "dual": 1.0000157684180562,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0003466560194533841,
+   "res_primal": 6.483312849381261e-07,
+   "res_dual": 6.292216321101501e-07,
+   "seconds": 0.18,
+   "spread": 3.781480179787522e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 20,
+  "lower": {
+   "primal": 0.6963385541558502,
+   "dual": 0.6963404389047128,
+   "status": "AlmostSolved",
+   "scaling": "orbit",
+   "tol": 1e-09,
+   "complementarity": 7.937823184001047e-05,
+   "res_primal": 4.135397430785959e-07,
+   "res_dual": 5.374137571634363e-07,
+   "seconds": 0.25,
+   "spread": 3.2245820943965775e-05,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.000026508176152,
+   "dual": 1.0000277089968108,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0004210058842764042,
+   "res_primal": 8.328213821796178e-07,
+   "res_dual": 7.978033653116491e-07,
+   "seconds": 0.2,
+   "spread": 1.764962995620678e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 25,
+  "lower": {
+   "primal": 0.644905915732359,
+   "dual": 0.64490606816429,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 7.5198169353640765e-06,
+   "res_primal": 4.081857217224373e-08,
+   "res_dual": 5.377183320760741e-08,
+   "seconds": 0.22,
+   "spread": 9.867531770124671e-06,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000005864774926,
+   "dual": 1.0000006346471033,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 2.886177162242376e-05,
+   "res_primal": 6.040016867441236e-08,
+   "res_dual": 5.5122994959652696e-08,
+   "seconds": 0.19,
+   "spread": 4.5034805378874054e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 31,
+  "lower": {
+   "primal": 0.6084098372287553,
+   "dual": 0.6084103350377731,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 2.7559832011414542e-05,
+   "res_primal": 1.6090745286008022e-07,
+   "res_dual": 2.0391236704047617e-07,
+   "seconds": 0.22,
+   "spread": 3.706506267786569e-05,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000006471121134,
+   "dual": 1.0000006932931325,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 3.398702084211891e-05,
+   "res_primal": 7.368892512175772e-08,
+   "res_dual": 6.493444149057326e-08,
+   "seconds": 0.18,
+   "spread": 4.24159547642855e-05,
+   "runs": 4
+  }
+ },
+ {
+  "n": 32,
+  "lower": {
+   "primal": 0.6038907216992809,
+   "dual": 0.6038952794338939,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0002248975385352736,
+   "res_primal": 1.2928721072164615e-06,
+   "res_dual": 1.7857308453754017e-06,
+   "seconds": 0.21,
+   "spread": 0.00010434648911805677,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000324930469333,
+   "dual": 1.0000352439541897,
+   "status": "AlmostSolved",
+   "scaling": "orbit",
+   "tol": 1e-09,
+   "complementarity": 0.0013685713730260396,
+   "res_primal": 2.8672017466104694e-06,
+   "res_dual": 2.302926394044409e-06,
+   "seconds": 0.19,
+   "spread": 5.254073208282861e-06,
+   "runs": 4
+  }
+ },
+ {
+  "n": 100,
+  "lower": {
+   "primal": 0.5172336632287794,
+   "dual": 0.5172370281002341,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.000165623133796311,
+   "res_primal": 1.150753854494802e-06,
+   "res_dual": 1.6864124946439984e-06,
+   "seconds": 0.15,
+   "spread": 1.8723592414282564e-06,
+   "runs": 4
+  },
+  "upper": {
+   "primal": 1.0000113737378644,
+   "dual": 1.000011437736948,
+   "status": "AlmostSolved",
+   "scaling": "n^-k",
+   "tol": 1e-09,
+   "complementarity": 0.0003208638767535632,
+   "res_primal": 7.37407411073813e-07,
+   "res_dual": 5.829153296318218e-07,
+   "seconds": 0.15,
+   "spread": 1.6890574755956678e-05,
+   "runs": 4
+  }
+ }
+]

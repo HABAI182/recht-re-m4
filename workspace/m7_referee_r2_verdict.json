@@ -1,0 +1,2704 @@
+{
+ "phase": "step12_m7_referee_r2",
+ "verdict": "PASS",
+ "summary": "Second independent audit. All mathematical claims for m = 7 verified: lower side holds iff n >= 11, upper side iff n >= 9, two-sided iff n >= 11 (n >= 7). The frame matrices N_lambda have the same inertia as M_lambda and Option A works.",
+ "verifier": {
+  "file": "src/m7_referee_r2_verify.py",
+  "checks": 320,
+  "failed": 0,
+  "exit_code": 0,
+  "seconds": 6.7,
+  "imports": "standard library, numpy; no project module"
+ },
+ "check1_certificates": {
+  "verdict": "PASS",
+  "checks": [
+   {
+    "check": "C1.3 L7:Ak_1 (size 28) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 4"
+   },
+   {
+    "check": "C1.2 L7:Ak_1 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:Ak_0 (size 23) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 4"
+   },
+   {
+    "check": "C1.2 L7:Ak_0 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:Ak_2 (size 10) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 2"
+   },
+   {
+    "check": "C1.2 L7:Ak_2 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:Ak_11 (size 10) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 2"
+   },
+   {
+    "check": "C1.2 L7:Ak_11 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:Ak_3 (size 1) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:Ak_3 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:Ak_21 (size 2) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:Ak_21 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:Ak_111 (size 1) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:Ak_111 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:A0_1 (size 14) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 3"
+   },
+   {
+    "check": "C1.2 L7:A0_1 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:A0_0 (size 9) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 2"
+   },
+   {
+    "check": "C1.2 L7:A0_0 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:A0_2 (size 7) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:A0_2 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:A0_11 (size 7) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:A0_11 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:A0_3 (size 1) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:A0_3 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:A0_21 (size 2) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:A0_21 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 L7:A0_111 (size 1) positive for all n >= 11: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1"
+   },
+   {
+    "check": "C1.2 L7:A0_111 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:Ak_1 (size 28) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 12, T bits <= 4"
+   },
+   {
+    "check": "C1.2 U7:Ak_1 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:Ak_0 (size 23) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 12, T bits <= 4"
+   },
+   {
+    "check": "C1.4 U7:Ak_0 vector n^-|w| is in the kernel identically in n",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U7:Ak_0 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:Ak_2 (size 10) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^2, degree 10, T bits <= 2"
+   },
+   {
+    "check": "C1.2 U7:Ak_2 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:Ak_11 (size 10) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 2"
+   },
+   {
+    "check": "C1.2 U7:Ak_11 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:Ak_3 (size 1) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 8, T bits <= 1"
+   },
+   {
+    "check": "C1.2 U7:Ak_3 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:Ak_21 (size 2) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1"
+   },
+   {
+    "check": "C1.2 U7:Ak_21 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:Ak_111 (size 1) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1"
+   },
+   {
+    "check": "C1.2 U7:Ak_111 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:A0_1 (size 14) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 9, T bits <= 3"
+   },
+   {
+    "check": "C1.2 U7:A0_1 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:A0_0 (size 9) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 9, T bits <= 2"
+   },
+   {
+    "check": "C1.2 U7:A0_0 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:A0_2 (size 7) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 1"
+   },
+   {
+    "check": "C1.2 U7:A0_2 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:A0_11 (size 7) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 2"
+   },
+   {
+    "check": "C1.2 U7:A0_11 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:A0_3 (size 1) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^2, degree 4, T bits <= 1"
+   },
+   {
+    "check": "C1.2 U7:A0_3 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:A0_21 (size 2) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1"
+   },
+   {
+    "check": "C1.2 U7:A0_21 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.3 U7:A0_111 (size 1) positive for all n >= 9: exact LDL^T and exact dyadic SDD of every coefficient matrix",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1"
+   },
+   {
+    "check": "C1.2 U7:A0_111 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.1 L7 format: 1008 entries, symmetric, 381 + 1519 ordered orbits, denominator prod_(j<m)(1-jx)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.1 L7 identity 1 + W on every word pattern of length <= 7, exact in n",
+    "ok": true,
+    "detail": "1156 patterns, 0 nonzero"
+   },
+   {
+    "check": "C1.4 L7 controls: wrong sign and three tampered entries are rejected",
+    "ok": true,
+    "detail": "[1, 4, 2, 1]"
+   },
+   {
+    "check": "C1.1 U7 format: 1008 entries, symmetric, 381 + 1519 ordered orbits, denominator prod_(j<m)(1-jx)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.1 U7 identity 1 - W on every word pattern of length <= 7, exact in n",
+    "ok": true,
+    "detail": "1156 patterns, 0 nonzero"
+   },
+   {
+    "check": "C1.4 U7 controls: wrong sign and three tampered entries are rejected",
+    "ok": true,
+    "detail": "[1, 4, 2, 1]"
+   },
+   {
+    "check": "C1.2 characters of S_10: polynomials = Murnaghan-Nakayama on all 42 classes, norm 1, 7 shapes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 coset averages of the characters = enumeration in S_10",
+    "ok": true,
+    "detail": "116 cosets"
+   },
+   {
+    "check": "C1.2 projector matrices on injections of S_10: idempotent, orthogonal, trace = dim * multiplicity",
+    "ok": true,
+    "detail": "max error 1.1e-13"
+   },
+   {
+    "check": "C1.2 characters of S_9: polynomials = Murnaghan-Nakayama on all 30 classes, norm 1, 7 shapes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 coset averages of the characters = enumeration in S_9",
+    "ok": true,
+    "detail": "118 cosets"
+   },
+   {
+    "check": "C1.2 projector matrices on injections of S_9: idempotent, orthogonal, trace = dim * multiplicity",
+    "ok": true,
+    "detail": "max error 2.8e-14"
+   },
+   {
+    "check": "C1.2 characters of S_8: polynomials = Murnaghan-Nakayama on all 22 classes, norm 1, 7 shapes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 coset averages of the characters = enumeration in S_8",
+    "ok": true,
+    "detail": "118 cosets"
+   },
+   {
+    "check": "C1.2 projector matrices on injections of S_8: idempotent, orthogonal, trace = dim * multiplicity",
+    "ok": true,
+    "detail": "max error 1.4e-14"
+   },
+   {
+    "check": "C1.4 U7 random complex PSD tuples n = 9, d = 2, 3, sum = I and sum < I",
+    "ok": true,
+    "detail": "max error 1.64e-13, smallest eigenvalue of a summand -2.9e-15"
+   },
+   {
+    "check": "C1.4 U7 random complex PSD tuples n = 10, d = 2, 3, sum = I and sum < I",
+    "ok": true,
+    "detail": "max error 1.29e-13, smallest eigenvalue of a summand -4.4e-15"
+   },
+   {
+    "check": "C1.4 U7 random complex PSD tuples n = 11, d = 2, 3, sum = I and sum < I",
+    "ok": true,
+    "detail": "max error 8.58e-14, smallest eigenvalue of a summand -7.9e-15"
+   },
+   {
+    "check": "C1.4 U7 random complex PSD tuples n = 12, d = 2, 3, sum = I and sum < I",
+    "ok": true,
+    "detail": "max error 9.62e-14, smallest eigenvalue of a summand -4.4e-15"
+   },
+   {
+    "check": "C1.4 L7 random complex PSD tuples n = 11, d = 2, 3, sum = I and sum < I",
+    "ok": true,
+    "detail": "max error 1.78e-13, smallest eigenvalue of a summand -2.4e-15"
+   },
+   {
+    "check": "C1.4 L7 random complex PSD tuples n = 12, d = 2, 3, sum = I and sum < I",
+    "ok": true,
+    "detail": "max error 7.92e-14, smallest eigenvalue of a summand -5.4e-16"
+   },
+   {
+    "check": "C1.4 L7:K_1 at n = 11: spectrum of the full 1464 x 1464 kernel = spectra of the blocks with multiplicity dim(lambda)",
+    "ok": true,
+    "detail": "relative error 7.8e-15, nullity 0, smallest nonzero eigenvalue 5.475e-04"
+   },
+   {
+    "check": "C1.4 L7:K_0 at n = 11: spectrum of the full 1464 x 1464 kernel = spectra of the blocks with multiplicity dim(lambda)",
+    "ok": true,
+    "detail": "relative error 4.3e-15, nullity 0, smallest nonzero eigenvalue 4.579e-02"
+   },
+   {
+    "check": "C1.4 U7:K_1 at n = 9: spectrum of the full 820 x 820 kernel = spectra of the blocks with multiplicity dim(lambda)",
+    "ok": true,
+    "detail": "relative error 7.4e-16, nullity 1, smallest nonzero eigenvalue 7.486e-03"
+   },
+   {
+    "check": "C1.4 U7:K_0 at n = 9: spectrum of the full 820 x 820 kernel = spectra of the blocks with multiplicity dim(lambda)",
+    "ok": true,
+    "detail": "relative error 6.2e-15, nullity 0, smallest nonzero eigenvalue 3.568e-02"
+   },
+   {
+    "check": "C1.2 K_0 completeness: sum multiplicity * dim = 1 + n + n^2 + n^3 identically",
+    "ok": true,
+    "detail": "[9, 14, 7, 7, 1, 2, 1]"
+   },
+   {
+    "check": "C1.2 K_1 completeness: sum multiplicity * dim = 1 + n + n^2 + n^3 identically",
+    "ok": true,
+    "detail": "[23, 28, 10, 10, 1, 2, 1]"
+   },
+   {
+    "check": "C1.4 L7 control: kernel NOT PSD at n = 10 (exact)",
+    "ok": true,
+    "detail": "A0_11, Ak_0, Ak_1, Ak_11"
+   },
+   {
+    "check": "C1.4 U7 control: kernel NOT PSD at n = 8 (exact)",
+    "ok": true,
+    "detail": "A0_0, A0_1, A0_11, A0_21, Ak_0, Ak_1, Ak_11, Ak_2, Ak_21"
+   }
+  ],
+  "M_blocks_L": {
+   "Ak_1": {
+    "size": 28,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 13,
+    "T_digits": 4,
+    "B_digits": 16,
+    "T_bits_max": 4
+   },
+   "Ak_0": {
+    "size": 23,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 13,
+    "T_digits": 5,
+    "B_digits": 16,
+    "T_bits_max": 4
+   },
+   "Ak_2": {
+    "size": 10,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 12,
+    "T_digits": 2,
+    "B_digits": 13,
+    "T_bits_max": 2
+   },
+   "Ak_11": {
+    "size": 10,
+    "n_power": 0,
+    "degree": 3,
+    "coef_matrices": 4,
+    "C_digits": 9,
+    "T_digits": 3,
+    "B_digits": 10,
+    "T_bits_max": 2
+   },
+   "Ak_3": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "Ak_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 6,
+    "T_digits": 1,
+    "B_digits": 7,
+    "T_bits_max": 1
+   },
+   "Ak_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_1": {
+    "size": 14,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 3,
+    "B_digits": 12,
+    "T_bits_max": 3
+   },
+   "A0_0": {
+    "size": 9,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 3,
+    "B_digits": 11,
+    "T_bits_max": 2
+   },
+   "A0_2": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 3,
+    "coef_matrices": 4,
+    "C_digits": 9,
+    "T_digits": 2,
+    "B_digits": 10,
+    "T_bits_max": 1
+   },
+   "A0_11": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 3,
+    "coef_matrices": 4,
+    "C_digits": 9,
+    "T_digits": 2,
+    "B_digits": 10,
+    "T_bits_max": 1
+   },
+   "A0_3": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 6,
+    "T_digits": 1,
+    "B_digits": 7,
+    "T_bits_max": 1
+   },
+   "A0_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   }
+  },
+  "M_blocks_U": {
+   "Ak_1": {
+    "size": 28,
+    "n_power": 0,
+    "degree": 12,
+    "coef_matrices": 13,
+    "C_digits": 18,
+    "T_digits": 4,
+    "B_digits": 21,
+    "T_bits_max": 4
+   },
+   "Ak_0": {
+    "size": 22,
+    "n_power": 0,
+    "degree": 12,
+    "coef_matrices": 13,
+    "C_digits": 25,
+    "T_digits": 5,
+    "B_digits": 28,
+    "T_bits_max": 4
+   },
+   "Ak_2": {
+    "size": 10,
+    "n_power": 2,
+    "degree": 10,
+    "coef_matrices": 11,
+    "C_digits": 15,
+    "T_digits": 3,
+    "B_digits": 17,
+    "T_bits_max": 2
+   },
+   "Ak_11": {
+    "size": 10,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 3,
+    "B_digits": 12,
+    "T_bits_max": 2
+   },
+   "Ak_3": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 8,
+    "coef_matrices": 9,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "Ak_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 8,
+    "T_digits": 1,
+    "B_digits": 9,
+    "T_bits_max": 1
+   },
+   "Ak_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_1": {
+    "size": 14,
+    "n_power": 0,
+    "degree": 9,
+    "coef_matrices": 10,
+    "C_digits": 16,
+    "T_digits": 3,
+    "B_digits": 18,
+    "T_bits_max": 3
+   },
+   "A0_0": {
+    "size": 9,
+    "n_power": 0,
+    "degree": 9,
+    "coef_matrices": 10,
+    "C_digits": 16,
+    "T_digits": 3,
+    "B_digits": 17,
+    "T_bits_max": 2
+   },
+   "A0_2": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 11,
+    "T_digits": 2,
+    "B_digits": 11,
+    "T_bits_max": 1
+   },
+   "A0_11": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 2,
+    "B_digits": 11,
+    "T_bits_max": 2
+   },
+   "A0_3": {
+    "size": 1,
+    "n_power": 2,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 8,
+    "T_digits": 1,
+    "B_digits": 9,
+    "T_bits_max": 1
+   },
+   "A0_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   }
+  }
+ },
+ "check2_counterexamples": {
+  "verdict": "PASS",
+  "checks": [
+   {
+    "check": "C2.2 (7,10) file: PSD, lambda_max(sum/10) = 145/144 exactly (gap PSD and singular), -c/lambda^7",
+    "ok": true,
+    "detail": "1383778589539536/1347646586640625 = 1.026811"
+   },
+   {
+    "check": "C2.2 (7,10) unital rational witness beta = 11/200, kappa = 2/5, integer scale 1000: PSD, sum = 10 I, W 1 = c 1",
+    "ok": true,
+    "detail": "-65667056049/62500000000 = -1.050673"
+   },
+   {
+    "check": "C2.2 (7,10) unital rational witness beta = 2/35, kappa = 2/5, integer scale 175: PSD, sum = 10 I, W 1 = c 1",
+    "ok": true,
+    "detail": "-271956717/262609375 = -1.035594"
+   },
+   {
+    "check": "C2.2 (7,10) unital rational witness beta = 1/18, kappa = 2/5, integer scale 450: PSD, sum = 10 I, W 1 = c 1",
+    "ok": true,
+    "detail": "-193154683/184528125 = -1.046749"
+   },
+   {
+    "check": "C2.1 (7,7) pure rational, beta = 0, kappa = 2/5, integer scale 35: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-23323/15625 = -1.492672"
+   },
+   {
+    "check": "C2.1 (7,7) pure rational, beta = 1/10, kappa = 1/2, integer scale 70: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-29943/25000 = -1.197720"
+   },
+   {
+    "check": "C2.1 (7,8) pure rational, beta = 0, kappa = 4/11, integer scale 11: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-2092327/1771561 = -1.181064"
+   },
+   {
+    "check": "C2.1 (7,8) pure rational, beta = 0, kappa = 3/8, integer scale 32: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-335663/262144 = -1.280453"
+   },
+   {
+    "check": "C2.1 (7,8) pure rational, beta = 1/8, kappa = 1/2, integer scale 32: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-4187/4096 = -1.022217"
+   },
+   {
+    "check": "C2.1 (7,9) pure rational, beta = 1/25, kappa = 2/5, integer scale 25: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-283320747/244140625 = -1.160482"
+   },
+   {
+    "check": "C2.1 (7,9) pure rational, beta = 1/20, kappa = 2/5, integer scale 180: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-27161/25000 = -1.086440"
+   },
+   {
+    "check": "C2.1 (7,9) pure rational, beta = 1/18, kappa = 5/12, integer scale 324: PSD, sum = nI, W 1 = c 1 with c < -1",
+    "ok": true,
+    "detail": "-627915791/544195584 = -1.153842"
+   },
+   {
+    "check": "C2.1 (7,7) De Sa, exact in Q(sqrt 6): A(A-1)(A-2) = 0, sum = nI, W 1 = c 1",
+    "ok": true,
+    "detail": "-337/216"
+   },
+   {
+    "check": "C2.1 (7,8) De Sa, exact in Q(sqrt 7): A(A-1)(A-2) = 0, sum = nI, W 1 = c 1",
+    "ok": true,
+    "detail": "-64/49"
+   },
+   {
+    "check": "C2.1 (7,9) De Sa, exact in Q(sqrt 8): A(A-1)(A-2) = 0, sum = nI, W 1 = c 1",
+    "ok": true,
+    "detail": "-559/512"
+   },
+   {
+    "check": "C2.3 (7,7) upper: 3 x 3 spin-1 octahedron (3/2)(J^2 +- J) and I, 2A over Z[i], sum = 7 I, W = (81/80) I_3, all 5040 products",
+    "ok": true,
+    "detail": "81/80"
+   },
+   {
+    "check": "C2.3 (7,7) upper: Fano frame (0, 1, 3), entries w^(j(a-b)) in Q(zeta_7), A^2 = 3A, sum = 7 I, W = (437/360) I_3",
+    "ok": true,
+    "detail": "437/360"
+   },
+   {
+    "check": "C2.3 (7,7) upper: Fano frame (1, 2, 4), entries w^(j(a-b)) in Q(zeta_7), A^2 = 3A, sum = 7 I, W = (437/360) I_3",
+    "ok": true,
+    "detail": "437/360"
+   },
+   {
+    "check": "C2.3 (7,7) upper file: 8 x 8 PSD, lambda_max(sum) enclosed on the full space, exact lower bound of lambda_max(W)/lambda_max(sum/n)^7 > 1",
+    "ok": true,
+    "detail": "stored vector and bound: 1.556894556; best vector: >= 1.556998959; lambda_max(sum)/n in [12950.887743950, 12950.887744359)"
+   },
+   {
+    "check": "C2.4 (7,8) upper file: 9 x 9 PSD, lambda_max(sum) enclosed on the full space, exact lower bound of lambda_max(W)/lambda_max(sum/n)^7 > 1",
+    "ok": true,
+    "detail": "stored vector and bound: 1.039877102; best vector: >= 1.039877123; lambda_max(sum)/n in [50004912.617888927, 50004912.617889285)"
+   }
+  ],
+  "note_octahedron": "The 81/80 witness is A = (3/2)(J_k^2 +- J_k), k = 1,2,3, and A_7 = I. The matrices I +- J_k also have sum 6 I but give W = -17/45.",
+  "note_fano": "Entries are w^(j(a-b)), w = exp(2 pi i/7): the matrices are over Q(zeta_7), not Q. The octahedron is over Q(i)."
+ },
+ "check3_frame_bridge": {
+  "verdict": "PASS",
+  "option_A_works": true,
+  "same_inertia": true,
+  "reason": "N = G^-1 M G^-1 / e_lambda with G the Gram matrix of the features (positive definite) and e_lambda > 0, so the inertia is equal by Sylvester's law. Also checked by exact inertia at n0-1, n0, n0+1, 50.",
+  "equation_star": "exact in Q(n) on all 381 + 1519 ordered orbits for L7, U7, L6, U6",
+  "D_exponents_of_(n-j)": {
+   "L7:K_1": {
+    "0": 1,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "L7:K_0": {
+    "0": 3,
+    "1": 2,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 1
+   },
+   "U7:K_1": {
+    "0": 6,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "U7:K_0": {
+    "0": 7,
+    "1": 2,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 1
+   },
+   "L6:K_1": {
+    "0": 1,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 1,
+    "6": 1
+   },
+   "L6:K_0": {
+    "0": 3,
+    "1": 2,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1
+   },
+   "U6:K_1": {
+    "0": 5,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 1,
+    "6": 1
+   },
+   "U6:K_0": {
+    "0": 6,
+    "1": 2,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1
+   }
+  },
+  "e_lambda": {
+   "L7:Ak_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "1": 1
+    }
+   },
+   "L7:Ak_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "L7:Ak_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "2": 1
+    }
+   },
+   "L7:Ak_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "1": 1
+    }
+   },
+   "L7:Ak_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "3": 1
+    }
+   },
+   "L7:Ak_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "6": 1,
+     "2": 1
+    }
+   },
+   "L7:Ak_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "5": 1,
+     "6": 1,
+     "1": 1
+    }
+   },
+   "L7:A0_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "0": 1
+    }
+   },
+   "L7:A0_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "L7:A0_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "2": 1,
+     "1": 1
+    }
+   },
+   "L7:A0_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "0": 1
+    }
+   },
+   "L7:A0_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "4": 1,
+     "2": 1
+    }
+   },
+   "L7:A0_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "5": 1,
+     "1": 1
+    }
+   },
+   "L7:A0_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "0": 1
+    }
+   },
+   "U7:Ak_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "1": 1
+    }
+   },
+   "U7:Ak_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "U7:Ak_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "2": 1
+    }
+   },
+   "U7:Ak_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "1": 1
+    }
+   },
+   "U7:Ak_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "3": 1
+    }
+   },
+   "U7:Ak_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "6": 1,
+     "2": 1
+    }
+   },
+   "U7:Ak_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "5": 1,
+     "6": 1,
+     "1": 1
+    }
+   },
+   "U7:A0_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "0": 1
+    }
+   },
+   "U7:A0_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "U7:A0_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "2": 1,
+     "1": 1
+    }
+   },
+   "U7:A0_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "0": 1
+    }
+   },
+   "U7:A0_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "4": 1,
+     "2": 1
+    }
+   },
+   "U7:A0_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "5": 1,
+     "1": 1
+    }
+   },
+   "U7:A0_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "0": 1
+    }
+   },
+   "L6:Ak_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "1": 1
+    }
+   },
+   "L6:Ak_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "L6:Ak_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "2": 1
+    }
+   },
+   "L6:Ak_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "1": 1
+    }
+   },
+   "L6:Ak_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "3": 1
+    }
+   },
+   "L6:Ak_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "6": 1,
+     "2": 1
+    }
+   },
+   "L6:Ak_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "5": 1,
+     "6": 1,
+     "1": 1
+    }
+   },
+   "L6:A0_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "0": 1
+    }
+   },
+   "L6:A0_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "L6:A0_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "2": 1,
+     "1": 1
+    }
+   },
+   "L6:A0_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "0": 1
+    }
+   },
+   "L6:A0_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "4": 1,
+     "2": 1
+    }
+   },
+   "L6:A0_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "5": 1,
+     "1": 1
+    }
+   },
+   "L6:A0_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "0": 1
+    }
+   },
+   "U6:Ak_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "1": 1
+    }
+   },
+   "U6:Ak_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "U6:Ak_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "2": 1
+    }
+   },
+   "U6:Ak_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "1": 1
+    }
+   },
+   "U6:Ak_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "3": 1
+    }
+   },
+   "U6:Ak_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "6": 1,
+     "2": 1
+    }
+   },
+   "U6:Ak_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "5": 1,
+     "6": 1,
+     "1": 1
+    }
+   },
+   "U6:A0_1": {
+    "c": "2",
+    "powers_of_(n-j)": {
+     "0": 1
+    }
+   },
+   "U6:A0_0": {
+    "c": "1",
+    "powers_of_(n-j)": {}
+   },
+   "U6:A0_2": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "2": 1,
+     "1": 1
+    }
+   },
+   "U6:A0_11": {
+    "c": "4",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "0": 1
+    }
+   },
+   "U6:A0_3": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "4": 1,
+     "2": 1
+    }
+   },
+   "U6:A0_21": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "3": 1,
+     "5": 1,
+     "1": 1
+    }
+   },
+   "U6:A0_111": {
+    "c": "8",
+    "powers_of_(n-j)": {
+     "4": 1,
+     "5": 1,
+     "0": 1
+    }
+   }
+  },
+  "N_blocks_L": {
+   "Ak_1": {
+    "size": 28,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 13,
+    "T_digits": 5,
+    "B_digits": 16,
+    "T_bits_max": 4
+   },
+   "Ak_0": {
+    "size": 23,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 13,
+    "T_digits": 5,
+    "B_digits": 16,
+    "T_bits_max": 4
+   },
+   "Ak_2": {
+    "size": 10,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 12,
+    "T_digits": 2,
+    "B_digits": 13,
+    "T_bits_max": 2
+   },
+   "Ak_11": {
+    "size": 10,
+    "n_power": 0,
+    "degree": 3,
+    "coef_matrices": 4,
+    "C_digits": 9,
+    "T_digits": 3,
+    "B_digits": 10,
+    "T_bits_max": 2
+   },
+   "Ak_3": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 7,
+    "coef_matrices": 8,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "Ak_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 5,
+    "T_digits": 1,
+    "B_digits": 7,
+    "T_bits_max": 1
+   },
+   "Ak_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_1": {
+    "size": 14,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 3,
+    "B_digits": 11,
+    "T_bits_max": 3
+   },
+   "A0_0": {
+    "size": 9,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 3,
+    "B_digits": 11,
+    "T_bits_max": 2
+   },
+   "A0_2": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 3,
+    "coef_matrices": 4,
+    "C_digits": 9,
+    "T_digits": 2,
+    "B_digits": 10,
+    "T_bits_max": 1
+   },
+   "A0_11": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 3,
+    "coef_matrices": 4,
+    "C_digits": 9,
+    "T_digits": 2,
+    "B_digits": 10,
+    "T_bits_max": 1
+   },
+   "A0_3": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 5,
+    "T_digits": 1,
+    "B_digits": 7,
+    "T_bits_max": 1
+   },
+   "A0_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 1,
+    "coef_matrices": 2,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   }
+  },
+  "N_blocks_U": {
+   "Ak_1": {
+    "size": 28,
+    "n_power": 0,
+    "degree": 12,
+    "coef_matrices": 13,
+    "C_digits": 18,
+    "T_digits": 4,
+    "B_digits": 21,
+    "T_bits_max": 4
+   },
+   "Ak_0": {
+    "size": 22,
+    "n_power": 0,
+    "degree": 12,
+    "coef_matrices": 13,
+    "C_digits": 25,
+    "T_digits": 5,
+    "B_digits": 28,
+    "T_bits_max": 4
+   },
+   "Ak_2": {
+    "size": 10,
+    "n_power": 1,
+    "degree": 9,
+    "coef_matrices": 10,
+    "C_digits": 14,
+    "T_digits": 3,
+    "B_digits": 16,
+    "T_bits_max": 2
+   },
+   "Ak_11": {
+    "size": 10,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 3,
+    "B_digits": 12,
+    "T_bits_max": 2
+   },
+   "Ak_3": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 8,
+    "coef_matrices": 9,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "Ak_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 7,
+    "T_digits": 1,
+    "B_digits": 8,
+    "T_bits_max": 1
+   },
+   "Ak_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_1": {
+    "size": 14,
+    "n_power": 0,
+    "degree": 9,
+    "coef_matrices": 10,
+    "C_digits": 16,
+    "T_digits": 3,
+    "B_digits": 17,
+    "T_bits_max": 3
+   },
+   "A0_0": {
+    "size": 9,
+    "n_power": 0,
+    "degree": 9,
+    "coef_matrices": 10,
+    "C_digits": 16,
+    "T_digits": 3,
+    "B_digits": 17,
+    "T_bits_max": 2
+   },
+   "A0_2": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 11,
+    "T_digits": 2,
+    "B_digits": 11,
+    "T_bits_max": 1
+   },
+   "A0_11": {
+    "size": 7,
+    "n_power": 0,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 10,
+    "T_digits": 2,
+    "B_digits": 11,
+    "T_bits_max": 2
+   },
+   "A0_3": {
+    "size": 1,
+    "n_power": 2,
+    "degree": 4,
+    "coef_matrices": 5,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   },
+   "A0_21": {
+    "size": 2,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 7,
+    "T_digits": 1,
+    "B_digits": 8,
+    "T_bits_max": 1
+   },
+   "A0_111": {
+    "size": 1,
+    "n_power": 0,
+    "degree": 2,
+    "coef_matrices": 3,
+    "C_digits": 1,
+    "T_digits": 1,
+    "B_digits": 1,
+    "T_bits_max": 1
+   }
+  },
+  "U_Ak_0": "empty word removed; n = 9 alone plus one expansion in s = n-10 without multiplier, or one expansion in s = n-9 with n^10; the 23 separate points n = 9..31 are not needed",
+  "U_from_n_11": "for the two-sided theorem U is needed only from n = 11: every block then has one expansion; only A0_3 needs a multiplier, n",
+  "lean_kernel_trial": {
+   "what": "Channel 14's checkSDD, decide +kernel, no Mathlib, all 28 blocks: 161 coefficient matrices and U:Ak_0 at n = 9; two altered matrices are rejected",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "type_checking_seconds": {
+    "L Ak_0 + Ak_1 (16 matrices, and 1 altered)": 88.1,
+    "U Ak_0 (13)": 42.7,
+    "U Ak_1 (13)": 86.2,
+    "all other blocks (119)": 25.3
+   },
+   "note": "4 processes in parallel; about 3 s per 22 x 22 and 7 s per 28 x 28 matrix, not 0.05-0.3 s",
+   "files": "workspace/scratch/r2c_*.lean"
+  },
+  "checks": [
+   {
+    "check": "C3.1 L7:Ak_1 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:Ak_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 4, digits C/T/B 13/5/16"
+   },
+   {
+    "check": "C3.1 L7:Ak_1 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (28, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (26, 2, 0)"
+   },
+   {
+    "check": "C3.1 L7:Ak_0 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:Ak_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 4, digits C/T/B 13/5/16"
+   },
+   {
+    "check": "C3.1 L7:Ak_0 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (23, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (22, 1, 0)"
+   },
+   {
+    "check": "C3.1 L7:Ak_2 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:Ak_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 2, digits C/T/B 12/2/13"
+   },
+   {
+    "check": "C3.1 L7:Ak_2 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (10, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (10, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:Ak_11 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:Ak_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 2, digits C/T/B 9/3/10"
+   },
+   {
+    "check": "C3.1 L7:Ak_11 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (10, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (9, 1, 0)"
+   },
+   {
+    "check": "C3.1 L7:Ak_3 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:Ak_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 7, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L7:Ak_3 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (1, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:Ak_21 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:Ak_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 5/1/7"
+   },
+   {
+    "check": "C3.1 L7:Ak_21 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (2, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (2, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:Ak_111 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:Ak_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L7:Ak_111 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (1, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:A0_1 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:A0_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 3, digits C/T/B 10/3/11"
+   },
+   {
+    "check": "C3.1 L7:A0_1 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (14, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (14, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:A0_0 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:A0_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 2, digits C/T/B 10/3/11"
+   },
+   {
+    "check": "C3.1 L7:A0_0 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (9, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (9, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:A0_2 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:A0_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 1, digits C/T/B 9/2/10"
+   },
+   {
+    "check": "C3.1 L7:A0_2 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (7, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (7, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:A0_11 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:A0_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 1, digits C/T/B 9/2/10"
+   },
+   {
+    "check": "C3.1 L7:A0_11 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (7, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (6, 1, 0)"
+   },
+   {
+    "check": "C3.1 L7:A0_3 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:A0_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L7:A0_3 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (1, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:A0_21 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:A0_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 5/1/7"
+   },
+   {
+    "check": "C3.1 L7:A0_21 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (2, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (2, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:A0_111 constant e_lambda positive for n >= 11",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L7:A0_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L7:A0_111 inertia of N = inertia of M at n in [10, 11, 12, 50]; equal to (1, 0, 0) for n >= 11",
+    "ok": true,
+    "detail": "at n = 10: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 U7:Ak_1 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:Ak_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 12, T bits <= 4, digits C/T/B 18/4/21"
+   },
+   {
+    "check": "C3.1 U7:Ak_1 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (28, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (24, 4, 0)"
+   },
+   {
+    "check": "C3.1 U7:Ak_0 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:Ak_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 12, T bits <= 4, digits C/T/B 25/5/28"
+   },
+   {
+    "check": "C3.2 U7:Ak_0 frame matrix: n = 9 alone and one expansion in s = n - 10 suffice",
+    "ok": true,
+    "detail": "n^0, degree 12"
+   },
+   {
+    "check": "C3.2 U7:Ak_0 frame matrix: a single expansion in s = n - 9 also works",
+    "ok": true,
+    "detail": "n^10, degree 22"
+   },
+   {
+    "check": "C3.1 U7:Ak_0 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (22, 0, 1) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (20, 2, 1)"
+   },
+   {
+    "check": "C3.1 U7:Ak_2 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:Ak_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^1, degree 9, T bits <= 2, digits C/T/B 14/3/16"
+   },
+   {
+    "check": "C3.1 U7:Ak_2 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (10, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (7, 3, 0)"
+   },
+   {
+    "check": "C3.1 U7:Ak_11 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:Ak_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 2, digits C/T/B 10/3/12"
+   },
+   {
+    "check": "C3.1 U7:Ak_11 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (10, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (7, 3, 0)"
+   },
+   {
+    "check": "C3.1 U7:Ak_3 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:Ak_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 8, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U7:Ak_3 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (1, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 U7:Ak_21 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:Ak_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1, digits C/T/B 7/1/8"
+   },
+   {
+    "check": "C3.1 U7:Ak_21 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (2, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (1, 1, 0)"
+   },
+   {
+    "check": "C3.1 U7:Ak_111 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:Ak_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U7:Ak_111 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (1, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 U7:A0_1 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:A0_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 9, T bits <= 3, digits C/T/B 16/3/17"
+   },
+   {
+    "check": "C3.1 U7:A0_1 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (14, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (13, 1, 0)"
+   },
+   {
+    "check": "C3.1 U7:A0_0 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:A0_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 9, T bits <= 2, digits C/T/B 16/3/17"
+   },
+   {
+    "check": "C3.1 U7:A0_0 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (9, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (8, 1, 0)"
+   },
+   {
+    "check": "C3.1 U7:A0_2 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:A0_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 1, digits C/T/B 11/2/11"
+   },
+   {
+    "check": "C3.1 U7:A0_2 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (7, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (7, 0, 0)"
+   },
+   {
+    "check": "C3.1 U7:A0_11 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:A0_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 2, digits C/T/B 10/2/11"
+   },
+   {
+    "check": "C3.1 U7:A0_11 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (7, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (5, 2, 0)"
+   },
+   {
+    "check": "C3.1 U7:A0_3 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:A0_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^2, degree 4, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U7:A0_3 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (1, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 U7:A0_21 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:A0_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1, digits C/T/B 7/1/8"
+   },
+   {
+    "check": "C3.1 U7:A0_21 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (2, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (1, 1, 0)"
+   },
+   {
+    "check": "C3.1 U7:A0_111 constant e_lambda positive for n >= 9",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U7:A0_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 2, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U7:A0_111 inertia of N = inertia of M at n in [8, 9, 10, 50]; equal to (1, 0, 0) for n >= 9",
+    "ok": true,
+    "detail": "at n = 8: (1, 0, 0)"
+   },
+   {
+    "check": "C3.1 L7:K_1 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 11",
+    "ok": true,
+    "detail": "1519 orbits, 0 nonzero, D = {'0': 1, '1': 2, '2': 2, '3': 2, '4': 2, '5': 2, '6': 1}"
+   },
+   {
+    "check": "C3.1 L7:K_0 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 11",
+    "ok": true,
+    "detail": "381 orbits, 0 nonzero, D = {'0': 3, '1': 2, '2': 1, '3': 2, '4': 1, '5': 1, '6': 1}"
+   },
+   {
+    "check": "C3.1 U7:K_1 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 9",
+    "ok": true,
+    "detail": "1519 orbits, 0 nonzero, D = {'0': 6, '1': 2, '2': 2, '3': 2, '4': 2, '5': 2, '6': 1}"
+   },
+   {
+    "check": "C3.1 U7:K_0 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 9",
+    "ok": true,
+    "detail": "381 orbits, 0 nonzero, D = {'0': 7, '1': 2, '2': 1, '3': 2, '4': 1, '5': 1, '6': 1}"
+   }
+  ]
+ },
+ "m6_cross_check": {
+  "verdict": "PASS",
+  "checks": [
+   {
+    "check": "C1.2 L6:Ak_1 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:Ak_1 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:Ak_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 6, T bits <= 4, digits C/T/B 11/5/14"
+   },
+   {
+    "check": "C3.1 L6:Ak_1 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (28, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (22, 6, 0)"
+   },
+   {
+    "check": "C1.2 L6:Ak_0 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:Ak_0 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:Ak_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 6, T bits <= 4, digits C/T/B 12/5/15"
+   },
+   {
+    "check": "C3.1 L6:Ak_0 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (23, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (21, 2, 0)"
+   },
+   {
+    "check": "C1.2 L6:Ak_2 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:Ak_2 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:Ak_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 6, T bits <= 2, digits C/T/B 10/2/12"
+   },
+   {
+    "check": "C3.1 L6:Ak_2 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (10, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (7, 3, 0)"
+   },
+   {
+    "check": "C1.2 L6:Ak_11 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:Ak_11 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:Ak_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 2, digits C/T/B 8/3/10"
+   },
+   {
+    "check": "C3.1 L6:Ak_11 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (10, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (5, 5, 0)"
+   },
+   {
+    "check": "C1.2 L6:Ak_3 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:Ak_3 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:Ak_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L6:Ak_3 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (1, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (1, 0, 0)"
+   },
+   {
+    "check": "C1.2 L6:Ak_21 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:Ak_21 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:Ak_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 5/1/6"
+   },
+   {
+    "check": "C3.1 L6:Ak_21 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (2, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (1, 1, 0)"
+   },
+   {
+    "check": "C1.2 L6:Ak_111 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:Ak_111 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:Ak_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L6:Ak_111 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (1, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (0, 1, 0)"
+   },
+   {
+    "check": "C1.2 L6:A0_1 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:A0_1 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:A0_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 3, digits C/T/B 10/3/11"
+   },
+   {
+    "check": "C3.1 L6:A0_1 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (14, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (13, 1, 0)"
+   },
+   {
+    "check": "C1.2 L6:A0_0 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:A0_0 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:A0_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 4, T bits <= 3, digits C/T/B 9/4/11"
+   },
+   {
+    "check": "C3.1 L6:A0_0 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (9, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (9, 0, 0)"
+   },
+   {
+    "check": "C1.2 L6:A0_2 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:A0_2 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:A0_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 1, digits C/T/B 8/2/9"
+   },
+   {
+    "check": "C3.1 L6:A0_2 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (7, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (6, 1, 0)"
+   },
+   {
+    "check": "C1.2 L6:A0_11 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:A0_11 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:A0_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 1, digits C/T/B 8/2/9"
+   },
+   {
+    "check": "C3.1 L6:A0_11 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (7, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (4, 3, 0)"
+   },
+   {
+    "check": "C1.2 L6:A0_3 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:A0_3 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:A0_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L6:A0_3 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (1, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (1, 0, 0)"
+   },
+   {
+    "check": "C1.2 L6:A0_21 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:A0_21 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:A0_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 5/1/6"
+   },
+   {
+    "check": "C3.1 L6:A0_21 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (2, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (1, 1, 0)"
+   },
+   {
+    "check": "C1.2 L6:A0_111 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 L6:A0_111 constant e_lambda positive for n >= 8",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 L6:A0_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 L6:A0_111 inertia of N = inertia of M at n in [7, 8, 9, 50]; equal to (1, 0, 0) for n >= 8",
+    "ok": true,
+    "detail": "at n = 7: (0, 1, 0)"
+   },
+   {
+    "check": "C1.2 U6:Ak_1 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:Ak_1 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:Ak_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 10, T bits <= 4, digits C/T/B 15/4/17"
+   },
+   {
+    "check": "C3.1 U6:Ak_1 inertia of N = inertia of M at n in [7, 8, 50]; equal to (28, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:Ak_0 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:Ak_0 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:Ak_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 10, T bits <= 4, digits C/T/B 21/5/24"
+   },
+   {
+    "check": "C3.1 U6:Ak_0 inertia of N = inertia of M at n in [7, 8, 50]; equal to (22, 0, 1) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:Ak_2 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:Ak_2 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:Ak_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 6, T bits <= 2, digits C/T/B 10/3/12"
+   },
+   {
+    "check": "C3.1 U6:Ak_2 inertia of N = inertia of M at n in [7, 8, 50]; equal to (10, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:Ak_11 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:Ak_11 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:Ak_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 2, digits C/T/B 9/3/10"
+   },
+   {
+    "check": "C3.1 U6:Ak_11 inertia of N = inertia of M at n in [7, 8, 50]; equal to (10, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:Ak_3 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:Ak_3 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:Ak_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U6:Ak_3 inertia of N = inertia of M at n in [7, 8, 50]; equal to (1, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:Ak_21 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:Ak_21 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:Ak_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 6/1/7"
+   },
+   {
+    "check": "C3.1 U6:Ak_21 inertia of N = inertia of M at n in [7, 8, 50]; equal to (2, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:Ak_111 Gram matrix of the features positive definite for all n >= 7 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:Ak_111 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:Ak_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U6:Ak_111 inertia of N = inertia of M at n in [7, 8, 50]; equal to (1, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:A0_1 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:A0_1 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:A0_1 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 8, T bits <= 3, digits C/T/B 13/3/15"
+   },
+   {
+    "check": "C3.1 U6:A0_1 inertia of N = inertia of M at n in [7, 8, 50]; equal to (14, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:A0_0 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:A0_0 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:A0_0 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 8, T bits <= 3, digits C/T/B 13/4/15"
+   },
+   {
+    "check": "C3.1 U6:A0_0 inertia of N = inertia of M at n in [7, 8, 50]; equal to (9, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:A0_2 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:A0_2 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:A0_2 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 2, digits C/T/B 9/2/10"
+   },
+   {
+    "check": "C3.1 U6:A0_2 inertia of N = inertia of M at n in [7, 8, 50]; equal to (7, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:A0_11 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:A0_11 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:A0_11 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 3, T bits <= 1, digits C/T/B 9/2/10"
+   },
+   {
+    "check": "C3.1 U6:A0_11 inertia of N = inertia of M at n in [7, 8, 50]; equal to (7, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:A0_3 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:A0_3 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:A0_3 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U6:A0_3 inertia of N = inertia of M at n in [7, 8, 50]; equal to (1, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:A0_21 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:A0_21 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:A0_21 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 6/1/7"
+   },
+   {
+    "check": "C3.1 U6:A0_21 inertia of N = inertia of M at n in [7, 8, 50]; equal to (2, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.2 U6:A0_111 Gram matrix of the features positive definite for all n >= 6 (basis independent)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.1 U6:A0_111 constant e_lambda positive for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C3.2 U6:A0_111 frame matrix N(n): every coefficient matrix positive definite, exact LDL^T and dyadic SDD",
+    "ok": true,
+    "detail": "n^0, degree 1, T bits <= 1, digits C/T/B 1/1/1"
+   },
+   {
+    "check": "C3.1 U6:A0_111 inertia of N = inertia of M at n in [7, 8, 50]; equal to (1, 0, 0) for n >= 7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.1 L6 format: 1008 entries, symmetric, 381 + 1519 ordered orbits, denominator prod_(j<m)(1-jx)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.1 L6 identity 1 + W on every word pattern of length <= 7, exact in n",
+    "ok": true,
+    "detail": "1156 patterns, 0 nonzero"
+   },
+   {
+    "check": "C1.4 L6 controls: wrong sign and three tampered entries are rejected",
+    "ok": true,
+    "detail": "[1, 4, 2, 1]"
+   },
+   {
+    "check": "C1.1 U6 format: 1008 entries, symmetric, 381 + 1519 ordered orbits, denominator prod_(j<m)(1-jx)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "C1.1 U6 identity 1 - W on every word pattern of length <= 7, exact in n",
+    "ok": true,
+    "detail": "1156 patterns, 0 nonzero"
+   },
+   {
+    "check": "C1.4 U6 controls: wrong sign and three tampered entries are rejected",
+    "ok": true,
+    "detail": "[1, 4, 2, 1]"
+   },
+   {
+    "check": "C3.1 L6:K_1 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 8",
+    "ok": true,
+    "detail": "1519 orbits, 0 nonzero, D = {'0': 1, '1': 2, '2': 2, '3': 2, '4': 2, '5': 1, '6': 1}"
+   },
+   {
+    "check": "C3.1 L6:K_0 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 8",
+    "ok": true,
+    "detail": "381 orbits, 0 nonzero, D = {'0': 3, '1': 2, '2': 1, '3': 2, '4': 1, '5': 1}"
+   },
+   {
+    "check": "C3.1 U6:K_1 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 7",
+    "ok": true,
+    "detail": "1519 orbits, 0 nonzero, D = {'0': 5, '1': 2, '2': 2, '3': 2, '4': 2, '5': 1, '6': 1}"
+   },
+   {
+    "check": "C3.1 U6:K_0 equation (*) on all ordered orbits, exact in n; denominator positive for n >= 7",
+    "ok": true,
+    "detail": "381 orbits, 0 nonzero, D = {'0': 6, '1': 2, '2': 1, '3': 2, '4': 1, '5': 1}"
+   }
+  ]
+ },
+ "statement_freeze": {
+  "RechtRe7": "GO",
+  "conditions": [
+   "Positive clause: n >= 11, d >= 1.",
+   "Negative clause: n = 7 for d >= 3, n = 8 for d >= 8, n = 9 for d >= 9, n = 10 for d >= 10. Smaller d is not covered by the audited witnesses.",
+   "Assume n >= 7 in any iff; for n < 7 the sum is empty.",
+   "Write the normalising factor over the reals, as in RechtRe5.",
+   "Complex Hermitian matrices, as in RechtRe5; the witness at n = 7, d = 3 is not real."
+  ],
+  "RechtReL7Core": "GO"
+ },
+ "defects": [
+  {
+   "id": "R2-D1",
+   "severity": "documentation",
+   "text": "'spin-1 octahedron' is ambiguous; give the matrices explicitly."
+  },
+  {
+   "id": "R2-D2",
+   "severity": "estimate",
+   "text": "Channel 14's kernel time per block is too low by a factor of at least 10."
+  }
+ ],
+ "independence_note": "Before writing the verifier I printed the first 60 lines of src/m7_verify_uniform.py to learn the meaning of the certificate format. No code was taken from it.",
+ "script_history": "The first run had 59 failures, all caused by my own script: 32 Gram tests applied to the whole matrix instead of its diagonal blocks; 16 M blocks taken as raw word sums instead of averages; 7 trial witnesses that are not counterexamples; 2 evaluations of the m = 6 upper blocks at n = 6, where the frames do not exist, and the task count that depends on them; 1 wrong choice of octahedron matrices. No claim under audit was dropped. Log: workspace/logs/m7_r2_run1.log.",
+ "attribution": "The one-parameter family and the constants 2/pi^2 and 1/(2 pi^2) are credited to arXiv:2610.04874, section 1.1 (condition D1 of round 1, accepted).",
+ "not_audited": [
+  "literature and priority for the m = 7 thresholds",
+  "the L7 SDP table (floating point)",
+  "any Lean file of the project"
+ ]
+}

@@ -1,0 +1,4 @@
+[PASS]    0.1s A1 L format: 1008 entries, symmetric data consistent, den = prod_(j=1..6)(1-jx) 
+[PASS]    0.1s A1.1 L identity on all word patterns, rational functions of n 1156 patterns, 0 nonzero
+[PASS]    0.2s A1.1 L control: wrong sign and changed entry are detected (1, 5)
+@@{"checks": [{"name": "A1 L format: 1008 entries, symmetric data consistent, den = prod_(j=1..6)(1-jx)", "ok": true, "detail": ""}, {"name": "A1.1 L identity on all word patterns, rational functions of n", "ok": true, "detail": "1156 patterns, 0 nonzero"}, {"name": "A1.1 L control: wrong sign and changed entry are detected", "ok": true, "detail": "(1, 5)"}], "info": {}}

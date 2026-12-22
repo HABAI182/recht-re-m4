@@ -1,0 +1,10 @@
+{
+  "mode": "statement",
+  "passed": true,
+  "errors": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

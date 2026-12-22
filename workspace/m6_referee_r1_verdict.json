@@ -1,0 +1,852 @@
+{
+ "verdict": "PASS",
+ "phase": "m6_referee_r1",
+ "date": "2026-12-21",
+ "scope": "m = 6 uniform certificates (lower n>=8, upper n>=7); exact failures at (6,6), (6,7); rational failures of the second inequality at (7,7), (8,8), (8,9)",
+ "established": [
+  "I + W >= 0 for every integer n >= 8 and I - W >= 0 for every integer n >= 7, in every dimension",
+  "the lower side fails at n = 6 and n = 7 and the upper side fails at n = 6, so the m = 6 inequality holds in every dimension iff n >= 8 (for n >= 6)",
+  "the second inequality fails over Q at (7,7), (8,8), (8,9)"
+ ],
+ "verifier": {
+  "file": "src/m6_referee_r1_verify.py",
+  "exit_code": 0,
+  "checks": 72,
+  "failed": [],
+  "seconds": 16.4,
+  "imports": "standard library and numpy only"
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "severity": "documentation",
+   "blocking": false,
+   "where": "m6_uniform_cert_{L,U}.json",
+   "text": "The files store only the NUMBER of subintervals per block, not the endpoints, so the declared covering cannot be checked. The referee built its own covering (bisection, exact pivots); endpoints are in audit_2."
+  },
+  {
+   "id": "D2",
+   "severity": "documentation",
+   "blocking": false,
+   "where": "U:Ak_0",
+   "text": "The certificate says 6 subintervals, step7_verdict.json says 8. The referee needs 8 in its own basis. The count depends on the basis; positivity is not affected."
+  },
+  {
+   "id": "D3",
+   "severity": "documentation",
+   "blocking": false,
+   "where": "blueprint table 1.1, q = 11/27 at n = 7",
+   "text": "No witness file exists; the value was recomputed from the formula and is correct."
+  }
+ ],
+ "brief_items_not_satisfied_as_written": [
+  {
+   "item": "wv witnesses satisfy sum B_j = c I (unital)",
+   "finding": "False for all three, and sum B_j^2 = c I is false too. The conjecture (arXiv:1202.4184, second inequality) assumes only PSD matrices, so the counterexamples stand. Do not call them unital."
+  },
+  {
+   "item": "E_wo 1 shows a violation > 1",
+   "finding": "The quantity that exceeds 1 is |E_wo|/|E_wr|. At (7,7) the quotient of E_wo alone is 0.97261, with |E_wr| = 0.96454."
+  },
+  {
+   "item": "min_eig >= -1e-12 on full kernels",
+   "finding": "Met by 9 of 10 kernels. K1 of U at n = 9 gives -2.7e-12 in floating point (norm 1.6e5). That eigenvalue is exactly 0: exact kernel vector, rank 819 of 820, exact rational LDL^T of all blocks. After deflation the smallest eigenvalue is 0.0183."
+  }
+ ],
+ "referee_script_corrections": [
+  "Gram check first failed: the referee's scaling left a factor vanishing at 1/n = 0. Factor divided out exactly.",
+  "Kernel check for U n = 9 first failed on the 1e-12 threshold, then on an arbitrary safety factor; replaced by an exact LDL^T at each n plus the bound that the deflated eigenvalue exceeds the rounding bound."
+ ],
+ "not_audited": [
+  "finite certificates m6_cert_*_n*.json",
+  "k = 2 certificates for n = 3..28",
+  "SDP values (floating point)",
+  "novelty and priority",
+  "tuple-by-tuple sums at (8,8) and (8,9): checked by exact recursion over index subsets and by the scalar recursion"
+ ],
+ "audit_1": {
+  "A1.schema.L.A0": {
+   "pass": true,
+   "orbits": 381,
+   "clashes": 0
+  },
+  "A1.schema.L.Ak": {
+   "pass": true,
+   "orbits": 1519,
+   "clashes": 0
+  },
+  "A1.symbolic_identity.L": {
+   "pass": true,
+   "patterns": 1156,
+   "nonzero": 0
+  },
+  "A1.schema.U.A0": {
+   "pass": true,
+   "orbits": 381,
+   "clashes": 0
+  },
+  "A1.schema.U.Ak": {
+   "pass": true,
+   "orbits": 1519,
+   "clashes": 0
+  },
+  "A1.symbolic_identity.U": {
+   "pass": true,
+   "patterns": 1156,
+   "nonzero": 0
+  },
+  "A1.concrete_float.L.n8": {
+   "pass": true,
+   "max_abs_err": 1.0637115364646411e-13,
+   "d": "2,3",
+   "A0_min_eig": [
+    -3.62e-16,
+    0.144,
+    -1.71e-15,
+    0.174
+   ],
+   "wrong_sign_error": 0.30972162179190166
+  },
+  "A1.concrete_exact.L.n8": {
+   "pass": true,
+   "d": 2,
+   "arithmetic": "integers",
+   "X0": "0 and >0"
+  },
+  "A1.concrete_float.L.n9": {
+   "pass": true,
+   "max_abs_err": 2.48597519723074e-13,
+   "d": "2,3",
+   "A0_min_eig": [
+    -9.67e-16,
+    0.295,
+    6.44e-17,
+    0.259
+   ],
+   "wrong_sign_error": 0.12603047566233405
+  },
+  "A1.concrete_float.U.n7": {
+   "pass": true,
+   "max_abs_err": 1.0503598632848223e-13,
+   "d": "2,3",
+   "A0_min_eig": [
+    -5.1e-17,
+    0.293,
+    -6.9e-16,
+    0.222
+   ],
+   "wrong_sign_error": 0.2078628233587263
+  },
+  "A1.concrete_exact.U.n7": {
+   "pass": true,
+   "d": 2,
+   "arithmetic": "integers",
+   "X0": "0 and >0"
+  },
+  "A1.concrete_float.U.n8": {
+   "pass": true,
+   "max_abs_err": 1.277547098316854e-13,
+   "d": "2,3",
+   "A0_min_eig": [
+    -7.19e-16,
+    0.209,
+    -1.69e-15,
+    0.169
+   ],
+   "wrong_sign_error": 0.42575423916586613
+  },
+  "A1.concrete_float.U.n9": {
+   "pass": true,
+   "max_abs_err": 8.600327284443533e-14,
+   "d": "2,3",
+   "A0_min_eig": [
+    -7.4e-16,
+    0.322,
+    -6.78e-17,
+    0.239
+   ],
+   "wrong_sign_error": 0.19293682480704577
+  },
+  "A1.full_kernel.L.n8.A0": {
+   "pass": true,
+   "size": 585,
+   "symmetric": true,
+   "min_eig": 0.04601889528312674,
+   "second": 0.08024698115015294,
+   "max_eig": 113902.50771735221,
+   "spectrum_vs_blocks_rel": 4.631214339348005e-16,
+   "exact_blocks_psd": true,
+   "exact_nullity": 0
+  },
+  "A1.full_kernel.L.n8.Ak": {
+   "pass": true,
+   "size": 585,
+   "symmetric": true,
+   "min_eig": 0.00012952642336859315,
+   "second": 0.0006313593207063416,
+   "max_eig": 134653.046599841,
+   "spectrum_vs_blocks_rel": 2.1613941304442841e-16,
+   "exact_blocks_psd": true,
+   "exact_nullity": 0
+  },
+  "A1.full_kernel.L.n9.A0": {
+   "pass": true,
+   "size": 820,
+   "symmetric": true,
+   "min_eig": 0.046611049011691504,
+   "second": 0.17200966996880798,
+   "max_eig": 156954.19426040706,
+   "spectrum_vs_blocks_rel": 1.1125728978652228e-15,
+   "exact_blocks_psd": true,
+   "exact_nullity": 0
+  },
+  "A1.full_kernel.L.n9.Ak": {
+   "pass": true,
+   "size": 820,
+   "symmetric": true,
+   "min_eig": 0.0047698493687562404,
+   "second": 0.04971404367575705,
+   "max_eig": 182737.99955268714,
+   "spectrum_vs_blocks_rel": 1.4333881007331604e-15,
+   "exact_blocks_psd": true,
+   "exact_nullity": 0
+  },
+  "A1.full_kernel.U.n7.A0": {
+   "pass": true,
+   "size": 400,
+   "symmetric": true,
+   "min_eig": 0.030482020919333785,
+   "second": 0.1933422046435686,
+   "max_eig": 64522.36892934535,
+   "spectrum_vs_blocks_rel": 1.3531972371598876e-15,
+   "exact_blocks_psd": true,
+   "exact_nullity": 0
+  },
+  "A1.full_kernel.U.n7.Ak": {
+   "pass": true,
+   "size": 400,
+   "symmetric": true,
+   "min_eig": 7.182813170017045e-13,
+   "second": 0.007452487411750352,
+   "max_eig": 77850.78142824126,
+   "spectrum_vs_blocks_rel": 1.1215236349384654e-15,
+   "exact_kernel_vector": true,
+   "rank_mod_p": 399,
+   "min_eig_after_deflation": 0.0074524874161170295,
+   "raw_min_eig_ge_minus_1e_12": true,
+   "float_error_bound": 7.162271891398196e-09,
+   "exact_blocks_psd": true,
+   "exact_nullity": 1
+  },
+  "A1.full_kernel.U.n8.A0": {
+   "pass": true,
+   "size": 585,
+   "symmetric": true,
+   "min_eig": 0.04163357740884477,
+   "second": 0.1650541632259215,
+   "max_eig": 96747.54051999343,
+   "spectrum_vs_blocks_rel": 3.008224322841492e-16,
+   "exact_blocks_psd": true,
+   "exact_nullity": 0
+  },
+  "A1.full_kernel.U.n8.Ak": {
+   "pass": true,
+   "size": 585,
+   "symmetric": true,
+   "min_eig": -5.243859846721823e-14,
+   "second": 0.017339920095884934,
+   "max_eig": 114499.85533720498,
+   "spectrum_vs_blocks_rel": 6.354556163198238e-16,
+   "exact_kernel_vector": true,
+   "rank_mod_p": 584,
+   "min_eig_after_deflation": 0.01733992012819769,
+   "raw_min_eig_ge_minus_1e_12": true,
+   "float_error_bound": 1.5405955535620928e-08,
+   "exact_blocks_psd": true,
+   "exact_nullity": 1
+  },
+  "A1.full_kernel.U.n9.A0": {
+   "pass": true,
+   "size": 820,
+   "symmetric": true,
+   "min_eig": 0.04590511856441201,
+   "second": 0.15699264719104994,
+   "max_eig": 138086.7587210295,
+   "spectrum_vs_blocks_rel": 2.107648171794e-15,
+   "exact_blocks_psd": true,
+   "exact_nullity": 0
+  },
+  "A1.full_kernel.U.n9.Ak": {
+   "pass": true,
+   "size": 820,
+   "symmetric": true,
+   "min_eig": -2.743980514364238e-12,
+   "second": 0.018299615281198632,
+   "max_eig": 160879.47019104136,
+   "spectrum_vs_blocks_rel": 3.61809128562811e-15,
+   "exact_kernel_vector": true,
+   "rank_mod_p": 819,
+   "min_eig_after_deflation": 0.018299615215750485,
+   "raw_min_eig_ge_minus_1e_12": false,
+   "float_error_bound": 3.03418680780304e-08,
+   "exact_blocks_psd": true,
+   "exact_nullity": 1
+  }
+ },
+ "audit_2": {
+  "A2.harmonic_test_functions": {
+   "pass": true,
+   "count": 7
+  },
+  "A2.isotypic_complete.A0": {
+   "pass": true,
+   "sizes": [
+    9,
+    14,
+    7,
+    7,
+    1,
+    2,
+    1
+   ],
+   "dim_sum_ok": true,
+   "gram_PD_all_N_ge_6": true
+  },
+  "A2.isotypic_complete.Ak": {
+   "pass": true,
+   "sizes": [
+    23,
+    28,
+    10,
+    10,
+    1,
+    2,
+    1
+   ],
+   "dim_sum_ok": true,
+   "gram_PD_all_N_ge_6": true
+  },
+  "A2.shapes_valid_from_N6": {
+   "pass": true,
+   "dims_N6": [
+    1,
+    5,
+    9,
+    10,
+    5,
+    16,
+    10
+   ],
+   "invalid_at_N5": [
+    "3"
+   ]
+  },
+  "A2.block.L.A0_0": {
+   "pass": true,
+   "size": 9,
+   "deg": 11,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.A0_1": {
+   "pass": true,
+   "size": 14,
+   "deg": 10,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.A0_2": {
+   "pass": true,
+   "size": 7,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.A0_11": {
+   "pass": true,
+   "size": 7,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.A0_3": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.A0_21": {
+   "pass": true,
+   "size": 2,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.A0_111": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.Ak_0": {
+   "pass": true,
+   "size": 23,
+   "deg": 12,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.Ak_1": {
+   "pass": true,
+   "size": 28,
+   "deg": 10,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.Ak_2": {
+   "pass": true,
+   "size": 10,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.Ak_11": {
+   "pass": true,
+   "size": 10,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.Ak_3": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.Ak_21": {
+   "pass": true,
+   "size": 2,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.block.L.Ak_111": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/8"
+   ]
+  },
+  "A2.denominator_positive.L": {
+   "pass": true,
+   "D_at_1_over_n0": "315/4096"
+  },
+  "A2.block.U.A0_0": {
+   "pass": true,
+   "size": 9,
+   "deg": 11,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.A0_1": {
+   "pass": true,
+   "size": 14,
+   "deg": 10,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.A0_2": {
+   "pass": true,
+   "size": 7,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.A0_11": {
+   "pass": true,
+   "size": 7,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.A0_3": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.A0_21": {
+   "pass": true,
+   "size": 2,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.A0_111": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.Ak_0": {
+   "pass": true,
+   "size": 22,
+   "deg": 12,
+   "intervals": 8,
+   "declared_intervals": 6,
+   "endpoints": [
+    "0",
+    "1/56",
+    "1/28",
+    "3/56",
+    "1/14",
+    "5/56",
+    "3/28",
+    "1/8",
+    "1/7"
+   ],
+   "full_size": 23,
+   "nonzero_rows_of_Mv": 0,
+   "v_at_removed_index": true
+  },
+  "A2.block.U.Ak_1": {
+   "pass": true,
+   "size": 28,
+   "deg": 10,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.Ak_2": {
+   "pass": true,
+   "size": 10,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.Ak_11": {
+   "pass": true,
+   "size": 10,
+   "deg": 8,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.Ak_3": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.Ak_21": {
+   "pass": true,
+   "size": 2,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.block.U.Ak_111": {
+   "pass": true,
+   "size": 1,
+   "deg": 6,
+   "intervals": 1,
+   "declared_intervals": 1,
+   "endpoints": [
+    "0",
+    "1/7"
+   ]
+  },
+  "A2.denominator_positive.U": {
+   "pass": true,
+   "D_at_1_over_n0": "720/16807"
+  }
+ },
+ "audit_3": {
+  "A3.m6.n6.bloch_octahedron_2x2_lower": {
+   "pass": true,
+   "psd": true,
+   "sum": "6",
+   "brute_sum": "-768",
+   "W": "-16/15"
+  },
+  "A3.m6.n6.spin1_octahedron_3x3_upper": {
+   "pass": true,
+   "psd": true,
+   "sum": "6",
+   "brute_sum": "64",
+   "W": "81/80"
+  },
+  "A3.m6.n6.desa_q_4_9": {
+   "pass": true,
+   "tuples": 720,
+   "W1": "-736255/531441",
+   "psd": true,
+   "sum_is_nI": true,
+   "step_lemma": "-736255/531441",
+   "closed_form": "-736255/531441",
+   "file": "m6_witness_n6_rational.json"
+  },
+  "A3.m6.n7.desa_q_2_5": {
+   "pass": true,
+   "tuples": 5040,
+   "W1": "-15939/15625",
+   "psd": true,
+   "sum_is_nI": true,
+   "step_lemma": "-15939/15625",
+   "closed_form": "-15939/15625",
+   "file": "m6_witness_n7_rational.json"
+  },
+  "A3.m6.n7.desa_q_11_27": {
+   "pass": true,
+   "tuples": 5040,
+   "W1": "-418817152/387420489",
+   "psd": true,
+   "sum_is_nI": true,
+   "step_lemma": "-418817152/387420489",
+   "closed_form": "-418817152/387420489",
+   "file": "none (value only in the blueprint)"
+  },
+  "A3.wv.7_7": {
+   "pass": true,
+   "psd": true,
+   "E_wo_quotient": "8443509232563857478522988903/8681255332467200000000000000",
+   "E_wo_float": 0.9726138570058882,
+   "norm_E_wr_float": 0.9645408855109844,
+   "ratio": 1.008369755617593,
+   "ratio_minus_1_exact": "70083526838989059609182480/8373425705724868418913806423",
+   "brute_force_matches": true,
+   "sum_B_is_cI": false,
+   "sum_B2_is_cI": false,
+   "E_wo_exceeds_1": false
+  },
+  "A3.wv.8_8": {
+   "pass": true,
+   "psd": true,
+   "E_wo_quotient": "481204757760360943806498662673465750966103/431625630022271840073051237259368896484375",
+   "E_wo_float": 1.114866041980711,
+   "norm_E_wr_float": 1.0269084143651854,
+   "ratio": 1.0856528453609948,
+   "ratio_minus_1_exact": "37964766434815599618915243023626109971200/443239991325545344187583419649839640994903",
+   "brute_force_matches": "subset recursion only",
+   "sum_B_is_cI": false,
+   "sum_B2_is_cI": false,
+   "E_wo_exceeds_1": true
+  },
+  "A3.wv.8_9": {
+   "pass": true,
+   "psd": true,
+   "E_wo_quotient": "1679781977877812251532988441963737/1665289358932712627265184487964672",
+   "E_wo_float": 1.0087027631968946,
+   "norm_E_wr_float": 1.0055028412369988,
+   "ratio": 1.0031824096647592,
+   "ratio_minus_1_exact": "5328795989229198396711540632793/1674453181888583053136276901330944",
+   "brute_force_matches": "subset recursion only",
+   "sum_B_is_cI": false,
+   "sum_B2_is_cI": false,
+   "E_wo_exceeds_1": true
+  },
+  "A3.quoted.desa_exact": {
+   "pass": true,
+   "n6": "-176/125",
+   "n7": "-235/216",
+   "n8": "-288/343"
+  },
+  "A3.quoted.sqrt2_values": {
+   "pass": true,
+   "7_7": 1.0224185527141052,
+   "8_8": 1.1053671684506576,
+   "8_9": 1.0062461525268465
+  },
+  "A3.quoted.equation_count": {
+   "pass": true,
+   "reversal_classes": 636
+  }
+ },
+ "negative_controls": {
+  "NC.tampered_entry_rejected": {
+   "pass": true,
+   "change": "one coefficient by 1/scale",
+   "patterns_hit": 7
+  },
+  "NC.wrong_sign_rejected": {
+   "pass": true
+  },
+  "NC.L_kernel_not_PSD_at_n7": {
+   "pass": true,
+   "indefinite_blocks": [
+    "A0_1",
+    "A0_2",
+    "A0_11",
+    "A0_21",
+    "A0_111",
+    "Ak_0",
+    "Ak_1",
+    "Ak_2",
+    "Ak_11",
+    "Ak_21",
+    "Ak_111"
+   ]
+  },
+  "NC.U_kernel_not_PSD_at_n6": {
+   "pass": true,
+   "indefinite_blocks": [
+    "Ak_0",
+    "Ak_1",
+    "Ak_2"
+   ]
+  }
+ },
+ "audit_4": {
+  "certificate_size": {
+   "size_L": {
+    "kernel_entries": 1008,
+    "zero_entries": 0,
+    "nonzero_coefficients": 7055,
+    "max_degree_in_x": 6,
+    "common_denominator": "2048",
+    "max_bits_after_clearing": 31,
+    "entries_equal_to_(a+b/n)": 1007,
+    "their_nonzero_integers": 2013,
+    "their_max_bits": 22,
+    "distinct_nonzero_entries": 540,
+    "K1_cubic_cubic_equals_K0": true,
+    "positivity_integers_upper_triangle": 11313
+   },
+   "size_U": {
+    "kernel_entries": 1008,
+    "zero_entries": 0,
+    "nonzero_coefficients": 7189,
+    "max_degree_in_x": 10,
+    "common_denominator": "8192",
+    "max_bits_after_clearing": 34,
+    "entries_equal_to_(a+b/n)": 967,
+    "their_nonzero_integers": 1933,
+    "their_max_bits": 25,
+    "distinct_nonzero_entries": 540,
+    "K1_cubic_cubic_equals_K0": true,
+    "positivity_integers_upper_triangle": 34037
+   }
+  },
+  "probes": [
+   "workspace/scratch/r1_lean_size.py",
+   "workspace/scratch/r1_tail.py"
+  ],
+  "integers_for_positivity": {
+   "L": {
+    "as_audited": 11313,
+    "compressed": 7746
+   },
+   "U": {
+    "as_audited": 34037,
+    "compressed": 14157
+   }
+  }
+ }
+}

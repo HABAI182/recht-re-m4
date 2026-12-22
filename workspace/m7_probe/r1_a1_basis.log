@@ -1,0 +1,3 @@
+[PASS]    0.0s A1.3 completeness: sum(multiplicity*dim) = number of words (degree 3 in N, 6 values) {0: [9, 14, 7, 7, 1, 2, 1], 1: [23, 28, 10, 10, 1, 2, 1]}
+[PASS]    0.2s A1.3 block basis independent for every n >= 8 (Gram minors) 
+@@{"checks": [{"name": "A1.3 completeness: sum(multiplicity*dim) = number of words (degree 3 in N, 6 values)", "ok": true, "detail": "{0: [9, 14, 7, 7, 1, 2, 1], 1: [23, 28, 10, 10, 1, 2, 1]}"}, {"name": "A1.3 block basis independent for every n >= 8 (Gram minors)", "ok": true, "detail": ""}], "info": {}}

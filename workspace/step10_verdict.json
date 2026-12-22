@@ -1,0 +1,220 @@
+{
+ "phase": "step10_weakvar77_lean_and_m7",
+ "mission1": {
+  "status": "PASS",
+  "theorem": "AutoMath.WeakVar77.weakVar77_counterexample (d : Nat) (hd : 7 <= d) : not WeakVarHolds 7 7 d",
+  "statement_sha256": "cd869fe15109d505f58f49d85d3112b89ededfb68b9090416987ec3866aa9f24",
+  "statement_hash_matches": true,
+  "solution_sha256": "11a745356bc9bb85f3e49acf270a6adcc20d3ab0eafa96201cea0ed91cb7beba",
+  "audit": {
+   "mode": "full",
+   "passed": true,
+   "errors": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "nonvacuous_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "lint_warnings": [],
+   "articles_checked": [],
+   "article_hygiene_warnings": []
+  },
+  "public_import_check": "The audit script does not see lines starting with public import. By hand: Statement.lean fails without either of its two Mathlib imports; Solution.lean imports only Statement.",
+  "matrices": "real symmetric; a real counterexample. The complex version is not stated in Lean.",
+  "weakVar89": "not included: optional in the prompt, left out so that the statement could be frozen",
+  "method": "permutation equivariance (one value for all injective words), 7-step recursion on span{1,J}, C*-identity for 7I-J; no tuple enumeration"
+ },
+ "mission2": {
+  "sanity": "PASS (m7_sanity.json: De Sa values n=7..12 exact, scalar point value 1 and feasible)",
+  "L7_table": {
+   "7": {
+    "lower": 1.568167745674189,
+    "upper": 1.8059567604510327,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "8": {
+    "lower": 1.3192733398843015,
+    "upper": 1.162839614213136,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "9": {
+    "lower": 1.1605756026999592,
+    "upper": 0.9999995316512341,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "10": {
+    "lower": 1.051233121509587,
+    "upper": 1.0000371792244331,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "11": {
+    "lower": 0.9715975258346811,
+    "upper": 1.000001481033544,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "12": {
+    "lower": 0.9111516634982457,
+    "upper": 1.000026167283939,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "13": {
+    "lower": 0.8637765617695338,
+    "upper": 1.0000273500226622,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "14": {
+    "lower": 0.8256859692263799,
+    "upper": 1.0000282016175372,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "15": {
+    "lower": 0.7944152093724076,
+    "upper": 1.0000163550971086,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "16": {
+    "lower": 0.768303666338552,
+    "upper": 1.0000060442265835,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "18": {
+    "lower": 0.7272009577939788,
+    "upper": 1.0000145840907486,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "20": {
+    "lower": 0.6963385541558502,
+    "upper": 1.000026508176152,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "25": {
+    "lower": 0.644905915732359,
+    "upper": 1.0000005864774926,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "31": {
+    "lower": 0.6084098372287553,
+    "upper": 1.0000006471121134,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "32": {
+    "lower": 0.6038907216992809,
+    "upper": 1.0000324930469333,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   },
+   "100": {
+    "lower": 0.5172336632287794,
+    "upper": 1.0000113737378644,
+    "solver_status": [
+     "AlmostSolved",
+     "AlmostSolved"
+    ]
+   }
+  },
+  "L7_first_n": {
+   "lower_below_1": 11,
+   "upper_equal_1_up_to_solver_error": 9,
+   "note": "solver ends AlmostSolved; upper values for n>=9 are 1 to about 4e-5. The proof is the exact certificates, not this table."
+  },
+  "n0_minus_7": {
+   "value": 11,
+   "holds": "n >= 11, exact uniform certificate",
+   "fails": "n = 7, 8, 9 (De Sa: -337/216, -64/49, -559/512 exact) and n = 10 (new exact rational witness)"
+  },
+  "n0_plus_7": {
+   "value": 9,
+   "holds": "n >= 9, exact uniform certificate",
+   "fails": "n = 7 and n = 8 (exact rational witnesses m7_witness_upper_n7.json, m7_witness_upper_n8.json)"
+  },
+  "norm_inequality_m7": "fails for n = 7, 8, 9, 10 and holds for every n >= 11 (every d)",
+  "witness_7_10": {
+   "file": "workspace/m7_witness_n10_rational.json",
+   "a": "1",
+   "b": "5/4",
+   "c": "25/16",
+   "lam": "15/16",
+   "dim": 10,
+   "ratio": "1383778589539536/1347646586640625",
+   "ratio_float": 1.0268111857048365,
+   "float_optimum": 1.05120606,
+   "L7_bound": 1.051233121509587
+  },
+  "uniform_certificates": {
+   "L": {
+    "file": "workspace/m7_uniform_cert_L.json",
+    "n0": 11,
+    "sha256": "a59ace43c4ac65481a18c769c3c161b576f04a4324eedea2c05a83c5d63c155b"
+   },
+   "U": {
+    "file": "workspace/m7_uniform_cert_U.json",
+    "n0": 9,
+    "sha256": "d5b63789a6005806be3e114a5c135798dc41b013190354d0e234b84fd823e1de"
+   },
+   "checks": "src/m7_verify_uniform.py: 1156 word patterns with zero residual and all 14 blocks PD exactly, for L and U; full unreduced kernels at n=11 (L) and n=9 (U); src/m7_identity_test.py at n=9..12 to 2e-12; tampered entry, wrong side and n0=10 are rejected"
+  },
+  "channel12_seeds": {
+   "U1_fano_ETF_d3": 1.2138888889,
+   "U1_complement_d4": -0.8763888889,
+   "U2_spin1_2design": 1.10336967,
+   "U4_octahedral": 1.0125,
+   "L1_desa_neighbourhood_n10": 1.05120606,
+   "note": "floating point"
+  }
+ },
+ "caveats": [
+  "m = 7 results have not had a hostile referee round; m7_verify_uniform.py is the m = 6 independent verifier adapted to m = 7.",
+  "Not in Lean: everything about m = 7.",
+  "WebSearch was denied again: no priority or novelty claim was checked in this step."
+ ],
+ "frozen_modules_untouched": "git shows no change in AutoMath/RechtRe4 or AutoMath/RechtRe5; AutoMath.lean gained two import lines"
+}

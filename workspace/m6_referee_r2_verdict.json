@@ -1,0 +1,1603 @@
+{
+ "verdict": "PASS",
+ "phase": "m6_referee_r2",
+ "date": "2026-12-21",
+ "scope": "m = 6 uniform certificates; counterexamples at (6,6), (6,7), (7,7), (8,8), (8,9); k = 2 certificates for n = 3..28",
+ "established": [
+  "-I <= W for every integer n >= 8 and W <= I for every integer n >= 7, in every dimension",
+  "among n >= 6, the m = 6 inequality holds in every dimension iff n >= 8",
+  "the second inequality fails over Q at (7,7), (8,8), (8,9), with the exact norm of E_wr on the full space",
+  "the k = 2 second inequality holds in every dimension for each n = 3..28"
+ ],
+ "verifier": {
+  "file": "src/m6_referee_r2_verify.py",
+  "exit_code": 0,
+  "checks": 83,
+  "failed": [],
+  "seconds": 22.0,
+  "imports": "standard library and numpy only",
+  "parts": "optional arguments L U 2 3 run the parts separately"
+ },
+ "defects": [
+  {
+   "id": "R2-D1",
+   "severity": "documentation",
+   "blocking": false,
+   "where": "workspace/wv_k2_cert_n*.json",
+   "text": "The files omit two normalisations: each block carries a factor 1/|C_T| (order of the column group of its shape), and the A_k part is (1/n) sum_k. Read literally, the identity fails (at n = 10, 203 of 279 word patterns are nonzero). With these factors it is exact for all 26 values of n. At n = 4 and n = 6 a least-squares fit gives these weights uniquely. All factors are positive, so the proof is unaffected."
+  },
+  {
+   "id": "R2-D2",
+   "severity": "documentation",
+   "blocking": false,
+   "where": "m6_referee_r1_report.md, section 5, items 3 and 6",
+   "text": "Round 1 says positivity by coefficients in s survives full cancellation of the factors 1 - j/n. In the referee's normalisation it does not for L:Ak_0, L:Ak_11, U:Ak_0 (tail) and U:Ak_11: some coefficient matrices have a small negative eigenvalue, although the blocks are positive definite. Multiplying by n, n^5, n^4 and n repairs this. Lean planning must allow for these multipliers."
+  }
+ ],
+ "points_round_1_could_have_missed": {
+  "largest_eigenvalue_of_E_wr": "At (7,7) it lies on the complement of the all-ones vector (0.964541), not on the all-ones vector (0.936881). Checking only the all-ones vector would understate the norm. The stored norms are the correct full-spectrum values at all three points.",
+  "tuple_by_tuple_sums": "Round 1 did not have them at (8,8) and (8,9). All 40320 and 362880 tuples are now summed exactly and agree with the recursion.",
+  "representation_theory": "Block matrices rebuilt from projectors checked against irreducible characters on every conjugacy class of S_7, S_8, S_9. A second argument using only vectors fixed by S_{N-3} confirms K_0 >= 0 and K_1 >= 0 exactly for n = n_0..13 without Specht modules.",
+  "small_n": "K_1 uses the shape (N-3,3) with N = n - 1, which needs n >= 7; this holds on both ranges."
+ },
+ "not_audited": [
+  "finite certificates m6_cert_*_n*.json",
+  "k = 2 for n >= 29 (open)",
+  "m = 6 at n = 7 in dimensions 2..6 (the witness has d = 7)",
+  "novelty and priority (no literature search in this round)"
+ ],
+ "corrections_to_own_script": [
+  "First run: 9 of 74 checks failed. Four were blocks whose fully cancelled coefficients are not all positive definite (see R2-D2); five were the k = 2 checks read without the missing weights (see R2-D1).",
+  "The exact elimination of the 173 x 173 matrices was replaced by an exact dyadic diagonal-dominance certificate, for speed only."
+ ],
+ "recommendation": {
+  "RechtRe6/Statement.lean": {
+   "freeze": "GO",
+   "conditions": [
+    "Positive clause: n >= 8 and d >= 1.",
+    "Negative clause: n = 6 for d >= 2 and n = 7 for d >= 7. No witness with d < 7 at n = 7 was audited, so do not state d >= 2 there.",
+    "Assume n >= 6 in any iff: for n < 6 the sum is empty and Lean's 0^-1 = 0 makes the inequality true.",
+    "Write the normalising factor over the reals; no natural-number subtraction or division."
+   ]
+  },
+  "WeakVar77/Statement.lean": {
+   "freeze": "GO",
+   "conditions": [
+    "State failure at k = n = 7 for d >= 7 (d = 7 witness, padded with zeros).",
+    "Do not call the matrices unital.",
+    "The proof needs E_wr = alpha I + beta J on the whole space; beta < 0 here, so E_wr <= alpha I with alpha = 8373425705724868418913806423/8681255332467200000000000000."
+   ]
+  }
+ },
+ "summary_numbers": {
+  "coefficient_matrices": {
+   "L": 67,
+   "U": 69
+  },
+  "U_Ak_0_extra_exact_points": 22,
+  "max_random_matrix_error_m6": 1.7823156095747911e-13,
+  "max_random_matrix_error_k2": 3.198406250263072e-14
+ },
+ "check_1": {
+  "C1.projectors_idempotent_with_irreducible_character": {
+   "pass": true,
+   "N": [
+    7,
+    8,
+    9
+   ],
+   "conjugacy_classes": "all",
+   "tabloids_and_dims": {
+    "N7_1": [
+     7,
+     6
+    ],
+    "N7_2": [
+     21,
+     14
+    ],
+    "N7_11": [
+     42,
+     15
+    ],
+    "N7_3": [
+     35,
+     14
+    ],
+    "N7_21": [
+     105,
+     35
+    ],
+    "N7_111": [
+     210,
+     20
+    ],
+    "N8_1": [
+     8,
+     7
+    ],
+    "N8_2": [
+     28,
+     20
+    ],
+    "N8_11": [
+     56,
+     21
+    ],
+    "N8_3": [
+     56,
+     28
+    ],
+    "N8_21": [
+     168,
+     64
+    ],
+    "N8_111": [
+     336,
+     35
+    ],
+    "N9_1": [
+     9,
+     8
+    ],
+    "N9_2": [
+     36,
+     27
+    ],
+    "N9_11": [
+     72,
+     28
+    ],
+    "N9_3": [
+     84,
+     48
+    ],
+    "N9_21": [
+     252,
+     105
+    ],
+    "N9_111": [
+     504,
+     56
+    ]
+   }
+  },
+  "C1.isotypic_completeness": {
+   "pass": true,
+   "multiplicities": {
+    "A0": [
+     9,
+     14,
+     7,
+     7,
+     1,
+     2,
+     1
+    ],
+    "Ak": [
+     23,
+     28,
+     10,
+     10,
+     1,
+     2,
+     1
+    ]
+   },
+   "shapes": [
+    "0",
+    "1",
+    "2",
+    "11",
+    "3",
+    "21",
+    "111"
+   ],
+   "valid_from": "N=6 (K0: n>=6, K1: n>=7)"
+  },
+  "C1.L.schema": {
+   "pass": true,
+   "orbits": [
+    381,
+    1519
+   ],
+   "clashes": 0
+  },
+  "C1.L.symbolic_identity": {
+   "pass": true,
+   "patterns": 1156,
+   "nonzero": 0
+  },
+  "C1.bridge_gram_factorization_exact": {
+   "pass": true,
+   "words": 13,
+   "monomials": 169
+  },
+  "C1.L.block.A0_0": {
+   "pass": true,
+   "size": 9,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 6,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 7,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 10
+  },
+  "C1.L.block.A0_1": {
+   "pass": true,
+   "size": 14,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 5,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 6,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 10
+  },
+  "C1.L.block.A0_2": {
+   "pass": true,
+   "size": 7,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 3,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 4,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 6
+  },
+  "C1.L.block.A0_11": {
+   "pass": true,
+   "size": 7,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 3,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 4,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 10
+  },
+  "C1.L.block.A0_3": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.L.block.A0_21": {
+   "pass": true,
+   "size": 2,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.L.block.A0_111": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.L.block.Ak_0": {
+   "pass": true,
+   "size": 23,
+   "symmetric": true,
+   "cancelled_form_PD": false,
+   "s_equals": "n-8",
+   "degree": 8,
+   "multiplier": "n^1",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 9,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 19
+  },
+  "C1.L.block.Ak_1": {
+   "pass": true,
+   "size": 28,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 7,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 8,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 19
+  },
+  "C1.L.block.Ak_2": {
+   "pass": true,
+   "size": 10,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 7,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-5/n"
+   ],
+   "coefficient_matrices": 8,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 9
+  },
+  "C1.L.block.Ak_11": {
+   "pass": true,
+   "size": 10,
+   "symmetric": true,
+   "cancelled_form_PD": false,
+   "s_equals": "n-8",
+   "degree": 8,
+   "multiplier": "n^5",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 9,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 12
+  },
+  "C1.L.block.Ak_3": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.L.block.Ak_21": {
+   "pass": true,
+   "size": 2,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.L.block.Ak_111": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-8",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.L.cancelled_factors_positive": {
+   "pass": true,
+   "n0": 8
+  },
+  "C1.L.dyadic_bits_max": {
+   "pass": true,
+   "bits": 19
+  },
+  "C1.L.blocks_match_concrete_S_n.n8": {
+   "pass": true,
+   "words": 585
+  },
+  "C1.L.blocks_match_concrete_S_n.n9": {
+   "pass": true,
+   "words": 820
+  },
+  "C1.L.fixed_vector_criterion.n8": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     0
+    ]
+   ]
+  },
+  "C1.L.fixed_vector_criterion.n9": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     0
+    ]
+   ]
+  },
+  "C1.L.fixed_vector_criterion.n10": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     0
+    ]
+   ]
+  },
+  "C1.L.fixed_vector_criterion.n11": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     0
+    ]
+   ]
+  },
+  "C1.L.fixed_vector_criterion.n12": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     0
+    ]
+   ]
+  },
+  "C1.L.fixed_vector_criterion.n13": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     0
+    ]
+   ]
+  },
+  "C1.L.random_complex_matrices.n8": {
+   "pass": true,
+   "d": [
+    2,
+    3,
+    4
+   ],
+   "max_error": 1.7823156095747911e-13,
+   "min_eig_of_any_SOS_term": 0.004056677053679639,
+   "hermitian_defect": 4.096298895402262e-16
+  },
+  "C1.L.random_complex_matrices.n9": {
+   "pass": true,
+   "d": [
+    2,
+    3,
+    4
+   ],
+   "max_error": 8.119432545965842e-14,
+   "min_eig_of_any_SOS_term": 0.0041211186488802525,
+   "hermitian_defect": 6.081436792675818e-17
+  },
+  "C1.L.random_complex_matrices.n10": {
+   "pass": true,
+   "d": [
+    2,
+    3,
+    4
+   ],
+   "max_error": 9.766362273884835e-14,
+   "min_eig_of_any_SOS_term": 0.0014919971323005985,
+   "hermitian_defect": 1.118333387477131e-16
+  },
+  "C1.U.schema": {
+   "pass": true,
+   "orbits": [
+    381,
+    1519
+   ],
+   "clashes": 0
+  },
+  "C1.U.symbolic_identity": {
+   "pass": true,
+   "patterns": 1156,
+   "nonzero": 0
+  },
+  "C1.U.block.A0_0": {
+   "pass": true,
+   "size": 9,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 7,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 8,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 11
+  },
+  "C1.U.block.A0_1": {
+   "pass": true,
+   "size": 14,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 6,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 7,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 10
+  },
+  "C1.U.block.A0_2": {
+   "pass": true,
+   "size": 7,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 3,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 4,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 4
+  },
+  "C1.U.block.A0_11": {
+   "pass": true,
+   "size": 7,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 3,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 4,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 6
+  },
+  "C1.U.block.A0_3": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.U.block.A0_21": {
+   "pass": true,
+   "size": 2,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.U.block.A0_111": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.U.block.Ak_0": {
+   "pass": true,
+   "size": 23,
+   "symmetric": true,
+   "kernel_vector_exact": true,
+   "removed_word": "empty (coefficient 1)",
+   "exact_points_7_to_28_PD": true,
+   "reduced_size": 22,
+   "cancelled_form_PD": false,
+   "s_equals": "n-29",
+   "degree": 12,
+   "multiplier": "n^4",
+   "cancelled": [
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 13,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 20
+  },
+  "C1.U.block.Ak_1": {
+   "pass": true,
+   "size": 28,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 7,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 8,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 16
+  },
+  "C1.U.block.Ak_2": {
+   "pass": true,
+   "size": 10,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 7,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-5/n"
+   ],
+   "coefficient_matrices": 8,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 14
+  },
+  "C1.U.block.Ak_11": {
+   "pass": true,
+   "size": 10,
+   "symmetric": true,
+   "cancelled_form_PD": false,
+   "s_equals": "n-7",
+   "degree": 4,
+   "multiplier": "n^1",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 5,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 10
+  },
+  "C1.U.block.Ak_3": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.U.block.Ak_21": {
+   "pass": true,
+   "size": 2,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.U.block.Ak_111": {
+   "pass": true,
+   "size": 1,
+   "symmetric": true,
+   "cancelled_form_PD": true,
+   "s_equals": "n-7",
+   "degree": 1,
+   "multiplier": "n^0",
+   "cancelled": [
+    "1-1/n",
+    "1-2/n",
+    "1-3/n",
+    "1-4/n",
+    "1-5/n"
+   ],
+   "coefficient_matrices": 2,
+   "all_PD": true,
+   "dyadic_diagonal_dominance": true,
+   "dyadic_bits": 1
+  },
+  "C1.U.cancelled_factors_positive": {
+   "pass": true,
+   "n0": 7
+  },
+  "C1.U.dyadic_bits_max": {
+   "pass": true,
+   "bits": 20
+  },
+  "C1.U.blocks_match_concrete_S_n.n7": {
+   "pass": true,
+   "words": 400
+  },
+  "C1.U.blocks_match_concrete_S_n.n8": {
+   "pass": true,
+   "words": 585
+  },
+  "C1.U.fixed_vector_criterion.n7": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     1
+    ]
+   ]
+  },
+  "C1.U.fixed_vector_criterion.n8": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     1
+    ]
+   ]
+  },
+  "C1.U.fixed_vector_criterion.n9": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     1
+    ]
+   ]
+  },
+  "C1.U.fixed_vector_criterion.n10": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     1
+    ]
+   ]
+  },
+  "C1.U.fixed_vector_criterion.n11": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     1
+    ]
+   ]
+  },
+  "C1.U.fixed_vector_criterion.n12": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     1
+    ]
+   ]
+  },
+  "C1.U.fixed_vector_criterion.n13": {
+   "pass": true,
+   "kernel_size_nullity": [
+    [
+     "A0",
+     99,
+     0
+    ],
+    [
+     "Ak",
+     173,
+     1
+    ]
+   ]
+  },
+  "C1.U.random_complex_matrices.n7": {
+   "pass": true,
+   "d": [
+    2,
+    3,
+    4
+   ],
+   "max_error": 1.3311370982175964e-13,
+   "min_eig_of_any_SOS_term": 0.004011509288483376,
+   "hermitian_defect": 9.00720816387144e-17
+  },
+  "C1.U.random_complex_matrices.n8": {
+   "pass": true,
+   "d": [
+    2,
+    3,
+    4
+   ],
+   "max_error": 5.4298856174508216e-14,
+   "min_eig_of_any_SOS_term": 0.001657118767937784,
+   "hermitian_defect": 1.773155558379513e-16
+  },
+  "C1.U.random_complex_matrices.n9": {
+   "pass": true,
+   "d": [
+    2,
+    3,
+    4
+   ],
+   "max_error": 1.2567592484376192e-13,
+   "min_eig_of_any_SOS_term": 0.0016191590395748556,
+   "hermitian_defect": 5.33573419530099e-16
+  },
+  "C1.U.random_complex_matrices.n10": {
+   "pass": true,
+   "d": [
+    2,
+    3,
+    4
+   ],
+   "max_error": 7.668414887473357e-14,
+   "min_eig_of_any_SOS_term": 0.0033176314892751093,
+   "hermitian_defect": 2.0868838775514292e-16
+  }
+ },
+ "check_2": {
+  "C2.m6.n6.lower.bloch_octahedron_2x2": {
+   "pass": true,
+   "tuples": 720,
+   "W": "-16/15 I"
+  },
+  "C2.m6.n6.upper.spin1_octahedron_3x3": {
+   "pass": true,
+   "tuples": 720,
+   "W": "81/80 I"
+  },
+  "C2.m6.n6.lower.rational": {
+   "pass": true,
+   "q": "4/9",
+   "tuples": 720,
+   "W_on_ones": "-736255/531441"
+  },
+  "C2.m6.n7.lower.rational": {
+   "pass": true,
+   "q": "2/5",
+   "tuples": 5040,
+   "W_on_ones": "-15939/15625"
+  },
+  "C2.second.7_7": {
+   "pass": true,
+   "psd": true,
+   "unital": false,
+   "tuples_brute_force": 5040,
+   "E_wr_is_alpha_I_plus_beta_J": true,
+   "alpha_on_ones_perp": "8373425705724868418913806423/8681255332467200000000000000",
+   "alpha_plus_n_beta_on_ones": "127082848278394204316028827/135644614569800000000000000",
+   "float_perp": 0.9645408855109844,
+   "float_ones": 0.9368808977889787,
+   "lambda_max_attained_on": "ones_perp",
+   "E_wo_quotient": "8443509232563857478522988903/8681255332467200000000000000",
+   "E_wo_quotient_float": 0.9726138570058882,
+   "E_wo_full_spectrum": [
+    0.5748083081660106,
+    0.9726138570058882
+   ],
+   "brute_equals_recursion": true,
+   "ratio": 1.008369755617593,
+   "exact_gap": "125149155069623320730683/15502241665120000000000000"
+  },
+  "C2.second.8_8": {
+   "pass": true,
+   "psd": true,
+   "unital": false,
+   "tuples_brute_force": 40320,
+   "E_wr_is_alpha_I_plus_beta_J": true,
+   "alpha_on_ones_perp": "1276748155100138650897812718403276968321/1258383760997877084761082324371337890625",
+   "alpha_plus_n_beta_on_ones": "538211108983435405543588397509103521/524108188670502742507739410400390625",
+   "float_perp": 1.014593635639178,
+   "float_ones": 1.0269084143651854,
+   "lambda_max_attained_on": "ones",
+   "E_wo_quotient": "481204757760360943806498662673465750966103/431625630022271840073051237259368896484375",
+   "E_wo_quotient_float": 1.114866041980711,
+   "E_wo_full_spectrum": [
+    0.6651029299063741,
+    1.114866041980711
+   ],
+   "brute_equals_recursion": true,
+   "ratio": 1.0856528453609948,
+   "exact_gap": "506196885797541328252203240315014799616/5755008400296957867640683163458251953125"
+  },
+  "C2.second.8_9": {
+   "pass": true,
+   "psd": true,
+   "unital": false,
+   "tuples_brute_force": 362880,
+   "E_wr_is_alpha_I_plus_beta_J": true,
+   "alpha_on_ones_perp": "203849938247972390527124450593/203282392447840896882957090816",
+   "alpha_plus_n_beta_on_ones": "798441496795932318275583697/794071845499378503449051136",
+   "float_perp": 1.0027919083069485,
+   "float_ones": 1.0055028412369988,
+   "lambda_max_attained_on": "ones",
+   "E_wo_quotient": "1679781977877812251532988441963737/1665289358932712627265184487964672",
+   "E_wo_quotient_float": 1.0087027631968946,
+   "E_wo_full_spectrum": [
+    0.7213729066597616,
+    1.0087027631968946
+   ],
+   "brute_equals_recursion": true,
+   "ratio": 1.0031824096647592,
+   "exact_gap": "197362814415896236915242245659/61677383664174541750562388443136"
+  }
+ },
+ "check_3": {
+  "C3.k2.random_complex_3x3.n3": {
+   "pass": true,
+   "max_error": 2.664566621779544e-15,
+   "min_eig_of_any_SOS_term": 0.002529712759227569,
+   "scale": 9
+  },
+  "C3.k2.random_complex_3x3.n4": {
+   "pass": true,
+   "max_error": 3.554932744870013e-15,
+   "min_eig_of_any_SOS_term": 0.010146656813310926,
+   "scale": 16
+  },
+  "C3.k2.random_complex_3x3.n5": {
+   "pass": true,
+   "max_error": 5.353112785289551e-15,
+   "min_eig_of_any_SOS_term": 0.0070168307248869325,
+   "scale": 25
+  },
+  "C3.k2.random_complex_3x3.n6": {
+   "pass": true,
+   "max_error": 3.198406250263072e-14,
+   "min_eig_of_any_SOS_term": 0.01474791783202193,
+   "scale": 36
+  },
+  "C3.k2.files_omit_the_block_weights": {
+   "pass": true,
+   "nonzero_without_weights": [
+    203,
+    204
+   ],
+   "weights": {
+    "S0_0": "1",
+    "S0_1": "1/2",
+    "S0_2": "1/4",
+    "S0_11": "1/6",
+    "S0_3": "1/8",
+    "S0_21": "1/12",
+    "S0_111": "1/24",
+    "Ak_0": "1",
+    "Ak_1": "1/2",
+    "Ak_2": "1/4",
+    "Ak_11": "1/6",
+    "T_0": "1",
+    "T_1": "1/2"
+   }
+  },
+  "C3.k2.certificates_n3_to_28": {
+   "pass": true,
+   "verified": 26,
+   "per_n": {
+    "3": {
+     "pass": true,
+     "word_orbits": 186,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/3"
+     ],
+     "blocks_PD_after_pinning": "7/7",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "4": {
+     "pass": true,
+     "word_orbits": 262,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/4"
+     ],
+     "blocks_PD_after_pinning": "10/10",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "5": {
+     "pass": true,
+     "word_orbits": 278,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/5"
+     ],
+     "blocks_PD_after_pinning": "12/12",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "6": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/6"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "7": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/7"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "8": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/8"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "9": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/9"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "10": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/10"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "11": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/11"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "12": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/12"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "13": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/13"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "14": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/14"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "15": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/15"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "16": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/16"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "17": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/17"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "18": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/18"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "19": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/19"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "20": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/20"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "21": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/21"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "22": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/22"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "23": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/23"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "24": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/24"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "25": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/25"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "26": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/26"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "27": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/27"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    },
+    "28": {
+     "pass": true,
+     "word_orbits": 279,
+     "residuals": 0,
+     "Ak_weight": [
+      "1/28"
+     ],
+     "blocks_PD_after_pinning": "13/13",
+     "pinned": [
+      "Ak_0",
+      "S0_0"
+     ]
+    }
+   }
+  }
+ },
+ "negative_controls": {
+  "NC.L.kernel_not_PSD_at_n7": {
+   "pass": true,
+   "indefinite": [
+    "A0_1",
+    "A0_2",
+    "A0_11",
+    "A0_21",
+    "A0_111",
+    "Ak_0",
+    "Ak_1",
+    "Ak_2",
+    "Ak_11",
+    "Ak_21",
+    "Ak_111"
+   ]
+  },
+  "NC.L.tampered_entry_rejected": {
+   "pass": true
+  },
+  "NC.L.wrong_sign_rejected": {
+   "pass": true
+  },
+  "NC.U.kernel_not_PSD_at_n6": {
+   "pass": true,
+   "indefinite": [
+    "Ak_0",
+    "Ak_1",
+    "Ak_2"
+   ]
+  },
+  "NC.U.tampered_entry_rejected": {
+   "pass": true
+  },
+  "NC.U.wrong_sign_rejected": {
+   "pass": true
+  },
+  "NC.k2.tampered_gram_rejected": {
+   "pass": true
+  }
+ }
+}

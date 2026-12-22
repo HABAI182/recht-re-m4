@@ -1,0 +1,98 @@
+module
+
+public import AutoMath.RechtReL7Core.Features
+public import AutoMath.RechtRe6.UM0S0
+public import AutoMath.RechtRe6.UM0S1
+public import AutoMath.RechtRe6.UM0S2
+public import AutoMath.RechtRe6.UM0S11
+public import AutoMath.RechtRe6.UM0S3
+public import AutoMath.RechtRe6.UM0S21
+public import AutoMath.RechtRe6.UM0S111
+public import AutoMath.RechtRe6.UM1S0
+public import AutoMath.RechtRe6.UM1S1
+public import AutoMath.RechtRe6.UM1S2
+public import AutoMath.RechtRe6.UM1S11
+public import AutoMath.RechtRe6.UM1S3
+public import AutoMath.RechtRe6.UM1S21
+public import AutoMath.RechtRe6.UM1S111
+
+/-!
+# The families, side U
+-/
+
+@[expose] public section
+
+namespace AutoMath.RechtRe6.U
+
+open AutoMath.RechtReL7Core
+
+/-- The family `0_0`. -/
+noncomputable def F0_0 : Fam := ⟨0, feats0_0, [248832, 373248, 216000, 60480, 8208, 432], M0_0⟩
+
+/-- The family `0_1`. -/
+noncomputable def F0_1 : Fam := ⟨1, feats0_1, [62208, 77760, 34560, 6480, 432], M0_1⟩
+
+/-- The family `0_2`. -/
+noncomputable def F0_2 : Fam := ⟨2, feats0_2, [29042496, 49787136, 35747460, 14164038, 3407670,
+  512028, 47088, 2430, 54], M0_2⟩
+
+/-- The family `0_11`. -/
+noncomputable def F0_11 : Fam := ⟨2, feats0_11, [20003760, 35911512, 27054972, 11244474, 2835702,
+  446364, 42984, 2322, 54], M0_11⟩
+
+/-- The family `0_3`. -/
+noncomputable def F0_3 : Fam := ⟨3, feats0_3, [14521248, 26103672, 20049036, 8719158, 2381211,
+  425379, 49866, 3708, 159, 3], M0_3⟩
+
+/-- The family `0_21`. -/
+noncomputable def F0_21 : Fam := ⟨3, feats0_21, [12101040, 20139588, 14681086, 6161162, 1642494,
+  288770, 33514, 2478, 106, 2], M0_21⟩
+
+/-- The family `0_111`. -/
+noncomputable def F0_111 : Fam := ⟨3, feats0_111, [20744640, 33290208, 23577036, 9674616, 2535507,
+  440247, 50658, 3726, 159, 3], M0_111⟩
+
+/-- All families with 0 marked letters. -/
+noncomputable def fams0 : List Fam := [F0_0, F0_1, F0_2, F0_11, F0_3, F0_21, F0_111]
+
+/-- The family `1_0`. -/
+noncomputable def F1_0 : Fam := ⟨0, feats1_0, [31104, 75168, 66960, 28080, 5616, 432], M1_0⟩
+
+/-- The family `1_1`. -/
+noncomputable def F1_1 : Fam := ⟨1, feats1_1, [261491373360, 867902320152, 1233100816416,
+  1010032665264, 538484178960, 199031855400, 52811704512, 10236463776, 1455030864, 150261480,
+  10985760, 539568, 15984, 216], M1_1⟩
+
+/-- The family `1_2`. -/
+noncomputable def F1_2 : Fam := ⟨2, feats1_2, [47088059057802, 158081341122621, 232290413787411,
+  202896604326969, 119417662476567, 50616480452265, 16067021689719, 3910576170501, 739572152319,
+  109268566407, 12590338761, 1120910427, 75668229, 3747411, 128493, 2727, 27], M1_2⟩
+
+/-- The family `1_11`. -/
+noncomputable def F1_11 : Fam := ⟨2, feats1_11, [2092802624791200, 8909359745539680,
+  17164078016967378, 20091904312951233, 16132581712853298, 9487660680994734, 4253924273533578,
+  1492247934861138, 416540649311514, 93503245361526, 16973500918374, 2494678006548, 295939964502,
+  28112411178, 2108821230, 122149566, 5271102, 159570, 3024, 27], M1_11⟩
+
+/-- The family `1_3`. -/
+noncomputable def F1_3 : Fam := ⟨3, feats1_3, [3139203937186800, 13102439290210620,
+  24872247358015932, 28895127373382151, 23209991126887719, 13768891838496228, 6280638071641836,
+  2261365752389856, 653962124247432, 153620473125756, 29507844065700, 4647205317846, 599505666942,
+  63046319340, 5355160068, 361915224, 19012704, 748536, 20784, 363, 3], M1_3⟩
+
+/-- The family `1_21`. -/
+noncomputable def F1_21 : Fam := ⟨3, feats1_21, [3348484199665920, 12469117353041664,
+  21798271475427216, 23814509748927464, 18252659421323012, 10441401256983998, 4628912838154570,
+  1629510514479862, 462875425654642, 107194357369190, 20358048096386, 3177494818862, 407012772530,
+  42567025754, 3600329726, 242546050, 12712534, 499714, 13862, 242, 2], M1_21⟩
+
+/-- The family `1_111`. -/
+noncomputable def F1_111 : Fam := ⟨3, feats1_111, [6278407874373600, 22542473987036640,
+  38207920246870374, 40658630593629783, 30473283015344127, 17103359270418708, 7460515491298044,
+  2590463276527056, 727330900392096, 166794453393204, 31417915128600, 4870331017734, 620352840198,
+  64583319900, 5442623940, 365622504, 19122936, 750588, 20802, 363, 3], M1_111⟩
+
+/-- All families with 1 marked letters. -/
+noncomputable def fams1 : List Fam := [F1_0, F1_1, F1_2, F1_11, F1_3, F1_21, F1_111]
+
+end AutoMath.RechtRe6.U
