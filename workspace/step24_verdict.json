@@ -1,0 +1,60 @@
+{
+ "status": "DONE",
+ "classification": "k = 2 inequality holds for all PSD n-tuples in every dimension iff n <= 38",
+ "mission1": {
+  "verdict": "PASS",
+  "script": "src/s24_k2_pair_referee.py",
+  "exit_code": 0,
+  "excess": {
+   "39": 1.2966e-07,
+   "40": 1.3318e-06,
+   "41": 2.0206e-06,
+   "42": 2.945e-06,
+   "43": 5.0234e-06,
+   "44": 5.8608e-06,
+   "45": 6.6595e-06,
+   "46": 7.1141e-06,
+   "47": 5.7582e-06,
+   "48": 5.8661e-06,
+   "49": 4.5027e-06
+  },
+  "dense_check_n": [
+   5,
+   6,
+   7
+  ],
+  "dense_mismatches": 0,
+  "negative_controls_rejected": true
+ },
+ "mission2": {
+  "n": 38,
+  "verdict": "HOLDS",
+  "certificate": "workspace/s24_k2_cert_n38.json",
+  "verifier": "src/s24_k2_verify38.py",
+  "exit_code": 0,
+  "relaxation": "Level 4 + P <= c n (sharp Lemma K)",
+  "word_patterns_checked": 5296,
+  "depends_on": "Lemma K (hand proof, refereed in step 17)",
+  "level3_with_both_cuts": "infeasible at n = 38, margin -4.8e-3 (numerical)"
+ },
+ "mission3": {
+  "uniform_family": "PROVED for 39 <= n <= 9834496, d >= 1+n(n-1)",
+  "script": "src/s24_k2_uniform_pairs.py",
+  "exit_code": 0,
+  "valid_for_all_n": false,
+  "fails_from_about_n": 100000000.0,
+  "n_ge_52": "Lean theorem AutoMath.WeakVarK2.target_proof",
+  "lean_WeakVarK2Sharp": "NOT STARTED"
+ },
+ "older_certificates_reverified_today": {
+  "n": [
+   3,
+   37
+  ],
+  "count": 35,
+  "failed": 0
+ },
+ "refereed_in_a_separate_session": false,
+ "frozen_lean_modules_touched": false,
+ "committed": false
+}

@@ -135,3 +135,10 @@
 - In Albar-Junge-Zhao (arXiv:1803.02435) `d` is the number of factors, not the matrix dimension.
 - Remark rem:L8 needs m <= 2r+1, so it does not apply to m = 8 at order 3. The paper now argues directly.
 - `audit_lean.py --mod-name RechtRe7` does not read `RechtRe_unified_zh.md`; its empty warning list is vacuous. Call `check_article_hygiene(dir, "RechtRe_unified")` as well.
+
+## Step 24: k = 2 classified (holds iff n <= 38)
+- RESOLVED: n = 38 holds (`s24_k2_cert_n38.json`, checked by `src/s24_k2_verify38.py`); n = 39..49 audited (`src/s24_k2_pair_referee.py`); one formula for 39 <= n <= 9834496 (`src/s24_k2_uniform_pairs.py`). Do not search k = 2 at any n again.
+- Level 3 with both Lemma K cuts is infeasible at n = 38 (margin -4.8e-3, solver status Solved). Level 4 with P <= cn is feasible.
+- `cert_lib.center` gives NumericalError at Level 4. Solve the dual margin problem instead (min tgt.m with M_b(m) >= 0 and trace 1; `s24_k2_l4.py`). Do not repair 2788 equations p-adically: store kernel values K(u,v) and fix word by word, longest words first (`s24_k2_round38.py`, seconds).
+- Second-order search: finite differences give a false negative value of about -2e-3 along the gauge direction. Use truncated polynomials. With T22 < n^2 the condition T12 = 0 already fixes the gauge; do not also set g2 = 0.
+- The uniform formula fails from about n = 10^8 (T22 overtakes T11). Its polynomials have degree 800, so for Lean use the rational witnesses for n = 39..51 and `WeakVarK2` for n >= 52.

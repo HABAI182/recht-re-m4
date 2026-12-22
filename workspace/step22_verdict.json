@@ -1,0 +1,10 @@
+{
+ "status": "DONE",
+ "paper_checks": {"command": "python src/check_unified_paper.py", "exit_code": 0, "checks": 173, "failed": [], "latex_compiled": false, "latex_note": "no TeX installation on this machine"},
+ "article_hygiene_warnings": [],
+ "frozen_lean_modules_untouched": true,
+ "bib_added": ["ZhongLean", "L4H2026"],
+ "bib_updated": ["ErikssonDeg67", "ErikssonBool", "ErikssonAIRR"],
+ "bib_already_present": ["AJZ2018", "Zhong2026 (journal reference)"],
+ "files_edited": ["paper/recht-re.bib", "paper/recht_re_unified.tex", "articles/RechtRe_unified_zh.md", "README.md"]
+}

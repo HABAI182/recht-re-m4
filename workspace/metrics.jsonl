@@ -27,3 +27,5 @@
 {"phase": "step20_m8_referee_r2", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 622.8, "num_turns": 16, "total_cost_usd": 2.5878902, "rc": 0, "ts": "2026-12-22T03:15:50"}
 {"phase": "step21_unified_paper", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 1911.0, "num_turns": 85, "total_cost_usd": 9.1348348, "rc": 0, "ts": "2026-12-22T03:48:22"}
 {"phase": "step22_final_priority_polish", "model": "claude-opus-5-6", "effort": "medium", "status": "OK", "elapsed_sec": 194.2, "num_turns": 27, "total_cost_usd": 2.2405500000000003, "rc": 0, "ts": "2026-12-22T04:09:05"}
+{"phase": "step23_w55_and_k2_window", "model": "claude-opus-5-6", "effort": "high", "status": "RATE_LIMIT", "sleep_sec": 6496, "wake_at": "2026-12-22 06:31:29", "wake_beijing": "2026-12-22 22:31:29 UTC+8", "reason": "parsed exact reset clock (2026-12-22 06:30 + 90s)", "ts": "2026-12-22T04:43:13"}
+{"phase": "step24_k2_classification", "model": "claude-opus-5-6", "effort": "high", "status": "OK", "elapsed_sec": 1743.1, "num_turns": 43, "total_cost_usd": 5.9198080000000015, "rc": 0, "ts": "2026-12-22T07:02:02"}
