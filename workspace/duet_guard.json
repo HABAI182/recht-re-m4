@@ -9,17 +9,18 @@
   "mandatory_prompt_guard": "CRITICAL CONSTRAINTS: (1) Do NOT launch, invoke, or connect to any Claude Code session or local CLI/terminal tool. Work strictly inside Claude Duet's cloud/browser environment. (2) Do NOT create an Artifact or separate document link — print your COMPLETE, unabridged Markdown analysis directly inline in the chat message.",
   "browser_subagent_id": "d0df5f9d-5dcd-4dab-a546-154f87a759b4",
   "latest_usage_check": {
-    "checked_utc": "2026-12-22T09:13:00Z",
-    "duet_24h_usd": 64.03,
+    "checked_utc": "2026-12-22T12:04:00Z",
+    "duet_24h_usd": 71.43,
     "duet_24h_limit_usd": 75.0,
-    "duet_24h_resets": "Tue 6:55 PM PST",
-    "duet_weekly_usd": 64.03,
+    "duet_24h_resets": "Tue 6:55 PM PST (Wed 10:55 AM Beijing)",
+    "duet_weekly_usd": 71.43,
     "duet_weekly_limit_usd": 500.0,
     "duet_weekly_resets": "Sat 10:00 AM PST",
-    "pro_5h_pct": 100,
-    "pro_5h_resets": "Tue 1:30 AM PST (17:30 Beijing)",
-    "pro_weekly_pct": 39,
-    "verified_independent_promo_pool": true
+    "pro_5h_pct": 81,
+    "pro_5h_resets": "Tue 6:30 AM PST (22:30 Beijing)",
+    "pro_weekly_pct": 46,
+    "verified_independent_promo_pool": true,
+    "daily_cap_reached_pause_new_dispatches": true
   },
   "tasks": [
     {
@@ -143,6 +144,13 @@
       "url": "https://claude.ai/duet/chan_01H62EMJ3cwnFY9AmspNgQcN",
       "status": "COMPLETED",
       "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_m8_and_audit_report.md"
+    },
+    {
+      "task_id": "duet-wave11-ch18",
+      "channel": "final-priority-check-m8-and-k2",
+      "url": "https://claude.ai/duet/chan_01X2PADLugqEjtS94ZcawY5S",
+      "status": "COMPLETED",
+      "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_final_priority_check_report.md"
     }
   ]
 }

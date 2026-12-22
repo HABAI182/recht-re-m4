@@ -37,7 +37,22 @@ The paper also proves that the upper bound fails for `m ≥ 7` and `m ≤ n < 3/
 
 ### Attribution
 
-The two-sided thresholds for `m = 4, 5, 6, 7` were also announced by other authors in 2026, and the equivariant family with constant `2/π²` is due to Zhong ([arXiv:2610.04874](https://arxiv.org/abs/2610.04874)). Section 1.6 of the paper lists prior and concurrent work statement by statement, and says what is new to our knowledge as of December 22, 2026. The search behind it was by keyword and not exhaustive.
+The two-sided thresholds for `m = 4, 5, 6, 7` were announced earlier by other authors in 2026, and we do not claim priority for them. AIRR entries below are working papers that the archive marks as not yet screened and not peer reviewed.
+
+- **Zhong**, *Frontiers in Applied Mathematics* 2 (2026), 25–48, [doi:10.3934/fam.2026008](https://doi.org/10.3934/fam.2026008) ([arXiv:2610.04874](https://arxiv.org/abs/2610.04874)): validity for `n ≥ 2⌈m/2⌉²`, and the equivariant family with constant `2/π²`. Formalized in Lean for real matrices in [`lowrank/noncommutative-amgm-lean`](https://github.com/lowrank/noncommutative-amgm-lean) (November 17, 2026).
+- **Eriksson**, [ARR-2026-361KBXV4HJ99VSD5](https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/) (dated December 8, deposited December 9, 2026; [repository](https://github.com/lluiseriksson/recht-re-degree-6-7-upper-refutation)): two-sided thresholds 8 for `m = 6` and 11 for `m = 7`, lower-bound failure for `m = 8`, `n ≤ 13`, upper bound for `m = 6`, `n ≥ 7` and `m = 7`, `n ≥ 9`, and failure of the lower bound for `m ≥ 5`, `m ≤ n < 1/(1 - cos(π/m))`. It uses 65 certificates, one for each `n` and sign, checked in Python, and Zhong's theorem for larger `n`. The certificates here are uniform in `n` and do not use Zhong's theorem.
+- **Eriksson**, [ARR-2026-00KMYD0W1K9MWAVD](https://airr.science/papers/ARR-2026-00KMYD0W1K9MWAVD/) (December 8, 2026): validity for `n ≥ csc²(π/(2m))`.
+- **Albar, Junge and Zhao**, [arXiv:1803.02435](https://arxiv.org/abs/1803.02435): the operator-order version of the symmetrized inequality fails for `k = 3`, and a related inequality that compares with the power of the mean.
+- **Lean4Human**, [formal statement](https://github.com/lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean) of the symmetrized inequality, posted as an open question (December 11, 2026).
+
+New to our knowledge as of December 22, 2026:
+
+- `m = 8`: the thresholds 14 (two-sided) and 11 (upper bound), with upper-bound failures at `n = 9, 10`. This answers the question in the first Eriksson paper whether the threshold is 14.
+- `m = 7`: failure of the upper bound at `n = 8`, stated as open in that paper, so the upper threshold is 9.
+- Failure of the upper bound for `m ≥ 7`, `m ≤ n < 3/(1 - cos(2π/m))`, three times the earlier bound. This answers Open Problem 4 of that paper in the negative.
+- Symmetrized inequality: the failures at `(k, n) = (7, 7), (8, 8), (8, 9)`, and for `k = 2` the failure for `n ≥ 50`, the certificates for `3 ≤ n ≤ 37`, the order `n^(-3/2)` and the sharp constant `(√n + 1)/2`.
+
+Section 1.6 of the paper lists prior and concurrent work statement by statement. The search behind it was by keyword and not exhaustive.
 
 ## Read more
 

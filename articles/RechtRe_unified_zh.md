@@ -130,23 +130,25 @@ $$
 
 ## 五、与已有工作的关系
 
-以下按 2026 年 12 月 22 日的公开资料整理。检索以关键词方式进行,覆盖 arXiv、Zenodo、GitHub 和 AIRR.SCIENCE,不是穷尽的文献调查。除特别说明外,我们没有审核下列软件仓库与存档记录。
+以下按 2026 年 12 月 22 日的公开资料整理。检索以关键词方式进行,覆盖 arXiv、Zenodo、GitHub 和 AIRR.SCIENCE,不是穷尽的文献调查。除特别说明外,我们没有审核下列软件仓库与存档记录。其中 AIRR 条目是该存档标明“尚未筛选、未经同行评审”的工作论文,这里只转述其中的主张。
 
 - **$m\le3$**:Recht 与 Ré;Israel、Krahmer 与 Ward(2016,[arXiv:1411.0333](https://arxiv.org/abs/1411.0333),三个矩阵的一个相关不等式);Zhang(2018,[doi:10.13001/1081-3810.3555](https://doi.org/10.13001/1081-3810.3555));Lai 与 Lim(2020,[arXiv:2006.01510](https://arxiv.org/abs/2006.01510))。
 - **反例的起点**:Lai 与 Lim 证明 (1) 在 $m=n=5$ 处失败。De Sa(NeurIPS 2020)给出两个不等式的结构化反例,其中 (2) 的反例在 $k=n=10$。
-- **一般的成立范围**:Zhong([arXiv:2610.04874](https://arxiv.org/abs/2610.04874))的定理 1.1 在 $n\ge4m^2$ 时给出下界,定理 1.2 在 $n\ge2\lceil m/2\rceil^2$ 时给出 (1),定理 3.5 给出更细的条件。Eriksson 宣布了更大的范围 $n\ge\csc^2(\pi/(2m))$([记录](https://airr.science/papers/ARR-2026-00KMYD0W1K9MWAVD/))。
+- **一般的成立范围**:Zhong(*Frontiers in Applied Mathematics* 2 (2026), 25–48, [doi:10.3934/fam.2026008](https://doi.org/10.3934/fam.2026008),[arXiv:2610.04874](https://arxiv.org/abs/2610.04874))的定理 1.1 在 $n\ge4m^2$ 时给出下界,定理 1.2 在 $n\ge2\lceil m/2\rceil^2$ 时给出 (1),定理 3.5 给出更细的条件。这些结果已由 Zhong 的[仓库](https://github.com/lowrank/noncommutative-amgm-lean)(2026 年 11 月 17 日)在 Lean 中对实矩阵、以算子序的形式给出形式化。Eriksson 的工作论文 [ARR-2026-00KMYD0W1K9MWAVD](https://airr.science/papers/ARR-2026-00KMYD0W1K9MWAVD/)(2026 年 12 月 8 日)宣布了更大的范围 $n\ge\csc^2(\pi/(2m))$,对 $m=8$ 即 $n\ge27$。
 - **$m=4,5$ 的完整范围**:一份匿名存档([doi:10.5281/zenodo.21709239](https://doi.org/10.5281/zenodo.21709239),2026 年 7 月)与 Eriksson([记录](https://airr.science/papers/ARR-2026-5YG0TT1H3V9EP97Z/))都已宣布;$m=4$ 另有 [de Vries 的仓库](https://github.com/Horizonfocus/recht-re-m4)。Jones 的[仓库](https://github.com/JD-Jones-ASES/rr-exact)给出并形式化了 $m=n=5$ 的二阶反例。
-- **$m=6,7$ 的双侧阈值 8 与 11**,以及 $n_0^-(m)$ 的一般下界:Eriksson 已宣布([记录](https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/))。用单位矩阵填充得到 $n=m\ge6$ 时上界失败、$(7,7)$ 处的值 $\frac{437}{360}$,以及 $m\ge20$、$n<\frac12\csc^2(\pi/m)$ 时上界失败,也都属于 Eriksson。
+- **$m=6,7$ 的双侧阈值与一般下界**:Eriksson 的工作论文 [ARR-2026-361KBXV4HJ99VSD5](https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/)(署期 2026 年 12 月 8 日,12 月 9 日存档,[仓库](https://github.com/lluiseriksson/recht-re-degree-6-7-upper-refutation))先于本文宣布了 $n_0^-(6)=8$、$n_0^-(7)=11$(在 $(7,10)$ 处给出值 $-\frac{1859375}{1769472}$)、$n_0^-(8)\ge14$,上界在 $m=6,n\ge7$ 与 $m=7,n\ge9$ 时成立,以及对所有 $m\ge5$ 的 $n_0^-(m)\ge\bigl\lceil\frac1{1-\cos(\pi/m)}\bigr\rceil$。两者方法不同:该文用 65 份逐个 $n$ 的证书,由 Python 程序检查,更大的 $n$ 引用 Zhong 的定理;本文的证书对 $n$ 一致,不使用 Zhong 的定理。
+- **上界的失败**:用单位矩阵填充得到 $n=m\ge6$ 时上界失败,以及 $(7,7)$ 处的值 $\frac{437}{360}$,属于 Eriksson 的[另一仓库](https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier)。$m\ge20$、$n<\frac12\csc^2(\pi/m)$ 时上界失败属于上一条的工作论文。
 - **相关但不同的命题**:Liu([arXiv:2611.07649](https://arxiv.org/abs/2611.07649))研究先取范数再取平均的不等式。Zhao([arXiv:2612.13728](https://arxiv.org/abs/2612.13728))否定了 Zhang 为 $m=4$ 提出的一个充分条件,这不影响 $m=4$ 时 (1) 的成立。
-- **算子序形式**:Albar、Junge 与 Zhao([arXiv:1803.02435](https://arxiv.org/abs/1803.02435))证明 (2) 的算子序加强在 $k=3$、$n\ge3$ 时不成立。
+- **算子序形式**:Albar、Junge 与 Zhao([arXiv:1803.02435](https://arxiv.org/abs/1803.02435))证明 (2) 的算子序加强在 $k=3$、$n\ge3$ 时不成立,并研究了另一个相关的不等式,其右边是均值的幂 $\|\frac1n\sum A_i^*A_i\|^k$。
+- **(2) 的形式化陈述**:Lean4Human 的[仓库](https://github.com/lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean)(2026 年 12 月 11 日)把 (2) 作为未决问题发布了 Lean 陈述,没有附证明或否证。De Sa 在 $k=n=10$ 的反例已经说明该陈述不成立。
 
-因此,本文对 $m\le7$ 的双侧阈值不主张首创。这里给出的是另一套对 $n$ 一致的证明,以及对 Mathlib 算子范数的 Lean 4 形式化。据我们所知,截至 2026 年 12 月 22 日,下列结论没有见于其他公开资料:
+因此,本文对 $m\le7$ 的双侧阈值不主张首创。这里给出的是另一套对 $n$ 一致的证明,以及对复矩阵和 Mathlib 算子范数的 Lean 4 形式化。据我们所知,截至 2026 年 12 月 22 日,下列结论没有见于其他公开资料:
 
-- $(m,n)=(7,8)$ 处上界失败,从而 $n_0^+(7)=9$;
-- $m=8$ 的阈值 $n_0(8)=14$ 与 $n_0^+(8)=11$;
-- 第三节关于一般 $m$ 上界的定理;
+- $(m,n)=(7,8)$ 处上界失败,从而 $n_0^+(7)=9$(上述工作论文把这一点列为未解决;已在 Lean 4 中形式化);
+- $m=8$ 的阈值 $n_0(8)=n_0^-(8)=14$ 与 $n_0^+(8)=11$,包括上界在 $(8,9)$、$(8,10)$ 处失败,以及对 $n\ge14$(下界)和 $n\ge11$(上界)一致的证书。这对该工作论文提出的问题“$n_0(8)$ 是否等于 14”给出肯定回答;
+- 第三节关于一般 $m$ 上界的定理。它把该工作论文中的界 $\frac12\csc^2(\pi/m)$ 提高到 3 倍,从 $m=8$ 起优于此前的界,并对其中的第 4 个未解决问题给出否定回答;
 - (2) 在 $(7,7),(8,8),(8,9)$ 处的反例;
-- (2) 在 $k=2$ 时的上述结论。
+- (2) 在 $k=2$ 时的上述结论:$n\ge50$ 时不成立,$3\le n\le37$ 时的证书,阶 $n^{-3/2}$,以及最优常数 $\frac{\sqrt n+1}2$。
 
 ## 六、尚未解决的问题
 

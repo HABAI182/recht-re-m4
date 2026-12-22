@@ -234,7 +234,10 @@ Let $m\ge7$ and $m\le n<\dfrac3{1-\cos(2\pi/m)}$. Then the upper bound in
 
 Since $\frac3{1-\cos(2\pi/m)}=\frac32\csc^2(\pi/m)$, this is three times the bound
 $\frac12\csc^2(\pi/m)$ of \cite{ErikssonDeg67}, which corresponds to $\ell=2$ in
-\eqref{eq:criterion} and is nontrivial for $m\ge20$.
+\eqref{eq:criterion} and is nontrivial for $m\ge20$. Open Problem~4 of \cite{ErikssonDeg67} asks
+whether the upper bound holds for all $n\ge\big(\frac1{2\pi^2}+o(1)\big)m^2$. By \eqref{eq:nup} it
+does not. For every $m\ge8$ the bound \eqref{eq:nup} is larger than the earlier lower bounds for
+$\nup(m)$ in Table~\ref{tab:credit}.
 
 \subsection{Results on the symmetrized inequality}
 
@@ -311,7 +314,9 @@ Table~\ref{tab:credit} records what overlaps and what is new to our knowledge as
 December~22, 2026. On that day we searched arXiv, Zenodo, GitHub and the AIRR.SCIENCE
 archive by keyword and read the sources cited here. This was not an exhaustive literature
 search. Except where stated, we have not audited the software records and repositories in
-the table, and several of them describe themselves as unrefereed.
+the table, and several of them describe themselves as unrefereed. The entries
+\cite{ErikssonAIRR,ErikssonDeg67,ErikssonBool} are working papers that the AIRR archive marks as
+not yet screened and not peer reviewed, and we cite their statements as claims.
 
 \begin{table}[ht]
 \centering\footnotesize
@@ -327,7 +332,7 @@ $m\le3$ & Recht--R\'e \cite{RechtRe2012}, Israel--Krahmer--Ward \cite{IKW2016} (
 the sums), Zhang \cite{Zhang2018}, Lai--Lim \cite{LaiLim2020} & background\\
 \addlinespace
 $m=4$ & Zhong: $n\ge7$ by \cite[Thm.~3.5]{Zhong2026}, $n\ge8$ by
-\cite[Thm.~1.2]{Zhong2026}. All $n\ge4$: anonymous \cite{AnonLow2026} (July 2026), de Vries
+\cite[Thm.~1.2]{Zhong2026}, both formalized in \cite{ZhongLean}. All $n\ge4$: anonymous \cite{AnonLow2026} (July 2026), de Vries
 \cite{deVries2026}, Eriksson \cite{ErikssonM45,ErikssonAIRR} &
 another proof, uniform in $n$; formalization for Mathlib's operator norm\\
 \addlinespace
@@ -337,20 +342,22 @@ for $n\ge5$: \cite{AnonLow2026,ErikssonM45,ErikssonAIRR} &
 another proof; a further $2\times2$ witness; formalization of the full range $n\ge6$\\
 \addlinespace
 $m=6$ & Validity when $7\mid n$ (upper) or $8\mid n$ (lower): \cite{AnonLow2026}. Two-sided
-threshold $8$ and upper validity for $n\ge7$: Eriksson \cite{ErikssonDeg67}. Upper failure at
+threshold $\nlow(6)=8$ and upper validity for $n\ge7$: Eriksson \cite{ErikssonDeg67}. Upper failure at
 $n=6$ with value $\frac{81}{80}$: Eriksson \cite{ErikssonM6} &
 certificates uniform in $n$ that do not use \cite{Zhong2026}; formalization as above\\
 \addlinespace
-$m=7$ & Two-sided threshold $11$ and upper validity for $n\ge9$: Eriksson
-\cite{ErikssonDeg67}. Upper failure at $n=7$ with value $\frac{437}{360}$: Eriksson
-\cite{ErikssonM6}, where $n=8$ is stated as open &
+$m=7$ & Two-sided threshold $\nlow(7)=11$, with the value $-\frac{1859375}{1769472}$ at $n=10$, and
+upper validity for $n\ge9$: Eriksson \cite{ErikssonDeg67}. Upper failure at $n=7$ with value
+$\frac{437}{360}$: Eriksson \cite{ErikssonM6}. The upper bound at $n=8$ is stated as open in
+\cite{ErikssonDeg67,ErikssonM6} &
 upper failure at $n=8$, new to our knowledge, so that $\nup(7)=9$; uniform certificates;
 formalization\\
 \addlinespace
 $m=8$ & Validity for $n\ge32$ \cite{Zhong2026} and $n\ge27$ \cite{ErikssonBool}. Lower failure
-for $n\le13$ follows from \cite{ErikssonDeg67}; upper failure at $n=8$: \cite{ErikssonM6} &
-validity for all $n\ge14$ (lower) and $n\ge11$ (upper), and upper failure at $n=9,10$, new to
-our knowledge\\
+for $n\le13$, that is $\nlow(8)\ge14$: Eriksson \cite{ErikssonDeg67}, who asks whether $n_0(8)=14$.
+Upper failure at $n=8$: \cite{ErikssonM6} &
+$n_0(8)=\nlow(8)=14$ and $\nup(8)=11$: validity for all $n\ge14$ (lower) and $n\ge11$ (upper), and
+upper failure at $n=9,10$, new to our knowledge\\
 \addlinespace
 upper bound at $n=m\ge6$ & Eriksson \cite{ErikssonM6}: identity padding, and further diagonal
 witnesses for $m\le20$ & proof included for completeness\\
@@ -361,20 +368,27 @@ another proof; larger failures at $m=9,10$\\
 \addlinespace
 large $m$, upper & Eriksson \cite{ErikssonDeg67}: failure for $m\ge20$ and
 $n<\frac12\csc^2(\pi/m)$; off-diagonal examples for $13\le m\le20$ in \cite{ErikssonM6} &
-failure for $m\ge7$ and $n<\frac32\csc^2(\pi/m)$, new to our knowledge\\
+failure for $m\ge7$ and $n<\frac32\csc^2(\pi/m)$, new to our knowledge; negative answer to Open
+Problem~4 of \cite{ErikssonDeg67}\\
 \addlinespace
 symmetrized & Recht--R\'e: $k=n=2$. De Sa \cite{DeSa2020}: failure at $(10,10)$.
 Albar--Junge--Zhao \cite{AJZ2018}: failure of the version in the operator order for $k=3$,
-$n\ge3$, and validity with constants close to $1$ under $\sum_iA_i^*A_i=nI$ &
+$n\ge3$, and a related inequality that compares with the power $\norm{\frac1n\sum_iA_i^*A_i}^k$ of
+the mean. Lean4Human \cite{L4H2026}: formal statement of \eqref{eq:RR2}, posted as an open question
+without a proof or disproof &
 failures at $(7,7)$, $(8,8)$, $(8,9)$; for $k=2$, validity for $3\le n\le37$, failure for
-$n\ge50$, and the rate, new to our knowledge\\
+$n\ge50$, the order $n^{-3/2}$ and the sharp constant $\kappa_n$ of Lemma~\ref{lem:K}, new to our
+knowledge\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The certificates in \cite{ErikssonDeg67} treat each $n$ below Zhong's range separately and use
-\cite[Thm.~1.2]{Zhong2026} beyond it. Ours are single families of identities in $n$, so
-\cite{Zhong2026} is not used. Our certificates were computed independently of those files.
+Priority for the values $\nlow(6)=8$ and $\nlow(7)=11$, for the lower bound $\nlow(8)\ge14$, and
+for \eqref{eq:nlow} belongs to \cite{ErikssonDeg67}. The methods differ. The $65$ certificates in
+\cite{ErikssonDeg67} treat each $n$ below Zhong's range separately, are checked by a Python program,
+and are combined with Zhong's theorem \cite[Thm.~1.2]{Zhong2026} for larger $n$. Ours are single
+families of identities in $n$, so \cite{Zhong2026} is not used. Our certificates were computed
+independently of those files.
 
 Two further papers concern related but different statements. Liu \cite{Liu2026} studies the
 \emph{expected-norm} inequality, in which the norm is taken before averaging. The
@@ -385,9 +399,13 @@ Theorem~\ref{thm:m4} without affecting its truth.
 
 The Lean code in \cite{ErikssonM45,ErikssonM6} is described there as core Lean without Mathlib,
 and it checks integer and polynomial identities that occur in the certificates and examples.
-Jones \cite{Jones2026} formalizes the failure at $m=n=5$ with Mathlib's matrices and Euclidean
-operator norm. Our formal statements use the same definitions from Mathlib and cover both the
-positive results and the failures; see Section~\ref{sec:lean}.
+The same holds for the Lean code in \cite{ErikssonDeg67}, which covers the counterexamples there
+but not the $65$ certificates. Jones \cite{Jones2026} formalizes the failure at $m=n=5$ with Mathlib's
+matrices and Euclidean operator norm. Zhong's repository \cite{ZhongLean} formalizes the results of
+\cite{Zhong2026} with Mathlib, for real matrices and as bounds in the operator order. In particular,
+the validity of \eqref{eq:twosided} over $\R$ for $n\ge2\lceil m/2\rceil^2$ was formalized there before
+this paper. Our formal statements concern the operator norm of complex matrices, and they cover the
+full ranges for $m\le7$ and the failures; see Section~\ref{sec:lean}.
 
 %======================================================================
 \section{Setup, homogenization and the operator norm}\label{sec:setup}
@@ -1059,7 +1077,9 @@ follows as in Section~\ref{sec:proof6}. These certificates are \mSevenLeanStatus
 
 No part of the proofs of Theorems~\ref{thm:m4}--\ref{thm:m7} uses the general theorem of
 \cite{Zhong2026}. In particular, the ranges $n\ge18$ for $m=6$ and $n\ge32$ for $m=7$ are covered
-again, by a different method.
+again, by a different method. The values $\nlow(6)=8$ and $\nlow(7)=11$ and the validity of the upper
+bound for $m=6$, $n\ge7$ and for $m=7$, $n\ge9$ were claimed earlier in \cite{ErikssonDeg67}. The upper
+bound at $(7,8)$ was left open there, and its failure gives $\nup(7)=9$.
 
 %======================================================================
 \section{Products of eight matrices}\label{sec:m8}
@@ -1147,6 +1167,10 @@ coefficients in place of (iii) and (iv). Both reject altered certificates, and b
 kernels are not positive semidefinite at $n=13$ for the lower and $n=10$ for the upper bound, where
 the inequalities are false. The proof does not use \cite{Zhong2026} or \cite{ErikssonBool}.
 
+The lower bound $\nlow(8)\ge14$ was obtained earlier in \cite{ErikssonDeg67}, with a rational witness at
+$(8,13)$, and Open Problem~1 there asks whether $n_0(8)=14$. Theorem~\ref{thm:m8} answers this in the
+affirmative.
+
 \begin{remark}
 The lower bound at $(8,14)$ holds with little room. The saturated member of \eqref{eq:family} with
 $\beta=\frac1{17}$ gives
@@ -1203,13 +1227,14 @@ $n<\frac1{1-\cos(\ell\pi/(m-1))}=\frac{2(m-1)^2}{\ell^2\pi^2}+O(1)$, and hence t
 $2/\pi^2$ as $m\to\infty$. Taking $m\phi=\ell\pi$ instead replaces $m-1$ by $m$. The leading constant
 is unchanged, but the range for fixed $m$ is larger. For $m=7$ and $\ell=1$ the bound on $n$ improves
 from $7.46$ to $10.10$, which is what reaches $n=10$. The same choice of phase, and
-Theorem~\ref{thm:finite} in the form $n<\frac12\csc^2(\ell\pi/(2m))$, appear in
+Theorem~\ref{thm:finite} in the form $n<\frac12\csc^2(\ell\pi/(2m))$, appear earlier in
 \cite{ErikssonDeg67}.
 \end{remark}
 
 \subsection{The upper side}
 For $\ell=2$ the criterion \eqref{eq:criterion} is compatible with $n\ge m$ only for $m\ge20$, where
-it gives $\nup(m)>\frac{m^2}{2\pi^2}$ \cite{ErikssonDeg67}. The family \eqref{eq:family2} does better.
+it gives $\nup(m)>\frac{m^2}{2\pi^2}$ \cite{ErikssonDeg67}. The family \eqref{eq:family2} improves this
+by a factor of $3$, which answers Open Problem~4 of \cite{ErikssonDeg67} in the negative.
 
 \begin{lemma}\label{lem:closed2}
 Let $0<\theta<\pi$, $\beta=1-\cos\theta$ and $\kappa^2+\mu^2=2\beta$. Then the numbers $c_j$ in
@@ -1265,7 +1290,7 @@ in \cite{ErikssonM6}. The examples there have much smaller dimension.
 \subsection{Small values and further improvement}
 The value $m\phi=\pi$ is convenient but not optimal on the lower side. Varying $\beta$ in
 \eqref{eq:rec} gives the additional failures in Table~\ref{tab:finite}, so $\nlow(9)\ge18$ and
-$\nlow(10)\ge22$.
+$\nlow(10)\ge22$. The value at $(7,10)$ in the table was found earlier in \cite{ErikssonDeg67}.
 
 \begin{table}[ht]
 \centering\small
@@ -1301,7 +1326,9 @@ agreement with Theorems~\ref{thm:m4}--\ref{thm:m8}. The last statement follows f
 Table~\ref{tab:finite}.
 \end{proof}
 
-For $m\le7$ the formula in Corollary~\ref{cor:exact} is also stated in \cite{ErikssonDeg67}.
+For $m\le7$ the formula in Corollary~\ref{cor:exact} was stated earlier in \cite{ErikssonDeg67}, where
+Open Problem~1 asks whether it holds for every $m$. By Corollary~\ref{cor:exact} it holds for $m=8$ and
+fails for $m=9$ and $m=10$.
 
 %======================================================================
 \section{The symmetrized inequality for products of seven and eight matrices}\label{sec:sym}
@@ -1316,7 +1343,10 @@ For positive semidefinite $B_1,\dots,B_n\in M_d(\C)$ let
 Both matrices are positive semidefinite, so \eqref{eq:RR2} says
 $\lmax(\Ewo^{(k)})\le\lmax(\Ewr^{(k)})$. With $\Phi(X)=\frac1n\sum_iB_iXB_i$ we have
 $\Ewr^{(k)}=\Phi^k(I)$. In contrast to the first inequality, the right-hand side is not a power of
-$\norm{\frac1n\sum_iB_i}$.
+$\norm{\frac1n\sum_iB_i}$. Albar, Junge and Zhao \cite{AJZ2018} study a related inequality in which
+$\Ewo^{(k)}$ is compared with the power $\norm{\frac1n\sum_iB_i^2}^k$ of the mean; it is not the one
+considered here. A formal statement of \eqref{eq:RR2} for all $k\le n$ is posted as an open question in
+\cite{L4H2026}. De Sa's example \cite{DeSa2020} at $k=n=10$ already shows that this statement is false.
 
 \subsection{A two-parameter family}\label{sec:wvfamily}
 Let $z_j=e_j-\frac1n\one\in\R^n$. For real $g,q$ put
