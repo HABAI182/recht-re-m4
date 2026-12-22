@@ -1,0 +1,22 @@
+{
+  "round": 2,
+  "verdict": "PASS",
+  "direct_ldlt_expansion_verified_all_n": true,
+  "all_29_pivots_nonneg_in_s": true,
+  "n5_counterexample_and_vector_witness_verified": true,
+  "lean4_witness_vector": "w = (1, 1): S_5 w = (-7926688-289376i, -8011424+289376i), w^* S_5 w = -15938112, |w|^2 = 2, and 7969056*3125 = 24903300000 > 24715557120 = 120*46^5. The vectors (1,0) and (0,1) do not violate the bound.",
+  "ready_for_lean4_formalization": true,
+  "blocking_issues": [],
+  "minor_notes": [
+    "Recommended TargetProp: (forall n >= 6, d >= 1, PSD tuples: inequality) AND (exists five 2x2 PSD matrices with strict reverse inequality). It implies the iff form, proved as threshold_iff in the scratch file.",
+    "The n = 5 conjunct is already proved in Lean (workspace/scratch/m5_r2_threshold_plain.lean and m5_r2_threshold_module.lean, exit 0, axioms propext, Classical.choice, Quot.sound). It takes about 70 lines, not 15.",
+    "decide +kernel gets stuck on sums over Fin 5 embeddings into Fin 5; reindex to Equiv.Perm (Fin 5) over GaussianInt first.",
+    "The n >= 6 conjunct is not formalized yet.",
+    "In the iff form, d must be quantified inside the left side: for d = 1 the inequality holds at n = 5.",
+    "The failure at (m, n) = (5, 5) is already known: arXiv:2610.04874 credits Lai and Lim (2020). Do not claim it as new. No literature search was done in this round.",
+    "arXiv:2610.04874 covers n >= 18 at m = 5 by its stated theorems; its sufficient condition (tar) holds numerically from n = 11 and fails for n = 6..10.",
+    "m5_ldlt_exact.json is the version rewritten by Referee 1; L D L^T = G was rechecked against the author's Gram matrices.",
+    "Files read beyond the prescribed list: dossier.md (required by CLAUDE.md before Lean work, read after the mathematical checks), RechtRe4/Statement.lean, a search hit list in SumIdentities.lean, header and tail of dead_ends.md. No check depends on them."
+  ],
+  "summary": "44 exact and numerical checks, 0 failures. The LDL^T sum of squares, expanded without forming G, equals c - eps*S_5 for both signs: literally at n = 6, 7, 8 and over Q(n) on all 76 word patterns, hence for every n >= 6. All 29 nonzero pivots have numerators and denominators with nonnegative coefficients and positive constant term in s = n - 6. The n = 5 counterexample is exact, w = (1, 1) witnesses strict violation, and that half of the threshold theorem compiles in Lean 4 with standard axioms only. The statement matches Recht-Re bias-conj at k = 5."
+}

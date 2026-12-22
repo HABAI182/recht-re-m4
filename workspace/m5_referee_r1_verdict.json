@@ -1,0 +1,20 @@
+{
+  "round": 1,
+  "verdict": "PASS",
+  "n5_counterexample_exact_verified": true,
+  "free_algebra_exact_n6_n7": true,
+  "symbolic_all_n_ge_6_verified": true,
+  "exact_ldlt_psd_all_n_ge_6": true,
+  "operator_norm_reduction_airtight": true,
+  "blocking_issues": [],
+  "minor_notes": [
+    "The n = 5 failure holds for every d >= 2 (witness d = 2, zero padding); for d = 1 the inequality is Maclaurin's and holds. State the negative side accordingly.",
+    "The U Gram matrices are also not PSD at n = 5, so this certificate says nothing about U5 at n = 5.",
+    "Lean pair weight: r = 4q/(N(N-3)) converts the sym2 coefficient q to r0, r1 of RechtRe4/Blocks.lean.",
+    "Lean n = 5 witness without eigenvalues: u = (i,1), u*S5u = -15894272, |u|^2 = 2, and 7947136*3125 = 24834800000 > 24715557120 = 120*46^5.",
+    "Fifth power norm: CFC.norm_pow with p := IsSelfAdjoint; compiled in workspace/scratch/m5_referee_norm_pow.lean.",
+    "Not audited: SDP/GPU landscape, comparison with the literature, novelty.",
+    "m5_ldlt_exact.json was rewritten with full-size factors; the submitted file is kept in workspace/logs/m5_ldlt_exact_step5_original.json."
+  ],
+  "summary": "46 independent checks, 0 failures. The n = 5 counterexample is exact (ratio 1.02224183). The identity holds for both signs by literal free-algebra expansion at n = 6, 7, 8, symbolically on all 76 word patterns, and by degree-bounded interpolation (degree <= 28, 32 points). All 29 nonzero pivots of the 12 exact LDL^T factorizations have nonnegative coefficients in s = n - 6 with positive constant term; the other 3 pivots are identically zero. The reduction to the operator norm holds in every unital C*-algebra."
+}

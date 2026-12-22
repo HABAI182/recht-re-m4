@@ -1,0 +1,11 @@
+{
+  "phase": "step5_m5_threshold",
+  "verified_open_target": "Recht-Re first inequality (bias-conj), m = 5, exact threshold n >= 6",
+  "m5_n5_false_confirmed": true,
+  "all_n_ge_6_sdp_feasible": true,
+  "exact_rational_cert_found": true,
+  "cert_scope": "all n >= 6",
+  "estimated_success_prob_lean4": 0.9,
+  "recommended_action": "PROCEED_M5_REFEREE_AND_LEAN",
+  "summary": "One rational-in-n NC-SOS certificate per sign (the 16-word m=4 basis) proves m=5 for all n>=6 and all d, without Zhong's theorem. The identity is exact for symbolic n (two methods) and by brute force at n=6,7,8; PSD holds for all real n>=6 with all minor coefficients in s=n-6 nonnegative. n=5 fails by an exact Gaussian-integer 2x2 witness (ratio 1.0222). SDP: sup R_-=0.93498 at n=6, matched by GPU. Pending: separate referee pass, Lean, and a literature search (WebSearch denied), so no priority claim. Numerically, Zhong's own positivity condition for m=5 already holds from n=11, so n=6..10 are the cases his method does not reach."
+}

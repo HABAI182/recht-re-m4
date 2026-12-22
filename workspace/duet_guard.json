@@ -1,0 +1,59 @@
+{
+  "engine": "claude-duet",
+  "promo_weekly_limit_usd": 500,
+  "promo_daily_limit_usd": 75,
+  "guard_daily_cap_usd": 65,
+  "promo_expires": "2027-01-08",
+  "poll_interval_sec": 360,
+  "max_concurrent_channels": 3,
+  "mandatory_prompt_guard": "CRITICAL CONSTRAINTS: (1) Do NOT launch, invoke, or connect to any Claude Code session or local CLI/terminal tool. Work strictly inside Claude Duet's cloud/browser environment. (2) Do NOT create an Artifact or separate document link — print your COMPLETE, unabridged Markdown analysis directly inline in the chat message.",
+  "browser_subagent_id": "d0df5f9d-5dcd-4dab-a546-154f87a759b4",
+  "latest_usage_check": {
+    "checked_utc": "2026-12-22T03:36:54Z",
+    "duet_24h_usd": 9.23,
+    "duet_24h_limit_usd": 75.0,
+    "duet_24h_resets": "Tue 6:55 PM",
+    "duet_weekly_usd": 9.23,
+    "duet_weekly_limit_usd": 500.0,
+    "duet_weekly_resets": "Sat 10:00 AM",
+    "pro_5h_pct": 100,
+    "pro_5h_resets": "8:30 PM",
+    "pro_weekly_pct": 31,
+    "verified_independent_promo_pool": true
+  },
+  "tasks": [
+    {
+      "task_id": "duet-smoke-01",
+      "channel": "Everything",
+      "dispatched_utc": "2026-12-22T03:01:56Z",
+      "completed_utc": "2026-12-22T03:13:06Z",
+      "cost_delta_usd": 0.86,
+      "attachment": "recht_re_m4.tex",
+      "verdict": "READY_WITH_MINOR_POLISH",
+      "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_recht_re_m4_review.md",
+      "status": "COMPLETED"
+    },
+    {
+      "task_id": "duet-wave1-ch1",
+      "channel": "recht-re-weak-var",
+      "url": "https://claude.ai/duet/chan_016oA2mCgNXQkBnQu57d17tN",
+      "dispatched_utc": "2026-12-22T03:17:14Z",
+      "completed_utc": "2026-12-22T03:36:54Z",
+      "attachment": "m5_blueprint.md",
+      "purpose": "Recht-Re weak-variance-conj (k=2,3,4), m=6 threshold, and unified m=4,5 paper architecture",
+      "output_target": "D:\\AutoMath\\recht_re4\\workspace\\duet_weak_var_report.md",
+      "status": "COMPLETED"
+    },
+    {
+      "task_id": "duet-wave1-ch2",
+      "channel": "mdo-n5-attack",
+      "url": "https://claude.ai/duet/chan_013vYkwC1sUg6RoqFhJ9FBy3",
+      "dispatched_utc": "2026-12-22T03:17:14Z",
+      "completed_utc": "2026-12-22T03:36:54Z",
+      "attachment": "mdo_step2_blueprint.md",
+      "purpose": "Marcus-de Oliveira n>=5 Gap B cross-domain attack + Denzel Zheng Oct 2026 audit",
+      "output_target": "D:\\AutoMath\\mdo\\workspace\\duet_mdo_n5_report.md",
+      "status": "COMPLETED"
+    }
+  ]
+}

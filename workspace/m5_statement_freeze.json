@@ -1,0 +1,14 @@
+{
+  "phase": "step6a_m5_freeze_statement",
+  "statement_path": "AutoMath/RechtRe5/Statement.lean",
+  "statement_sha256": "354b5d69189896e00bb2167a9936722d48ccec6dde507fe23fa801ac833a99af",
+  "audit_statement_passed": true,
+  "rechtre4_unchanged": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warnings_count": 0,
+  "ready_for_solution": true
+}

@@ -1,0 +1,52 @@
+{
+  "phase": "step6b_m5_lean4_solution",
+  "audit_full_passed": true,
+  "statement_sha256_verified": "354b5d69189896e00bb2167a9936722d48ccec6dde507fe23fa801ac833a99af",
+  "rechtre4_unchanged": true,
+  "rechtre4_audit_full_passed": true,
+  "axioms_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warnings_count": 0,
+  "unused_imports_count": 0,
+  "modules": [
+    "Statement.lean",
+    "Certificate.lean",
+    "PositivityUpperT.lean",
+    "PositivityUpperS.lean",
+    "PositivityLowerT.lean",
+    "PositivityLowerS.lean",
+    "Positivity.lean",
+    "SumIdentities.lean",
+    "UpperWords.lean",
+    "LowerWords.lean",
+    "AlgebraicIdentity.lean",
+    "Counterexample.lean",
+    "Solution.lean"
+  ],
+  "module_sha256": {
+    "Statement": "354b5d69189896e00bb2167a9936722d48ccec6dde507fe23fa801ac833a99af",
+    "Certificate": "ec510a9a5ffec331b78f7c0d3d392368a58ae4cdaeabbc5a86c3b8a572e13304",
+    "PositivityUpperT": "c4bdb83ecd9306b484a15782d6aa7e7b44142306287a83b71d8bd499229902fa",
+    "PositivityUpperS": "d4036f97da6b5b1f96934a16e34af23a5ce391bb1335eb74394fe755f487f421",
+    "PositivityLowerT": "23ae3409b4f026587c5e0d513fafd9aef6f91b153835b4c3322cf597ce28dc52",
+    "PositivityLowerS": "0f56d5d2f78dd60e5f29c8713da706b72395522ffd95aae7129267650251c611",
+    "Positivity": "026650d6576ffe59b15981955e244fff190bcf66317003f922c3952aa4a61260",
+    "SumIdentities": "0a140715a97fc1e7ee2d0a445e164b4f560cf117d72a86094dc81699ee37f736",
+    "UpperWords": "87263f7c7ed91f86f23e298f5b1916be8a2e02a4d817ef2c04ef2f8476d72cd1",
+    "LowerWords": "bdd7ca4009687c04ed210a45eaee3515de8e687bc2230a50148abcca03db8768",
+    "AlgebraicIdentity": "01e108247a1b7220db6c8ba55799a6401fd0b82ca1b1347ea4b6b604ed9bacb6",
+    "Counterexample": "df24b022d993fc83dc3cf0eeabe4f3d2bceea350f17d384cc3d0f5e98f593103",
+    "Solution": "00af02a0f34a55c8899dc2353918aa3df73d63777daf4626dbc71bbe8ed1956d"
+  },
+  "notes": [
+    "audit_lean.py lints only Solution.lean and does not test `public import` lines; tokens, warnings and unused imports of all modules were checked with src/m5_check_modules.py. An import counts as unused when the module compiles without it.",
+    "lean4checker is not installed, so the optional fresh kernel replay was not run.",
+    "l5U and l5L raise maxHeartbeats to 4000000. The two permutation/matrix facts over the Gaussian integers use `decide +kernel`, which adds no axioms.",
+    "In the elimination order used for the L5 block t, one pivot factor 3s^3+19s^2-8s+84 has a negative coefficient; its positivity for s >= 0 is proved by nlinarith. All other weights have nonnegative coefficients.",
+    "The verdict covers the frozen TargetProp only (first inequality, products of length 5). No literature or novelty check was made."
+  ],
+  "summary": "theorem target_proof : TargetProp is proved: the length-5 inequality holds for all n >= 6 and d >= 1 and fails for n = 5 in every dimension d >= 2. exact_threshold gives the equivalence for n >= 5, d >= 2. The noncommutative identity is proved for symbolic n and both signs, each Gram matrix is an explicit nonnegative combination of rank-one matrices in s = n - 6, and the counterexample uses five Gaussian-integer rank-one matrices with sum 46 I carried to dimension d by a coordinate isometry."
+}
