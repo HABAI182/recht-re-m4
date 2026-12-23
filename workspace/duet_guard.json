@@ -1,37 +1,21 @@
 {
-  "updated_beijing": "2026-12-23 12:36:00 UTC+8",
-  "duet_24h_used_usd": 25.19,
+  "updated_beijing": "2026-12-23 13:57:00 UTC+8",
+  "duet_24h_used_usd": 42.85,
   "duet_24h_cap_usd": 75.0,
   "guard_daily_cap_usd": 70.0,
-  "duet_weekly_used_usd": 99.61,
+  "duet_weekly_used_usd": 117.28,
   "duet_weekly_cap_usd": 500.0,
-  "pro_5h_pct": 100,
-  "pro_weekly_pct": 62,
+  "pro_5h_pct": 19,
+  "pro_weekly_pct": 64,
   "daily_cap_reached_pause_new_dispatches": false,
   "browser_subagent_id": "d0df5f9d-5dcd-4dab-a546-154f87a759b4",
   "completed_channels_today": [
-    {
-      "name": "weak-var-general-k-tighten",
-      "url": "https://claude.ai/duet/chan_01Ksr27TZERRCRJrA6tQgwGc",
-      "saved_to": "workspace/duet_chanA_thmAB_tighten.md"
-    },
-    {
-      "name": "next-mainline-2026-selection",
-      "url": "https://claude.ai/duet/chan_01YGoboXZzVky5rePLL5iKZs",
-      "saved_to": "workspace/duet_chanB_next_mainline.md"
-    },
-    {
-      "name": "weak-var-chana-hostile-referee",
-      "url": "https://claude.ai/duet/chan_019wUwQks1yoUmiZmD6VoUR9",
-      "saved_to": "workspace/duet_chanC_thmAB_referee.md"
-    }
+    "weak-var-general-k-tighten",
+    "next-mainline-2026-selection",
+    "weak-var-chana-hostile-referee",
+    "refined-bmv-phase1-uniform-kernel",
+    "refined-bmv-even-m-uniform-theory",
+    "uncrowded-flagship-scout-dec2026"
   ],
-  "active_channels": [
-    {
-      "name": "refined-bmv-phase1-uniform-kernel",
-      "url": "https://claude.ai/duet/chan_01656soqPyYkps7ANBrZidPy",
-      "launched_beijing": "2026-12-23 11:57",
-      "purpose": "Phase-1 uniform analytic reflection-axis kernel & exact (5,5)/(6,6) attack on Hagele's Refined BMV lower bound (still running — checking (6,6) priority on github)"
-    }
-  ]
+  "active_channels": []
 }
