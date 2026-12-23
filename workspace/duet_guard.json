@@ -1,21 +1,14 @@
 {
-  "updated_beijing": "2026-12-23 13:57:00 UTC+8",
-  "duet_24h_used_usd": 42.85,
+  "updated_beijing": "2026-12-23 16:20:00 UTC+8",
+  "duet_24h_used_usd": 62.18,
   "duet_24h_cap_usd": 75.0,
   "guard_daily_cap_usd": 70.0,
-  "duet_weekly_used_usd": 117.28,
+  "duet_weekly_used_usd": 136.60,
   "duet_weekly_cap_usd": 500.0,
-  "pro_5h_pct": 19,
-  "pro_weekly_pct": 64,
-  "daily_cap_reached_pause_new_dispatches": false,
+  "duet_next_reset_beijing": "2026-12-24 11:07 UTC+8",
+  "pro_5h_pct": 100,
+  "pro_weekly_pct": 70,
+  "daily_cap_reached_pause_new_dispatches": true,
   "browser_subagent_id": "d0df5f9d-5dcd-4dab-a546-154f87a759b4",
-  "completed_channels_today": [
-    "weak-var-general-k-tighten",
-    "next-mainline-2026-selection",
-    "weak-var-chana-hostile-referee",
-    "refined-bmv-phase1-uniform-kernel",
-    "refined-bmv-even-m-uniform-theory",
-    "uncrowded-flagship-scout-dec2026"
-  ],
   "active_channels": []
 }

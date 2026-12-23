@@ -1,7 +1,10 @@
-"""Checks paper/recht_re_unified.tex and paper/recht-re.bib.
+"""Checks paper/recht_re_unified.tex, paper/recht-re.bib, paper/SPLIT_PLAN.md, README.md and articles/RechtRe_unified_zh.md.
 Structure : citations, references, labels, braces, environments, table widths, macros, placeholders, wording.
 Numbers   : every rational number and long decimal printed in the paper is recomputed exactly here, most of them from
             the matrices themselves; a printed number that is neither recomputed nor in the short structural list fails.
+Lean      : digests, file counts and axiom lists against the files under AutoMath/ and workspace/s40_axioms.json.
+Documents : digests, links, script names, theorem names and wording in README.md, SPLIT_PLAN.md and the Chinese article.
+Checks marked [float] are plausibility checks in floating point, not proofs.
 usage: python src/check_unified_paper.py [out.json]      exit code 0 iff everything passes"""
 import os; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import re, sys, json, math, time, hashlib, itertools
@@ -281,22 +284,147 @@ def t_family2():
         for l, k in itertools.product(range(1, n), repeat=2): good &= dot(w(0, l), w(0, k)) == F(n-3, n-2)*(int(l == k)-F(1, n-1))
         M = np.array([[float(x) for x in w(i, l)] for i, l in P]); good &= np.linalg.matrix_rank(M) == n*(n-3)//2; ok.append(('two-row component: Gram table, T_i 1 = 0, T_i^T w, T_i^T T_i, dimension at n=%d' % n, bool(good)))
     return ok, []
+def t_n39():
+    """dense matrices of the example at n = 39, in dimension 1483"""
+    n, D, h, e, mu, f, rr = 39, 10**7, (31809, 31572, 1306), (17205600, 1, -855317, 280471, -1090152, -1014044, 83007), 15248391*10**52, 2217914, -105
+    src = (R/'AutoMath/WeakVarK2Sharp/Data.lean').read_text(encoding='utf-8'); ok = [('n=39: same data as in the Lean source', '⟨39, %d, %d, %d, %d, %s⟩' % ((D,)+h+(', '.join(map(str, e)),)) in src and 'Good par39 (15248391 * 10 ^ 52) 2217914 (-105)' in src)]
+    pr = [(i, j) for i in range(n) for j in range(n) if i != j]; I = np.array([x for x, _ in pr]); J = np.array([y for _, y in pr]); d = 1+len(pr); s = 1e-7; Ws = []; Pm = np.zeros((d, d))
+    for a in range(n):
+        W = np.zeros((d, n)); W[0, 0] = D*s; W[1:, 0] = (h[0]*(I == a)+h[1]*(J == a)+h[2])*s
+        for q, c in enumerate([c for c in range(n) if c != a]): W[1:, q+1] = (e[0]*((I == a) & (J == c))+e[1]*((I == c) & (J == a))+e[2]*(I == a)+e[3]*(J == a)+e[4]*(I == c)+e[5]*(J == c)+e[6])*s
+        Ws.append(W); Pm += W@(W.T@W)@W.T
+    T = np.zeros((d, d)); psi = np.r_[f, np.full(d-1, rr)].astype(float); psi /= np.linalg.norm(psi); q = 0.
+    for W in Ws: T += W@(W.T@Pm@W)@W.T; G = W.T@W; q += np.linalg.norm(W@(G@(W.T@psi)))**2
+    top = np.linalg.eigvalsh(T)[-1]; m = mu*s**8; ex = (psi@T@psi-q)/m-(1-1/n); ok.append(('n=39: T < mu I and violation %.2e in dimension 1483 [float]' % ex, d == 1483 and top < m and ex > 1e-9))
+    return ok, [10**7, 31809, 31572, 1306]+[abs(x) for x in e]+[15248391, 2217914]
+def t_k2pos():
+    ok = []; U, V = (json.loads((W/('s31_k2_pos_%s.json' % f)).read_text()) for f in ('uniform_2_37', 'point_38')); bell = [1, 1, 2, 5, 15, 52, 203, 877, 4140]
+    ok.append(('k=2 certificates: ranges, cuts (202+n)/127 and 15505/8192, integer data', (U['n0'], U['n1'], U['cut'], U['words']) == (2, 37, [202, 1, 127], 6) and (V['n0'], V['n1'], V['cut'], V['words']) == (38, 38, [15505, 0, 8192], 8)))
+    ok.append(('k=2 cuts: c^2 >= (sqrt n+1)/2', all((2*F(202+n, 127)**2-1)**2 >= n for n in range(2, 38)) and (2*F(15505, 8192)**2-1)**2 >= 38)); ok.append(('279 and 5296 patterns', sum(bell[:7]) == 279 and sum(bell) == 5296))
+    return ok, [5296, '15505/8192', 1024]
+def t_desa():
+    """bands by exact arithmetic in Z[sqrt 2], analytic range, slope"""
+    pos = lambda a, b: (a > 0 or b > 0) if a >= 0 and b >= 0 else False if a <= 0 and b <= 0 else (a*a > 2*b*b) if a > 0 else (2*b*b > a*a)
+    mul = lambda x, y: (x[0]*y[0]+2*x[1]*y[1], x[0]*y[1]+x[1]*y[0]); bad = []; cnt = 0
+    for n in range(7, 221):                    # states scaled by (sqrt2 p)^j, p = n-1
+        p = n-1; a, c, sc = (1, 0), (0, 0), (p, 0)
+        for k in range(1, n+1):
+            a = (p*a[0]-c[0], p*a[1]-c[1]); c = (2*(p+1)*c[1]+a[0], (p+1)*c[0]+a[1]); sc = mul(sc, (2*p*p, 0))      # sc = p (sqrt2 p)^(2k)
+            if (k >= 7 and n <= 2*k-7) or (n >= 33 and 5*n <= 12*k-110) or (61 <= k <= 94 and 9*n <= 22*k-84):
+                cnt += 1; q1 = mul((1+3*p, p), mul(a, a)); q2 = mul((2*(p+1), 0), mul(a, c)); q3 = mul((p-1, p), mul(c, c)); z = mul((1+3*p, p), sc)
+                if not pos(z[0]-p*(q1[0]+q2[0]+q3[0]), z[1]-p*(q1[1]+q2[1]+q3[1])): bad.append((k, n))
+    ok = [('bands: q(alpha_k,C_k) < q(1,0) in Z[sqrt2] for all %d pairs with n <= 220' % cnt, not bad and cnt > 9000)]
+    import sympy as sp
+    A, C, h, w = sp.symbols('A C h w'); s2 = sp.sqrt(2); q = lambda x, y: (h+s2+3)*x**2+2*(1+h)*x*y+(s2+1-h)*y**2; A1 = (A-h*C)/s2; C1 = C+A1+h*C
+    ok.append(('De Sa invariant', sp.expand((s2-1-h)*(h+s2+2)*(-2*h*A*C)-h*(q(A, C)-q(A1, C1))) == 0)); sg = 2**.5+1
+    ok.append(('recursion for sigma alpha + C', sp.expand((s2+1)*A1+C1-(1-s2*h)*((s2+1)*A+C)-s2*(s2+1)*h*A) == 0))
+    g = [sg*math.exp(-5*2**.5/12*(1+23*x))/((1-2*sg*x)*(1-3*sg*x)) for x in [i/220/2000 for i in range(1, 2001)]]; ok.append(('n >= 221: bound 1.3437 and 4.38 (largest value %.4f) [float]' % max(g), max(g) < 1.3437 and sg*1.3437**2+.01 < 4.38 < 2**.5+3))
+    ok.append(('n >= 221: the three ranges reduce to 12k >= 5n+110', all(12*((n+8)//2) >= 5*n+110 and 9*n > 22*94-84 for n in range(221, 4000))))
+    ga = 2*2**.5/math.log((11+8*2**.5)/7); ok.append(('slope 2.43979, sigma^3/(3+sqrt2) = (11+8 sqrt2)/7', '%.5f' % ga == '2.43979' and sp.simplify((s2+1)**3/(3+s2)-(11+8*s2)/7) == 0))
+    def last(k):                               # largest n <= 3k with N_k > 1
+        def N(n):
+            r_, a, c, t = 1/(n-1), 1., 0., 1.
+            for _ in range(k): t -= 2*r_*a*c; a = (a-r_*c)/2**.5; c += a+r_*c
+            return t
+        lo, hi = k, 3*k
+        while lo < hi:
+            m = (lo+hi+1)//2; lo, hi = (m, hi) if N(m) > 1 else (lo, m-1)
+        return lo
+    ok.append(('slope: last failing n/k = %.4f at k=20000 [float]' % (last(20000)/20000), abs(last(20000)/20000-ga) < 1e-3)); return ok, ['1.3437', '4.38', '2.43979']
+def _paths(M, x, y, jm):
+    """averages of prod_{i<=j}(x+y s_i s_{i+1}) over words of j+1 distinct signs out of ceil(M/2) plus and floor(M/2) minus signs, j <= jm"""
+    P, Q = M-M//2, M//2; one = 1. if isinstance(x, float) else F(1); u = {1: one*P/M}; v = {0: one*Q/M}; out = [one]      # number of plus signs used; last sign + in u, - in v
+    for j in range(jm):
+        r = M-j-1; nu, nv = {}, {}
+        for d, l in ((u, 1), (v, -1)):
+            for a, w in d.items():
+                b = j+1-a
+                if a < P: nu[a+1] = nu.get(a+1, 0)+w*(P-a)/r*(x+y*l)
+                if b < Q: nv[a] = nv.get(a, 0)+w*(Q-b)/r*(x-y*l)
+        u, v = nu, nv; out.append(sum(u.values())+sum(v.values()))
+    return out
+def t_twosign():
+    ok, y = [], F(9, 64); ka = 2*y/(1+y*y); ok.append(('two-sign constants', ka == F(1152, 4177) and ka/(1-ka) == F(1152, 3025) and y*(1+y)/(1+y*y) == F(657, 4177) and 2/(1-y) == F(128, 55)))
+    g1 = g2 = True
+    for M in range(13, 41):
+        p = _paths(M, F(1), ka, M-12); g1 &= all(p[j+1] >= (1-7*ka/5/(M-j-1))*p[j] for j in range(M-12)); p = _paths(M, y, F(1), M-1); g2 &= all(p[j] <= y**j for j in range(M))
+    ok.append(('both parts of eq urn, exact for 13 <= M <= 40', g1 and g2)); g3 = True
+    for M in (138, 139, 150, 200, 283, 400): p = _paths(M, 1., float(ka), (23*M+50)//50); g3 &= all((M-r)*(1+2/M)**(r+1)*p[r] >= M+2+.6*r-.45*r*r/M-1.3*r**3/M**2-1e-9 for r in range((23*M+50)//50+1))
+    ok.append(('eq subsol for six values of M [float]', g3)); fy, fk = float(y), float(ka); low = 9.; cnt = 0
+    for n in range(140, 286):                  # eq gain itself on the rows that are computed one by one
+        M = n-2; de = M % 2; p = _paths(M, 1., fk, 84); q = _paths(M, fy, 1., 84)
+        for k in range(61, 87):
+            if 22*k < 9*n+84:
+                K = k-1; G = 1-57/(500*k); h = math.sqrt(G/(1+fy*fy)*n/M); cnt += 1
+                L = 657/4177*sum(G**(r+1)*((M-r)*(1+2/M)**(r+1)*p[r]-(M+1)*(1+1152/3025*de/M**2)**r) for r in range(K)); low = min(low, L-2*K-2*sum((K-1-r)*fy*h**(r+1)*q[r] for r in range(K)))
+    ok.append(('eq gain on %d pairs with 61<=k<=86, 140<=n<=285, least margin %.3f [float]' % (cnt, low), low > 1e-6))
+    def closed(k, M):
+        x = F(57, 500*k); a, b, c = F(3, 5)-F(2, 5)/M, F(9, 20)/M, F(13, 10)/M**2; return F(657, 4177)*sum((1-(r+1)*x)*(1+a*r-b*r*r-c*r**3) for r in range(k-1))-F(128, 55)*(k-1)
+    ok.append(('closed form, finite part: 87<=k<=94 at the smallest M, 61<=k<=86 at M=284, exact', all(closed(k, F(22*k-101, 9)) > 0 for k in range(87, 95)) and all(closed(k, F(284)) > 0 for k in range(61, 87))))
+    import sympy as sp
+    k, r, t = sp.symbols('k r t'); Q = sp.Rational; M = (12*k-119)/5; x = Q(57, 500)/k; e = sp.summation(sp.expand((1-(r+1)*x)*(1+(Q(3, 5)-Q(2, 5)/M)*r-Q(9, 20)/M*r**2-Q(13, 10)/M**2*r**3)), (r, 0, k-2)); num, den = sp.fraction(sp.together(sp.cancel(Q(657, 4177)*e-Q(128, 55)*(k-1))))
+    c1, c2 = sp.Poly(num.subs(k, t+95), t).all_coeffs(), sp.Poly(den.subs(k, t+95), t).all_coeffs(); sgn = sp.sign(c2[0])
+    ok.append(('closed form for k >= 95: positive coefficients in k-95', all(sgn*z > 0 for z in c1) and all(sgn*z >= 0 for z in c2))); return ok, ['1152/4177', '1152/3025', '657/4177', '128/55', 4177, 3025, 1152]
+def t_chain():
+    S = 10**20; up = lambda q: F(-((-q.numerator*S)//q.denominator), S); top = F(0); size = True
+    for k in range(2, 61):
+        L = k-2; f = math.factorial(L); P = F((3375+L*(4*L+1))*100**L*f*f, 1500); y = [F(1)]*(L+1); u = 2*P       # u = 2 P z
+        for _ in range(k):
+            v = [F(0)]*(L+1)
+            for i in range(1, L+1): q = F(1, 64*i*i)*(y[i-1]+F(16, 25)*y[i]); v[i-1] += q; v[i] += F(16, 25)*q
+            v[L] += y[L]/2**18+u; u = up(u/2**18+y[L]/2**36); y = [up(z) for z in v]
+        top = max(top, max(y), u/(2*P)); size &= 2**39*P*P <= 2**(31*k)
+    ok = [('hop chain: weights <= 9/10 for 2<=k<=60 (largest %.4f), exact with upward rounding' % top, top <= F(9, 10)), ('hop chain: 2^39 P^2 <= 2^(31k) for 2<=k<=60', size),
+          ('hop chain: gain and loss', F(41, 25)**4*F(9, 8)/4096 <= F(1, 500) and all(F(3375+L*(4*L+1), 1500)-F(4*L+1, 500)*F(L, 3) == F(9, 4) for L in range(60)) and F(9, 4)-F(11, 5) == F(1, 20)), ('hop chain: n >= 140 whenever part (b) applies', min(n for k in range(61, 95) for n in range(400) if 22*k < 9*n+84) == 140 and (12*95-110)//5+1 > 140)]
+    return ok, [3375, 1500]
+def t_k3():
+    """k = 3 for all n >= 12888 and the four examples, by the exact programs of the repository"""
+    import subprocess
+    o = subprocess.run([sys.executable, str(R/'src/s32_k3_all_n.py')], capture_output=True, text=True, timeout=60); ok = [('k=3: failure for every n >= 12888, d >= 8176, N = 8173, one estimate from n = 13289', o.returncode == 0 and 'all n >= 13289' in o.stdout and 'N = 8173 jumps' in o.stdout and 'every n >= 12888 and every d >= 8176' in o.stdout)]
+    o = subprocess.run([sys.executable, str(R/'src/s32_weakvar_k_verify.py')], capture_output=True, text=True, timeout=60).stdout; pr = [12888, 13288, 13289, 8173, 8176]
+    for k, n, d, ex in ((3, 12888, 7901, '5.9\\cdot10^{-26}'), (4, 6205739, 3324451, '3.8\\cdot10^{-37}'), (5, 4822582619, 2666293968, '1.3\\cdot10^{-49}'), (6, 5503601250000, 3108512088410, '1.1\\cdot10^{-58}')):
+        m = re.search(r'k=%d n=%d d=%d .*?= ([\d.e-]+) \(exact, >0: True\)' % (k, n, d), o); a, b = ('%.1e' % float(m[1])).split('e'); ok.append(('example k=%d n=%d as printed' % (k, n), '%s\\cdot10^{%d}' % (a, int(b)) == ex and '$%d$ & $%d$ & $%d$ & $%s$' % (k, n, d, ex) in TEX)); pr += [n, d]
+    c = [json.loads(p.read_text()) for p in sorted(W.glob('s32_k3_cert_n*.json'))]; ok.append(('k=3: one certificate file for each n = 3..77', sorted(z['n'] for z in c) == list(range(3, 78)) and all(z['k'] == 3 for z in c))); return ok, pr
 def t_lean():
-    ok, pr = [], []
-    for mod, cnt in [('RechtRe4', 9), ('RechtRe5', 13), ('RechtRe6', 168), ('RechtRe7', 173), ('WeakVar77', 2), ('WeakVarK2', 2)]:
-        fs = list((R/'AutoMath'/mod).glob('**/*.lean')); h = hashlib.sha256((R/'AutoMath'/mod/'Statement.lean').read_bytes()).hexdigest()
-        ok.append(('%s: %d files, digest %s printed' % (mod, len(fs), h[:12]), len(fs) == cnt and re.search(r'\\texttt\{%s\}[^\\]*&(?:(?!\\\\).)*?\$%d\$\s*&\s*\\texttt\{%s\}' % (mod, cnt, h[:12]), TEX, re.S) is not None))
-    core = len(list((R/'AutoMath/RechtReL7Core').glob('**/*.lean')))+1; ok.append(('core has 14 files; 182 and 187 in total', core == 14 and 168+core == 182 and 173+core == 187)); ok.append(('toolchain', 'v4.36.0' in (R/'lean-toolchain').read_text()))
+    import s40_module_tables as T
+    ok = []; sys.path.insert(0, str(R/'scripts')); import audit_lean as AL
+    ok.append(('module and digest tables of the paper and of README.md agree with the files on disk', all(t == u for _, t, u in T.expected()))); ok.append(('no development missing from the tables', {p.name for p in T.A.iterdir() if p.is_dir()} == {n for n, *_ in T.MODULES+T.CORES}))
+    core = T.files('RechtReL7Core'); ok.append(('core has 14 files; 182 and 187 in total', core == 14 and T.files('RechtRe6')+core == 182 and T.files('RechtRe7')+core == 187)); ok.append(('toolchain', 'v4.36.0' in (R/'lean-toolchain').read_text()))
     m = json.loads((R/'lake-manifest.json').read_text()); ok.append(('Mathlib pinned at v4.36.0', any(p['name'] == 'mathlib' and p.get('inputRev') == 'v4.36.0' for p in m['packages'])))
-    for f in ('RechtRe6', 'RechtRe7', 'WeakVar77', 'WeakVarK2'): ok.append(('operator norm namespace in %s' % f, 'Matrix.Norms.L2Operator' in (R/'AutoMath'/f/'Statement.lean').read_text(encoding='utf-8')))
-    return ok, pr
+    root = (R/'AutoMath.lean').read_text(encoding='utf-8').split(); ok.append(('AutoMath.lean imports every development', all('AutoMath.%s.Solution' % n in root for n, *_ in T.MODULES) and all('AutoMath.'+n in root for n, *_ in T.CORES)))
+    import s40_axioms as X
+    J = json.loads(X.OUT.read_text(encoding='utf-8')); ok.append(('axioms of %d theorems, reported by Lean for the present sources' % len(J['axioms']), sorted(J['axioms']) == sorted(X.NAMES) and all(v == sorted(T.AXIOMS) for v in J['axioms'].values()) and J['lean_sources_sha256'] == X.tree()))
+    bad = [e for p in T.A.rglob('*.lean') for e in AL.scan_forbidden(p.name, p)]; ok.append(('no forbidden token in %d Lean files' % len(list(T.A.rglob('*.lean'))), not bad))
+    for n, *_ in T.MODULES: ok.append(('%s: digest agrees with the record made when the statement was frozen' % n, any(T.digest(n) in p.read_text(encoding='utf-8', errors='ignore') for g in ('*sha256*.txt', '*freeze*.json') for p in W.glob(g))))
+    for f in ('RechtRe4', 'RechtRe5', 'RechtRe5Upper', 'RechtRe6', 'RechtRe7', 'RechtRe8', 'UpperBoundFactor3', 'WeakVar77', 'WeakVarK2'): ok.append(('operator norm namespace in %s' % f, 'Matrix.Norms.L2Operator' in (T.A/f/'Statement.lean').read_text(encoding='utf-8')))
+    return ok, []
+def t_docs():
+    """README.md, SPLIT_PLAN.md and the Chinese article"""
+    import s40_module_tables as T
+    sys.path.insert(0, str(R/'scripts')); import audit_lean as AL
+    rd, sp, zh = ((R/f).read_text(encoding='utf-8') for f in ('README.md', 'paper/SPLIT_PLAN.md', 'articles/RechtRe_unified_zh.md')); ok = []; cjk = re.compile('[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]')
+    ok.append(('README.md and SPLIT_PLAN.md contain no Chinese', not cjk.search(rd) and not cjk.search(sp)))
+    for nm, t, base in (('README.md', rd, R), ('SPLIT_PLAN.md', sp, R/'paper'), ('Chinese article', zh, R/'articles')):
+        loc = [u for u in re.findall(r'\]\(([^)\s]+)\)', t) if '://' not in u]; ok.append(('%s: %d local links resolve' % (nm, len(loc)), all((base/u).exists() for u in loc)))
+        ok.append(('%s: named files exist' % nm, all((R/f).exists() for f in re.findall(r'(?<![\w/])((?:src|paper|scripts|articles)/[\w./]+\.(?:py|tex|md|bib))', t))))
+        web = {u.rstrip('/') for u in re.findall(r'https?://[^)\s]+', t)}; known = BIB+' arxiv.org/abs/'.join(['']+re.findall(r'arXiv:([\w./]+?)(?:v\d)?\b', BIB)); new = [u for u in web if u.split('://')[1] not in known.replace('\\', '') and not re.search(r'arxiv\.org/abs/|doi\.org/|leanprover/elan', u)]
+        dois = [u.split('doi.org/')[1] for u in web if 'doi.org/' in u]; axs = [u.split('/abs/')[1] for u in web if 'arxiv.org/abs/' in u]; ok.append(('%s: every cited source is in the bibliography %s' % (nm, new or ''), not new and all(d in BIB for d in dois) and all(a in BIB for a in axs)))
+        ban = re.findall(r'\b(clearly|obviously|straightforward\w*|breakthrough|groundbreaking|landmark|unprecedented|remarkabl\w+|world-first|historic\w*)\b|突破性|里程碑|史无前例|显然|易见', t, re.I); ok.append(('%s: no banned or promotional wording' % nm, not ban)); ok.append(('%s: no old open range' % nm, '38 to 49' not in t and '38 至 49' not in t and '38\\le n\\le49' not in t))
+    chk, warn = AL.check_article_hygiene(R/'articles', 'RechtRe_unified'); ok.append(('article hygiene of audit_lean.py on the unified article %s' % (warn or ''), len(chk) == 1 and not warn)); ok.append(('no digest in the article', not re.search(r'\b[0-9a-f]{40,}\b', zh)))
+    dirs = set(re.findall(r'\b(RechtRe\w*\d\w*|UpperBoundFactor3|WeakVar\w+)\b', sp+rd)); known = {n for n, *_ in T.MODULES+T.CORES}; ok.append(('development names in README.md and SPLIT_PLAN.md %s' % (sorted(dirs-known) or ''), dirs-known <= {'RechtRe4_zh', 'RechtReQuadraticMatrixProductMean'} and known <= set(re.findall(r'\w+', sp)) and known <= set(re.findall(r'\w+', rd))))
+    lab = set(re.findall(r'\\label\{([^}]*)\}', BODY)); used = set(re.findall(r'`((?:thm|lem|prop|def):\w+)`', sp)); ok.append(('%d labels quoted in SPLIT_PLAN.md exist in the paper' % len(used), len(used) > 8 and used <= lab))
+    size = sum((W/('s31_k2_pos_%s.json' % f)).stat().st_size for f in ('uniform_2_37', 'point_38')); ok.append(('two k=2 certificates have 54 KB', round(size/1000) == 54 and '54 KB' in sp))
+    rows = re.findall(r'^\| (\d) \| (\d+) \| (\d+) \| (\d+) \| .*?\| (Lean 4) \|$', zh, re.M); ok.append(('threshold table of the article', [tuple(map(int, x[:4])) for x in rows] == [(4, 4, 4, 4), (5, 6, 5, 6), (6, 8, 7, 8), (7, 11, 9, 11), (8, 14, 11, 14)]))
+    rows = re.findall(r'^\| (\d) \| `n ≥ (\d+)` \| `n ≥ (\d+)` \| Lean \|$', rd, re.M); ok.append(('threshold table of README.md', [tuple(map(int, x)) for x in rows] == [(4, 4, 4), (5, 6, 5), (6, 8, 7), (7, 11, 9), (8, 14, 11)]))
+    rows = re.findall(r'^\$(\d)\$ & \$(\d+)\$ & \$(\d+)\$ & \$(\d+)\$ & .*? & Lean & ', TEX, re.M); ok.append(('threshold table of the paper', [tuple(map(int, x)) for x in rows] == [(4, 4, 4, 4), (5, 6, 5, 6), (6, 8, 7, 8), (7, 11, 9, 11), (8, 14, 11, 14)]))
+    tn = [x for x in ('12888', '8176', '6205739', '4822582619', '5503601250000') if not (x in zh and x in rd and x in TEX)]; ok.append(('k=3..6 numbers agree in all three texts', not tn)); return ok, []
 
 # ---------------------------------------------------------------- structure
 STD = set('''documentclass usepackage newcommand renewcommand newif ifmSevenLean mSevenLeantrue DeclareRobustCommand DeclareMathOperator theoremstyle newtheorem title author address email date subjclass keywords
 begin end maketitle setcounter tableofcontents section subsection appendix label ref eqref cite item caption centering small footnotesize toprule midrule bottomrule addlinespace bibliographystyle bibliography url texttt textcolor textbf textup emph
 raggedright arraybackslash arraystretch texorpdfstring qedhere fi else mathbb mathbf mathrm left right lVert rVert langle rangle lambda dots cdots frac tfrac dfrac sum prod sqrt cos sin csc pi rho kappa beta mu nu omega Omega upsilon varepsilon
 epsilon zeta eta xi psi Psi varphi phi Phi theta Theta tau sigma Sigma Delta delta gamma alpha pm mp ge le ne in notin subset cdot times oplus otimes perp succeq preceq infty approx equiv mid to hookrightarrow quad qquad Big big Bigg bigg Bigl Bigr bigl bigr
-overline bar hat widehat binom tbinom substack max min sup inf limsup liminf lim lceil rceil lfloor rfloor pmatrix aligned begingroup endgroup Longleftrightarrow cong ell textcolor operatorname not cap cup ast hline bmod circ nabla log det setminus mapsto forall exists iff dim ker hfill noindent par emptyset Pi mathcal S alph arabic roman text textwidth leftrightarrow deg'''.split())
+overline bar hat widehat binom tbinom substack max min sup inf limsup liminf lim lceil rceil lfloor rfloor pmatrix aligned begingroup endgroup Longleftrightarrow cong ell textcolor operatorname not cap cup ast hline bmod circ nabla log det setminus mapsto forall exists iff dim ker hfill noindent par emptyset Pi mathcal S alph arabic roman text textwidth leftrightarrow deg ldots leavevmode ln prec varsigma multline scriptsize'''.split())
 def structure():
     ok = []; add = lambda l, c, d='': ok.append((l+(': '+str(d) if d else ''), bool(c)))
     ct = {k.strip() for g in re.findall(r'\\cite(?:\[[^\]]*\])?\{([^}]*)\}', BODY) for k in g.split(',')}; keys = re.findall(r'^@\w+\{([^,]+),', BIB, re.M)
@@ -322,13 +450,13 @@ def structure():
     df = set(re.findall(r'\\(?:re)?newcommand\{\\(\w+)\}', BODY)) | set(re.findall(r'\\Declare\w+\{\\(\w+)\}', BODY)); us = set(re.findall(r'\\([A-Za-z]+)', BODY.replace('\\\\', ' '))); add('no unknown macro', us <= STD | df, sorted(us-STD-df)); add('no unused own macro', all(len(re.findall(r'\\%s(?![A-Za-z])' % x, BODY)) > 1 for x in df), [x for x in df if len(re.findall(r'\\%s(?![A-Za-z])' % x, BODY)) < 2])
     pre, doc = BODY.split('\\begin{document}'); add('no fillin; placeholders only in the author block', 'fillin' not in TEX and '\\placeholder' not in doc and pre.count('\\placeholder{') == 6 and 'TODO' not in TEX and 'commit hash]' not in BIB, pre.count('\\placeholder{'))
     ban = re.findall(r'\b(clearly|obviously|it is easy to see|straightforward(?:ly)?|similarly|left to the reader|world-first|breakthrough|historic\w*|remarkabl\w+|groundbreaking|landmark|for the first time in history|unprecedented)\b', doc, re.I); add('no banned or promotional wording', not ban, ban)
-    add('m=7 flag', '\\mSevenLeantrue' in pre); add('dated novelty wording', 'to our knowledge as of' in re.sub(r'\s+', ' ', doc) and doc.count('new to our knowledge')+len(re.findall(r'new to\s+our knowledge', doc)) >= 4)
+    add('dated novelty wording', 'to our knowledge as of' in re.sub(r'\s+', ' ', doc) and doc.count('new to our knowledge')+len(re.findall(r'new to\s+our knowledge', doc)) >= 4)
     return ok
 # pattern names, the year in 'second half of 2026', and 2^6/720, 3^6/720 (recomputed in the octahedron check)
 STRUCT = {'123456', '1234567', '2026', '6/720'}
 def coverage(vals):
     """every printed fraction with an entry >= 100, every integer >= 1000 and every decimal must have been recomputed"""
-    doc = BODY[BODY.index('\\begin{document}'):BODY.index('\\bibliographystyle')]; doc = re.sub(r'\\texttt\{[^}]*\}|\\(?:label|ref|eqref|cite|url)(?:\[[^\]]*\])?\{[^}]*\}|December\s*~?22, 2026|\\date\{[^}]*\}|p\{[\d.]+\\textwidth\}|\{\\arraystretch\}\{[\d.]+\}', ' ', doc); vs = {str(v).lstrip('-') for v in vals}; miss = set(); cnt = 0
+    doc = BODY[BODY.index('\\begin{document}'):BODY.index('\\bibliographystyle')]; doc = re.sub(r'\\texttt\{[^}]*\}|\\(?:label|ref|eqref|cite|url)(?:\[[^\]]*\])?\{[^}]*\}|December\s*~?2[23], 2026|\\date\{[^}]*\}|p\{[\d.]+\\textwidth\}|\{\\arraystretch\}\{[\d.]+\}', ' ', doc); vs = {str(v).lstrip('-') for v in vals}; miss = set(); cnt = 0
     fr = {a+'/'+b for a, b in re.findall(r'\\[td]?frac\{(\d+)\}\{(\d+)\}', doc)} | {a+'/'+b for a, b in re.findall(r'(?<![\d.])(\d+)/(\d+)(?![\d.])', doc)}
     for x in fr:
         if max(map(int, x.split('/'))) >= 100: cnt += 1; (x in vs or x in STRUCT) or miss.add(x)
@@ -339,8 +467,8 @@ def coverage(vals):
 def run(job):
     t = time.time(); f, a = job; o, p = globals()[f](*a); return f, o, p, round(time.time()-t, 1)
 if __name__ == '__main__':
-    t0 = time.time(); jobs = [('t_wv', w) for w in WV[::-1]]+[('upper_row', (m, n, b, k*k, e*e, c, k, e)) for m, n, b, k, e, c in UPR[::-1]]+[('upper_row', (m, n, b, K, E, c)) for m, n, b, c, K, E in UPS[::-1]]+[('lower_row', r) for r in LOW[::-1]]+[(f, ()) for f in ('t_k2', 't_scalar', 't_78', 't_w55', 't_family2', 't_lean')]
-    checks = structure(); vals = []; tm = {}
+    t0 = time.time(); early = ('t_n39', 't_twosign', 't_k2', 't_desa', 't_chain'); jobs = [('t_wv', w) for w in WV[::-1]]+[('upper_row', (m, n, b, k*k, e*e, c, k, e)) for m, n, b, k, e, c in UPR[::-1]]+[('upper_row', (m, n, b, K, E, c)) for m, n, b, c, K, E in UPS[::-1]]+[('lower_row', r) for r in LOW[::-1]]+[(f, ()) for f in ('t_n39', 't_twosign', 't_k2', 't_desa', 't_chain', 't_k3', 't_lean', 't_scalar', 't_78', 't_w55', 't_family2', 't_k2pos', 't_docs')]
+    jobs.sort(key=lambda z: z[0] not in early); checks = structure(); vals = []; tm = {}
     with ProcessPoolExecutor(6) as ex:
         for f, o, p, s in ex.map(run, jobs): checks += o; vals += p; tm[f] = max(tm.get(f, 0), s)
     dec = lambda c: {'%.*f' % (d, abs(float(c))) for d in range(2, 7)}

@@ -147,3 +147,30 @@
 - "(kernel) excessive memory consumption" in the generated `decide +kernel` modules came from checking theorems in parallel. `set_option Elab.async false` keeps each module below about 3 GB; raising the limit to 6000 MB did not help.
 - Unifying `us ++ vs` with `rgsFrom ...` in the frame assembly times out. Pass the list equality as a separate `by decide +kernel` argument.
 - An import-removal trial that fails with "Unknown option linter..." or "unknown tactic" does not show that the import is needed. Repeat it with `Mathlib.Tactic` in a scratch copy.
+
+## Step 33: general-m upper-side bound in Lean (`UpperBoundFactor3`)
+- RESOLVED: `UpperBoundFactor3.target_proof` (upper bound fails for m >= 7, m <= n < 3/(1 - cos(2 pi/m)), d >= n(n-1)/2). Statement frozen, hash in `s33_upperfactor3_sha256.txt`.
+- Do not expand vectors in the w_lk. Track only the entries at unused indices; they are constant, and the recursion closes on (s, t) with c = 1 - kappa^2 t.
+- With `open Matrix`, `one_mul`, `mul_one` and `Finset.sum_mul` fail on non-square matrices; use `Matrix.one_mul`, `Matrix.mul_one`, `Matrix.sum_mul`. The Schur complement lemma is `PosDef.fromBlocks₂₂`, not `PosSemidef.fromBlocks₂₂` as the Mathlib docstring says.
+- An import trial that substitutes `Mathlib.Tactic` is uninformative for trigonometry, since `Mathlib.Tactic` imports it.
+
+## Step 36: k = 2 positive side in Lean (`WeakVarK2Pos`)
+- RESOLVED: `WeakVarK2Pos.target_proof` (k = 2 holds for 2 <= n <= 38, all d; for d >= 1 + n(n-1) it holds iff n <= 38). Statement frozen, hash in `s36_weakvark2pos_sha256.txt`.
+- No table of kernel values is needed: each pair of words occurs in the coefficient of one word only, so `coefZ` evaluates the families directly. This keeps the Lean source at 0.3 MB.
+- Weight chunks of `decide +kernel` by words x cuts, not by words: short words have up to five cuts, and a chunk of 160 words of length <= 6 exceeded 4096 MB. With 100 word-cuts per theorem a module needs about 1.2 GB and 10 s. Build with `LEAN_NUM_THREADS=8`.
+- Lemmas `PosForm.add` declared in another namespace do not give dot notation on `RechtReL7Core.PosForm`. A line break before `+kernel` is a syntax error.
+- With other Lean processes running, `audit_lean.py` again reported a false "failed to read file". Run it alone.
+
+## Step 39: failure for all k >= 61 and for all k >= 2 at large n in Lean (`WeakVarAllK`)
+- RESOLVED: `WeakVarAllK.target_proof`. Statement frozen, hash in `s39_weakvarallk_sha256.txt`.
+- The step 37 staging copy of `TwoSign.lean` had never compiled (last rewrite failed). Build staged files before relying on them.
+- All rows n = 140..285 in one `decide +kernel` exceeded 4096 MB. Chunks of 16 rows with `Elab.async false` stay below the limit. For 61 <= k <= 86 one pass per n decides all k, so no list of pairs (n, k) is needed.
+- Hop chain: with b = 4/5, g_i = 1/(64 i^2) and jump weight 2^-18 one integer recursion covers k = 2..60 (weights at most 0.843). At k = 60 the condition on 2^(31k) has 1 bit of slack, so changing these constants breaks it.
+- `Function.Injective t` picks up different decidability instances for `α ⊕ γ` and for a general type. Put the sum over injective words into a definition (`injSum`) and state the unfolding lemma for any instance.
+- `push_cast` evaluates numeric powers such as `2 ^ 18` and then no longer matches; use `rwa [Nat.cast_pow, Nat.cast_ofNat]`.
+
+## Step 40: seal of the paper, README and articles
+- RESOLVED: `src/check_unified_paper.py` (242 checks) covers the paper, `README.md`, `paper/SPLIT_PLAN.md` and the Chinese article; `src/s40_negative_controls.py` plants 12 errors, all rejected.
+- eq subsol is an equality at r = 0: a float test needs a rounding tolerance. It is not an error in the paper.
+- `s39_check.json` reports FAIL only for the import trial of `Mathlib.Tactic.Linarith` in `Urn.lean` ("unknown tactic"). That trial is uninformative (see step 30); build, audit and axioms pass.
+- A clone is complete only with the untracked files listed in `step40_seal_report.md`; `AutoMath.lean` imports `AutoMath.RechtReP0Core`, whose root file had never been committed.

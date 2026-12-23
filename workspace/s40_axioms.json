@@ -1,0 +1,141 @@
+{
+ "build": "All targets up-to-date (8280 jobs).",
+ "lean_sources_sha256": "5ba65572d5adc757b28f46cd0d9e0264fe104cd4fbfc26fc77de946d9781e1f4",
+ "axioms": {
+  "RechtRe4.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe4.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe5.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe5.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe5Upper.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe5Upper.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe6.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe6.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe7.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe7.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe8.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "RechtRe8.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "UpperBoundFactor3.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "UpperBoundFactor3.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVar77.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVar77.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarK2.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarK2.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarK2Sharp.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarK2Sharp.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarK2Pos.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarK2Pos.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarSmallBand.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarSmallBand.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarAllK.target_proof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarAllK.hypotheses_nonvacuous": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WeakVarK2Sharp.lemmaK": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "step": 40,
+ "status": "DONE_NOT_COMPILED",
+ "verdict": "PASS",
+ "paper": {
+  "file": "paper/recht_re_unified.tex",
+  "compiled": false,
+  "reason": "no TeX installation on this machine",
+  "placeholders_left": 6
+ },
+ "checker": {
+  "script": "src/check_unified_paper.py",
+  "checks": 242,
+  "failed": [],
+  "exit_code": 0,
+  "json": "workspace/step40_paper_checks.json"
+ },
+ "negative_controls": {
+  "script": "src/s40_negative_controls.py",
+  "planted": 12,
+  "rejected": 12
+ },
+ "lean": {
+  "main_developments": 13,
+  "shared_cores": 2,
+  "files": 919,
+  "build": "All targets up-to-date (8280 jobs).",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "lean_files_touched": false,
+  "statement_sha256": {
+   "RechtRe4": "8fdd6efbdf0f7f79e9a596b4536aed1b83b185560712e0c0f3cd7e1a4d935dd9",
+   "RechtRe5": "354b5d69189896e00bb2167a9936722d48ccec6dde507fe23fa801ac833a99af",
+   "RechtRe5Upper": "08d6b28447d70f90837fd10c9b1406fad33e0e86f6161bae192d432ac922e111",
+   "RechtRe6": "ef333f82ff755fd54aabf1183ca31f5a5d6f273475157dc6438d22f3056fb6f8",
+   "RechtRe7": "a3464978f664c1f9d8b75f88d866dffcad54d7fcd03661e887b08d88ded6c49c",
+   "RechtRe8": "e58becff99f19927428abdc02f54750c686e3de1041b80869f1ce8f9ac592569",
+   "UpperBoundFactor3": "d74f30418de67c57c726cecf9578b88692fa6c795408a84e58dc99baafcaa47d",
+   "WeakVar77": "cd869fe15109d505f58f49d85d3112b89ededfb68b9090416987ec3866aa9f24",
+   "WeakVarK2": "bf9871984621c0945364fcdd78dcd5eb6bc4d54f33e55f2004a7a200047fa619",
+   "WeakVarK2Sharp": "710af3d3b25dd5b00d9efe1f961cf1863fe3f10126a53ea3db9dae3755c123cb",
+   "WeakVarK2Pos": "1eee393002a5c4ac9119c0a3bc7c07448b9f079c10e3c184f51a7ea2c3c09a13",
+   "WeakVarSmallBand": "8f325e59e8ca2137baa1a1d85d463538c0c8b7f557af515a1ba90d9f753dae23",
+   "WeakVarAllK": "df117fea6211398b849f9f697f0865787ded98a5dc0069d873d2edb7dc42d126"
+  }
+ },
+ "must_commit": [
+  "AutoMath/RechtReP0Core.lean",
+  "paper/SPLIT_PLAN.md",
+  "src/s40_module_tables.py",
+  "src/s40_axioms.py",
+  "src/s40_negative_controls.py",
+  "workspace/s40_axioms.json",
+  "workspace/s32_k3_all_n.json",
+  "workspace/s32_k3_cert_n{3..77}.json"
+ ],
+ "open_items": [
+  "compile the paper",
+  "fill six author placeholders",
+  "literature search for the symmetrized inequality with k >= 3"
+ ],
+ "not_formalized": [
+  "k=3",
+  "k=4,5,6 examples",
+  "n=50,51 in dimension 50",
+  "order n^(-3/2)",
+  "sharpness of Lemma K",
+  "slope gamma_*",
+  "lower side for general m"
+ ],
+ "committed": false,
+ "report": "workspace/step40_seal_report.md"
+}
