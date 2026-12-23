@@ -1,0 +1,817 @@
+{
+ "modules": 58,
+ "checked": [
+  "Check.lean",
+  "Criterion.lean",
+  "Defs.lean",
+  "Frames.lean",
+  "Identity.lean",
+  "Reduction.lean",
+  "Solution.lean",
+  "Statement.lean",
+  "UCert.lean",
+  "UData.lean",
+  "UPos0.lean",
+  "UPos1.lean",
+  "UWords0.lean",
+  "UWords1.lean",
+  "UWords2.lean",
+  "VCert.lean",
+  "VData.lean",
+  "VPos0.lean",
+  "VWords0.lean",
+  "VWords1.lean",
+  "VWords10.lean",
+  "VWords11.lean",
+  "VWords12.lean",
+  "VWords13.lean",
+  "VWords14.lean",
+  "VWords15.lean",
+  "VWords16.lean",
+  "VWords17.lean",
+  "VWords18.lean",
+  "VWords19.lean",
+  "VWords2.lean",
+  "VWords20.lean",
+  "VWords21.lean",
+  "VWords22.lean",
+  "VWords23.lean",
+  "VWords24.lean",
+  "VWords25.lean",
+  "VWords26.lean",
+  "VWords27.lean",
+  "VWords28.lean",
+  "VWords29.lean",
+  "VWords3.lean",
+  "VWords30.lean",
+  "VWords31.lean",
+  "VWords32.lean",
+  "VWords33.lean",
+  "VWords34.lean",
+  "VWords35.lean",
+  "VWords36.lean",
+  "VWords37.lean",
+  "VWords38.lean",
+  "VWords4.lean",
+  "VWords5.lean",
+  "VWords6.lean",
+  "VWords7.lean",
+  "VWords8.lean",
+  "VWords9.lean",
+  "Words.lean"
+ ],
+ "tokens": [],
+ "build_warnings": [],
+ "build_completed": true,
+ "import_trials": 114,
+ "trials_now": 1,
+ "unused_imports": [],
+ "unclear": [],
+ "imports": [
+  {
+   "file": "Criterion.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Identity",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `Cert`"
+  },
+  {
+   "file": "Criterion.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Reduction",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.WeakVarK2`"
+  },
+  {
+   "file": "Defs.lean",
+   "import_": "public import AutoMath.RechtReL7Core.Defs",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "Identity.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Frames",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `Good`"
+  },
+  {
+   "file": "Identity.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Words",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `Cert`"
+  },
+  {
+   "file": "Solution.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Statement",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `TargetProp`"
+  },
+  {
+   "file": "Solution.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Criterion",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `weakVarHolds_of_valid`"
+  },
+  {
+   "file": "Solution.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UCert",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `validU`"
+  },
+  {
+   "file": "Solution.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VCert",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `validV`"
+  },
+  {
+   "file": "Solution.lean",
+   "import_": "public import AutoMath.WeakVarK2Sharp.Solution",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `WeakVarK2Sharp.target_proof`"
+  },
+  {
+   "file": "Statement.lean",
+   "import_": "public import AutoMath.WeakVarK2.Statement",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.WeakVarK2`"
+  },
+  {
+   "file": "UData.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Defs",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "UPos0.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UData",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `matU0`"
+  },
+  {
+   "file": "UPos0.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Check",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `bernCheck`"
+  },
+  {
+   "file": "UPos1.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UData",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `matU8`"
+  },
+  {
+   "file": "UPos1.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Check",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `bernCheck`"
+  },
+  {
+   "file": "UWords0.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "UWords1.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "UWords2.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VData.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Defs",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VPos0.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `matV0`"
+  },
+  {
+   "file": "VPos0.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Check",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown constant `AutoMath.RechtReL7Core.Fam.Pos`"
+  },
+  {
+   "file": "VWords0.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords1.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords10.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords11.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords12.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords13.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords14.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords15.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords16.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords17.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords18.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords19.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords2.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords20.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords21.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords22.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords23.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords24.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords25.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords26.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords27.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords28.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords29.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords3.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords30.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords31.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords32.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords33.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords34.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords35.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords36.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords37.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords38.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords4.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords5.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords6.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords7.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords8.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "VWords9.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VData",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "Words.lean",
+   "import_": "public import AutoMath.RechtReL7Core.Gram",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `starRHS_map`"
+  },
+  {
+   "file": "Words.lean",
+   "import_": "public import AutoMath.RechtReL7Core.Identity",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `words`"
+  },
+  {
+   "file": "Words.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Defs",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `letters`"
+  },
+  {
+   "file": "Check.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.Identity",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "Frames.lean",
+   "import_": "public import AutoMath.RechtReL7Core.L7Bridge",
+   "needed": true,
+   "first_error": ": unknown namespace `Finset`"
+  },
+  {
+   "file": "Reduction.lean",
+   "import_": "public import AutoMath.WeakVarK2Sharp.LemmaK",
+   "needed": true,
+   "first_error": ": unknown namespace `Matrix.Norms.L2Operator`"
+  },
+  {
+   "file": "Reduction.lean",
+   "import_": "public import AutoMath.RechtReL7Core.SDD",
+   "needed": true,
+   "first_error": ": unknown namespace `AutoMath.RechtReL7Core`"
+  },
+  {
+   "file": "Reduction.lean",
+   "import_": "public import Mathlib.Analysis.InnerProductSpace.Positive",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `posSemidef_iff_eq_sum_vecMulVec.mp`"
+  },
+  {
+   "file": "UCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UPos0",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `posU0`"
+  },
+  {
+   "file": "UCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UPos1",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `posU8`"
+  },
+  {
+   "file": "UCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UWords0",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkU5_00`"
+  },
+  {
+   "file": "UCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UWords1",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkU6_010`"
+  },
+  {
+   "file": "UCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.UWords2",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkU6_012`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords0",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV5_00`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords1",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV5_010`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords2",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV6_0010`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords3",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV6_0102`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords4",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV6_0120`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords5",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV6_0123`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords6",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_00120`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords7",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_00121`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords8",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_01020`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords9",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_01023`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords10",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_01120`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords11",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_01201`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords12",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_01212`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords13",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_01223`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords14",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV7_01232`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords15",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_00010`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords16",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_00012`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords17",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_00102`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords18",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_00112`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords19",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_001230`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords20",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_001231`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords21",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_01002`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords22",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_01012`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords23",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_010230`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords24",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_010231`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords25",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_01102`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords26",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_01112`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords27",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_011230`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords28",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_011231`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords29",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012030`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords30",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012031`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords31",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012130`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords32",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012131`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords33",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012230`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords34",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012231`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords35",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012303`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords36",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012314`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords37",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012330`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VWords38",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `walkV8_012341`"
+  },
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VPos0",
+   "needed": true,
+   "first_error": "(lean.unknownIdentifier): Unknown identifier `posV11`"
+  }
+ ],
+ "sha256": {
+  "Check.lean": "1970b7ae6b766a81a4167e2636712487da0381417a13ac6544fc0cbd085aaf9e",
+  "Criterion.lean": "4c95f8de2985e127216ce815bf2aa36c18d49e009669ee54475515150448e7e6",
+  "Defs.lean": "5b7e81b256955ffbdcf60a757c10f989ba56fc78fa5952b0383a2af84088b75f",
+  "Frames.lean": "803c0a75ee57ca87bde495589d1d742c01b22567b6dba76d21c74d3313dd81a6",
+  "Identity.lean": "63880458aab4d93a15a23cb1791d28bc26acacd9749695068a39505e0ac9ac38",
+  "Reduction.lean": "aa02e48910621ac0f5359c437b23e10d478a011db80ff84c1a96bd137b2a93f9",
+  "Solution.lean": "8ffb1b6504e8942a314df63eb835a35fafe90f767b1e8227edaaa8b1e2c8ce50",
+  "Statement.lean": "1eee393002a5c4ac9119c0a3bc7c07448b9f079c10e3c184f51a7ea2c3c09a13",
+  "UCert.lean": "827c89784f4dc20cf4f9ff2ab9db50ac5008613053ba1a67f89ff6b36ac1187b",
+  "UData.lean": "ac09c68d7bdfde902b0be27117550272c5f81897594b81d72b965ed4bf424a33",
+  "UPos0.lean": "71c41051eb23983b852111818ce42675ca81c74fa0923634a778dd0ee60cc866",
+  "UPos1.lean": "1c6c943eac962ce32ee95d662f2ce48edac1b02f15cd891e6dadba8b7134efb4",
+  "UWords0.lean": "65e6bc8826f880d80baa595f27c82938a11cc1fca7fe65af1ad58dd2e1104257",
+  "UWords1.lean": "28295b24a7cac131e1ad67053ae7ade07bcdfc655d8ec80daa2089c6e8a3292a",
+  "UWords2.lean": "1e3325b08a23bbde0b94f53a700a097a698c404bf919e567cb917fe5767ed4c5",
+  "VCert.lean": "9245b8250b6df9645c82ccf98d530193c8ec0d23d2940c54f60dfc0196ccb0bb",
+  "VData.lean": "fd6eb9c28cc43e70dc1ff237dc3ce51ed990b814810e1fc56fe85ebbc8b75edb",
+  "VPos0.lean": "177b6ad3cfd2e0935d91cd78f9da1a1f92ff23cc18da8787e724c453743b0731",
+  "VWords0.lean": "8314645a1896c9f5475d2c8d077e6a2660f3eb215457b0d7ee548db4796e87c5",
+  "VWords1.lean": "f59b2a6cac938afbdeb73a076c20d87bfc4a745d5b09cb7ac2f1e0b788562cdc",
+  "VWords10.lean": "0d69269d1787e0dc6a3be5e084af8b6544dbaecbb513e964771a110d86183476",
+  "VWords11.lean": "b743a368b9adef2ad73806e3d2a8fc89e6aca94a83705e9bd8bb95140e825e61",
+  "VWords12.lean": "5c770a6d8bee682ccc4eb37d47ab11dd1e6a0d632bcfccfaade8bf0381174e18",
+  "VWords13.lean": "e6cb843baf93622bf6864145f088a30c7a92bf572666adad8541712b2053366e",
+  "VWords14.lean": "65a8cfbb6670905aecddb8f712ee309676699bd99e02ae4d8183f560ec967c24",
+  "VWords15.lean": "73d873f87ac3c0f7a674d9e7906995b3e69f96ff3e12f28313a45071f6614865",
+  "VWords16.lean": "33277300448f85a4f1464ec2a2b11690c93db46ab8b2d7e2bfd27cc65d5c70cb",
+  "VWords17.lean": "d394127ca4d295e75c9b76c733a14e1f86e87b272553ad5ceb1b621eff0bed78",
+  "VWords18.lean": "ded3f1c972e57d99515f8950a7a6743957f6b364aa89537e9a75befa203284b6",
+  "VWords19.lean": "512c536d24d781676764a2b3ab42aff78b5c12565135f80f3fa31572be1a21dc",
+  "VWords2.lean": "f42659043d216fb303f35fe30bfb9db31873085ffb64c16b14a29909b20e2f59",
+  "VWords20.lean": "bd83b12ea9672f2e7c0086344f01a07f7166885a11a03e35d0b62f05166bb6cd",
+  "VWords21.lean": "5e0ba9948549fb34455f9db4c3ccc7bcddd07b0d7765d4fc4cbc4f7d12e2e41e",
+  "VWords22.lean": "de4d5ebd40b40f8f5322e4b3e9c6c73f53a49e7e3f5c8f16fc861d412a7eaa2f",
+  "VWords23.lean": "cc89caeda76dcf71ee243eef4df0c4748320bd7e47537ba4f3f15d86853da474",
+  "VWords24.lean": "f17de65355b287ba3f9ada4f9010a20c87f8df55c3fc036a0c188b8b00ea1879",
+  "VWords25.lean": "8d67f4e97ee30ae7301486db35d1f3b6142ffcb5fb987920521962c0c8208697",
+  "VWords26.lean": "b047813fb724900ce7be56630711a7f9663971fd614035bf09e45e269a37ed54",
+  "VWords27.lean": "41782bda081e6f008be2154f36590460c22abb49fae7e47151c4acc505198a07",
+  "VWords28.lean": "9e2a0f91281692645ac8845f4809eb9cb87e10333881c18a845d419e9ecceb9c",
+  "VWords29.lean": "b57026ace2cffad1e29be8b6ded90c77c2ed989548645d92fba92cf1499c6e1d",
+  "VWords3.lean": "c2786de1a109f7451b94cb969f57f2efc2e926284bb84c84d9015ff2d0daac4c",
+  "VWords30.lean": "b9f465a33fdefa2b26c7365f2b5ca776519b18003cebd0f51d665d33bb824c01",
+  "VWords31.lean": "cdcd1a94d8b5b91f7feceb78fa53490f0ef2f901c89f9bcdd0ed2c4d8728de72",
+  "VWords32.lean": "df7a29dd9343db5ea25da6919992ad68b9b70d31b3c9a4ddcc8f03e5e1532df9",
+  "VWords33.lean": "ed6475ee59388c9b10e078f2fb235dfbc5ae54df71c2387a8c4c831067dc83ec",
+  "VWords34.lean": "611f2ae02f4f2b6d10f658c4ff2c0aa05422a8ebcf36dcac308f86960e4245ee",
+  "VWords35.lean": "131d28ddcf58eb6f0ba3c399d66f907e93051822636a12869940de2b30fa2e80",
+  "VWords36.lean": "ef589f6a25c91277b192f8836339165e8cfcccb9eaf34e60caa110cc4c83c62c",
+  "VWords37.lean": "f4a5385a031ed2cc6e48508fbcdee2220a85ad0a1565587fee2b2b560ac61677",
+  "VWords38.lean": "e723f2eba1264fa7e1f395d274635cb1de078ef81146c4e8a61340057c4c47b7",
+  "VWords4.lean": "884aa0954bef1d63dd5164ddc9313f365e3b150d191a54b62318eba336d42712",
+  "VWords5.lean": "1e48b2a09db539e2d281c849126710a5a2d80234d3cc7b8f8b3d762f3218bac1",
+  "VWords6.lean": "47b25845b09a165b94eacc407306a8c2c60ae260bf7276fcbd3f6f85e2196852",
+  "VWords7.lean": "6e34a8ceba6f1c0a5d78a9bad649d0df815109f51b6c0601730b3dff28378159",
+  "VWords8.lean": "1f6430ef3714c9d60945f781f88354e7f91144a38c4110fbffb6bb8db8ac22a8",
+  "VWords9.lean": "c775b3c21cb5181e842c3ae4bb04b2d8d44a363b1f5d2c3a9bc6703f896eda96",
+  "Words.lean": "c130c83769751dcc2bcc66c25492f75f9219cd5598f2c67f4c78dcf837554a04"
+ },
+ "passed": true
+}

@@ -21,3 +21,5 @@ import AutoMath.RechtRe8.Statement
 import AutoMath.RechtRe8.Solution
 import AutoMath.UpperBoundFactor3.Statement
 import AutoMath.UpperBoundFactor3.Solution
+import AutoMath.WeakVarK2Pos.Statement
+import AutoMath.WeakVarK2Pos.Solution

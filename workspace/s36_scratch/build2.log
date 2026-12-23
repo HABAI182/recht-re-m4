@@ -1,0 +1,63 @@
+✔ [6413/6463] Built AutoMath.WeakVarK2Pos.UWords0 (10s)
+✔ [6415/6463] Built AutoMath.WeakVarK2Pos.UWords1 (10s)
+✔ [6417/6463] Built AutoMath.WeakVarK2Pos.UWords2 (10s)
+✔ [6419/6463] Built AutoMath.WeakVarK2Pos.VWords6 (10s)
+✔ [6421/6463] Built AutoMath.WeakVarK2Pos.VWords7 (10s)
+✔ [6423/6463] Built AutoMath.WeakVarK2Pos.VWords8 (10s)
+✔ [6425/6463] Built AutoMath.WeakVarK2Pos.VWords9 (10s)
+✔ [6427/6463] Built AutoMath.WeakVarK2Pos.VWords10 (10s)
+✔ [6433/6471] Built AutoMath.WeakVarK2Pos.VWords0 (10s)
+✔ [6435/6471] Built AutoMath.WeakVarK2Pos.VWords1 (10s)
+✔ [6437/6471] Built AutoMath.WeakVarK2Pos.VWords2 (10s)
+✔ [6439/6471] Built AutoMath.WeakVarK2Pos.VWords3 (10s)
+✔ [6443/6473] Built AutoMath.WeakVarK2Pos.VWords11 (10s)
+✔ [6447/6477] Built AutoMath.WeakVarK2Pos.VWords4 (12s)
+✔ [6449/6477] Built AutoMath.WeakVarK2Pos.VWords5 (12s)
+✔ [6451/6477] Built AutoMath.WeakVarK2Pos.VWords12 (13s)
+✔ [6452/6477] Built AutoMath.WeakVarK2Pos.VWords16 (8.4s)
+✔ [6453/6477] Built AutoMath.WeakVarK2Pos.VWords17 (8.3s)
+✔ [6457/6479] Built AutoMath.WeakVarK2Pos.VWords18 (8.4s)
+✔ [6459/6485] Built AutoMath.WeakVarK2Pos.VWords13 (12s)
+✔ [6461/6485] Built AutoMath.WeakVarK2Pos.VWords14 (12s)
+✔ [6463/6485] Built AutoMath.WeakVarK2Pos.VWords15 (12s)
+✔ [6465/6489] Built AutoMath.WeakVarK2Pos.UPos0 (16s)
+✔ [6467/6489] Built AutoMath.WeakVarK2Pos.VPos0 (17s)
+✔ [6469/6491] Built AutoMath.WeakVarK2Pos.UPos1 (11s)
+✔ [6471/6493] Built AutoMath.WeakVarK2Pos.VWords21 (8.6s)
+✔ [6473/6493] Built AutoMath.WeakVarK2Pos.VWords22 (8.7s)
+✔ [6474/6495] Built AutoMath.WeakVarK2Pos.VWords20 (11s)
+✔ [6477/6497] Built AutoMath.WeakVarK2Pos.VWords19 (15s)
+✔ [6479/6499] Built AutoMath.WeakVarK2Pos.VWords25 (8.7s)
+✔ [6481/6501] Built AutoMath.WeakVarK2Pos.VWords23 (15s)
+✔ [6483/6503] Built AutoMath.WeakVarK2Pos.VWords26 (8.6s)
+✔ [6485/6505] Built AutoMath.WeakVarK2Pos.UCert (7.9s)
+✔ [6487/6507] Built AutoMath.WeakVarK2Pos.VWords24 (11s)
+✔ [6489/6509] Built AutoMath.WeakVarK2Pos.VWords29 (11s)
+✔ [6491/6511] Built AutoMath.WeakVarK2Pos.VWords27 (15s)
+✔ [6493/6515] Built AutoMath.WeakVarK2Pos.VWords30 (11s)
+✔ [6495/6515] Built AutoMath.WeakVarK2Pos.VWords32 (11s)
+✔ [6498/6531] Built AutoMath.WeakVarK2Pos.VWords28 (20s)
+✔ [6514/6531] Built AutoMath.WeakVarK2Pos.VWords34 (12s)
+✔ [6516/6531] Built AutoMath.WeakVarK2Pos.VWords35 (12s)
+✔ [6518/6531] Built AutoMath.WeakVarK2Pos.VWords31 (19s)
+✔ [6520/6531] Built AutoMath.WeakVarK2Pos.VWords33 (19s)
+✔ [6522/6531] Built AutoMath.WeakVarK2Pos.VWords36 (12s)
+✔ [6524/6531] Built AutoMath.WeakVarK2Pos.VWords38 (13s)
+✔ [6526/6531] Built AutoMath.WeakVarK2Pos.VWords37 (31s)
+✖ [6528/6531] Building AutoMath.WeakVarK2Pos.VCert (7.5s)
+trace: .> LEAN_PATH=D:\AutoMath\recht_re4\.lake\packages\Cli\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\batteries\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\Qq\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\aesop\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\proofwidgets\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\importGraph\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\LeanSearchClient\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\plausible\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\packages\mathlib\.lake\build\lib\lean;D:\AutoMath\recht_re4\.lake\build\lib\lean c:\Users\18769\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe D:\AutoMath\recht_re4\AutoMath\WeakVarK2Pos\VCert.lean -o D:\AutoMath\recht_re4\.lake\build\lib\lean\AutoMath\WeakVarK2Pos\VCert.olean -i D:\AutoMath\recht_re4\.lake\build\lib\lean\AutoMath\WeakVarK2Pos\VCert.ilean -c D:\AutoMath\recht_re4\.lake\build\ir\AutoMath\WeakVarK2Pos\VCert.c --setup D:\AutoMath\recht_re4\.lake\build\ir\AutoMath\WeakVarK2Pos\VCert.setup.json --json
+error: AutoMath/WeakVarK2Pos/VCert.lean:530:7: Unknown identifier `kernel`
+error: AutoMath/WeakVarK2Pos/VCert.lean:529:86: Expected type must not contain metavariables
+  ?m.51
+error: AutoMath/WeakVarK2Pos/VCert.lean:546:7: Unknown identifier `kernel`
+error: AutoMath/WeakVarK2Pos/VCert.lean:545:86: Expected type must not contain metavariables
+  ?m.224
+error: AutoMath/WeakVarK2Pos/VCert.lean:551:7: Unknown identifier `kernel`
+error: AutoMath/WeakVarK2Pos/VCert.lean:550:86: Expected type must not contain metavariables
+  ?m.280
+error: AutoMath/WeakVarK2Pos/VCert.lean:556:7: Unknown identifier `kernel`
+error: AutoMath/WeakVarK2Pos/VCert.lean:555:86: Expected type must not contain metavariables
+  ?m.336
+Some required targets logged failures:
+- AutoMath.WeakVarK2Pos.VCert
+error: build failed

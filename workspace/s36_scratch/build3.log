@@ -1,0 +1,11 @@
+✔ [6512/6531] Built AutoMath.WeakVarK2Pos.Words (7.4s)
+✔ [6514/6531] Built AutoMath.WeakVarK2Pos.Identity (7.0s)
+✔ [6516/6531] Built AutoMath.WeakVarK2Pos.Criterion (8.1s)
+✔ [6518/6531] Built AutoMath.WeakVarK2Pos.Check (8.2s)
+✔ [6520/6531] Built AutoMath.WeakVarK2Pos.UPos0 (15s)
+✔ [6522/6531] Built AutoMath.WeakVarK2Pos.UPos1 (15s)
+✔ [6524/6531] Built AutoMath.WeakVarK2Pos.VPos0 (15s)
+✔ [6526/6531] Built AutoMath.WeakVarK2Pos.UCert (7.2s)
+✔ [6528/6531] Built AutoMath.WeakVarK2Pos.VCert (7.7s)
+✔ [6530/6531] Built AutoMath.WeakVarK2Pos.Solution (8.2s)
+Build completed successfully (6531 jobs).

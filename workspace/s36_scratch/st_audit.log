@@ -1,0 +1,8 @@
+{
+  "mode": "statement",
+  "passed": false,
+  "errors": [
+    "Statement contract/non-vacuity check failed:\nD:\\AutoMath\\recht_re4\\.audit_stmt_tmp_WeakVarK2Pos.lean:1:0: error: failed to read file 'D:\\AutoMath\\recht_re4\\.lake\\packages\\mathlib\\.lake\\build\\lib\\lean\\Mathlib\\Tactic\\Linter\\Style.olean.private'"
+  ],
+  "axioms": []
+}

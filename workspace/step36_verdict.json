@@ -1,0 +1,58 @@
+{
+ "status": "DONE",
+ "verdict": "PASS",
+ "module": "AutoMath.WeakVarK2Pos",
+ "theorem": "AutoMath.WeakVarK2Pos.target_proof",
+ "conclusions": [
+  "WeakVarHolds n 2 d for 2 <= n <= 38 and d >= 1",
+  "for n >= 2 and d >= 1 + n(n-1): WeakVarHolds n 2 d iff n <= 38"
+ ],
+ "not_claimed": [
+  "n >= 39 with d < 1 + n(n-1)",
+  "first inequality of the conjecture",
+  "complex matrices"
+ ],
+ "statement_sha256": "1eee393002a5c4ac9119c0a3bc7c07448b9f079c10e3c184f51a7ea2c3c09a13",
+ "build": {
+  "target": "AutoMath",
+  "jobs": 8224,
+  "exit_code": 0,
+  "warnings": 0
+ },
+ "audit": {
+  "mode": "full",
+  "strict_lint": true,
+  "passed": true,
+  "errors": [],
+  "lint_warnings": [],
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "nonvacuous_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "json": "workspace/s36_weakvark2pos_audit.json"
+ },
+ "sorry": 0,
+ "native_decide": 0,
+ "hygiene": {
+  "script": "src/s36_k2pos_check_modules.py",
+  "modules": 58,
+  "import_trials": 114,
+  "unused_imports": 0,
+  "result": "PASS"
+ },
+ "kernel_replay": {
+  "log": "workspace/s36_replay.log",
+  "accepted": 58,
+  "altered_statement_rejected": true
+ },
+ "automath_lean_updated": true,
+ "frozen_lean_modules_touched": false,
+ "committed": false,
+ "report": "workspace/step36_report.md"
+}

@@ -1,0 +1,19 @@
+{
+ "modules": 58,
+ "tokens": [],
+ "build_warnings": [],
+ "build_completed": true,
+ "import_trials": 114,
+ "trials_now": 50,
+ "unused_imports": [],
+ "unclear": [
+  {
+   "file": "VCert.lean",
+   "import_": "public import AutoMath.WeakVarK2Pos.VPos0",
+   "needed": true,
+   "first_error": ": Unknown option `linter.style.header`"
+  }
+ ],
+ "passed": false
+} 137s
+rc 1
