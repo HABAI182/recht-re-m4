@@ -1,0 +1,118 @@
+{
+ "tokens": [],
+ "warnings": [
+  {
+   "file": "Family.lean",
+   "rc": 0,
+   "messages": []
+  },
+  {
+   "file": "Solution.lean",
+   "rc": 0,
+   "messages": []
+  },
+  {
+   "file": "Statement.lean",
+   "rc": 0,
+   "messages": []
+  },
+  {
+   "file": "Transfer.lean",
+   "rc": 0,
+   "messages": []
+  },
+  {
+   "file": "Phase.lean",
+   "rc": 0,
+   "messages": []
+  }
+ ],
+ "imports": [
+  {
+   "file": "Family.lean",
+   "import": "public import Mathlib.Algebra.BigOperators.Field",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Family_2.lean:82:66: error(lean.unknownIdentifier): Unknown constant `Finset.sum_div`"
+  },
+  {
+   "file": "Family.lean",
+   "import": "public import Mathlib.Algebra.Order.Chebyshev",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Family_3.lean:270:14: error(lean.unknownIdentifier): Unknown identifier `sq_sum_le_card_mul_sum_sq`"
+  },
+  {
+   "file": "Family.lean",
+   "import": "public import Mathlib.Algebra.Order.Star.Real",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Family_4.lean:208:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+  },
+  {
+   "file": "Family.lean",
+   "import": "public import Mathlib.Data.Sym.Card",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Family_5.lean:371:42: error(lean.unknownIdentifier): Unknown constant `Sym2.card_subtype_not_diag`"
+  },
+  {
+   "file": "Family.lean",
+   "import": "public import Mathlib.LinearAlgebra.Matrix.PosDef",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Family_6.lean:154:44: error(lean.unknownIdentifier): Unknown identifier `Matrix`"
+  },
+  {
+   "file": "Solution.lean",
+   "import": "public import AutoMath.UpperBoundFactor3.Family",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Solution_2.lean:37:13: error(lean.unknownIdentifier): Unknown identifier `v`"
+  },
+  {
+   "file": "Solution.lean",
+   "import": "public import AutoMath.UpperBoundFactor3.Phase",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Solution_3.lean:26:36: error(lean.unknownIdentifier): Unknown identifier `exists_angle`"
+  },
+  {
+   "file": "Solution.lean",
+   "import": "public import AutoMath.UpperBoundFactor3.Transfer",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Solution_4.lean:24:6: error(lean.unknownIdentifier): Unknown identifier `RechtReUpperHolds`"
+  },
+  {
+   "file": "Statement.lean",
+   "import": "public import Mathlib.Analysis.CStarAlgebra.Matrix",
+   "needed": true,
+   "first_error": "unknown namespace `Matrix.Norms.L2Operator`"
+  },
+  {
+   "file": "Statement.lean",
+   "import": "public import Mathlib.Analysis.Real.Pi.Bounds",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Statement_3.lean:103:15: error(lean.unknownIdentifier): Unknown constant `Real.one_sub_sq_div_two_le_cos`"
+  },
+  {
+   "file": "Transfer.lean",
+   "import": "public import AutoMath.UpperBoundFactor3.Statement",
+   "needed": true,
+   "first_error": "unknown namespace `Matrix.Norms.L2Operator`"
+  },
+  {
+   "file": "Transfer.lean",
+   "import": "public import Mathlib.Analysis.InnerProductSpace.Positive",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Transfer_3.lean:93:24: error(lean.unknownIdentifier): Unknown identifier `posSemidef_iff_eq_sum_vecMulVec`"
+  },
+  {
+   "file": "Phase.lean",
+   "import": "public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+   "needed": true,
+   "first_error": "D:\\AutoMath\\recht_re4\\workspace\\s33_scratch\\imp_Phase_2.lean:86:24: error(lean.unknownIdentifier): Unknown constant `Real.arccos`"
+  }
+ ],
+ "sha256": {
+  "Family.lean": "6187b175d1bd08d33d1cb5eb9bfc3ddbd528b6e8d2d78e2976d64518b099ea57",
+  "Phase.lean": "fe40c38e8d256824ce0897be6b0c57545f2f92eaca8093ca01c772e573f2cd5a",
+  "Solution.lean": "b604725cee60b867de9bdc2162fb45d6ff725270760bf65fe1c42b4f07b3f4dc",
+  "Statement.lean": "d74f30418de67c57c726cecf9578b88692fa6c795408a84e58dc99baafcaa47d",
+  "Transfer.lean": "fb3db82ada753459eb7209085ef5473182de76fcb092779acbe56e3f00c89257"
+ },
+ "passed": true
+}

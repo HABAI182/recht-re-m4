@@ -1,0 +1,20 @@
+{
+ "status": "DONE",
+ "verdict": "PASS",
+ "module": "AutoMath.UpperBoundFactor3",
+ "theorem": "AutoMath.UpperBoundFactor3.target_proof",
+ "range": "m >= 7, m <= n, n*(1 - cos(2*pi/m)) < 3, d >= n*(n-1)/2",
+ "conclusions": ["not RechtReUpperHolds m n d and not RechtReHolds m n d", "holds at (m,n,d) implies 3/(1-cos(2*pi/m)) <= n and 3*m^2/(2*pi^2) < n", "any threshold N satisfies ceil(3/(1-cos(2*pi/m))) <= N and 3*m^2/(2*pi^2) < N"],
+ "not_claimed": ["d < n*(n-1)/2", "existence of a threshold N", "sharpness", "a separate real version"],
+ "statement_sha256": "d74f30418de67c57c726cecf9578b88692fa6c795408a84e58dc99baafcaa47d",
+ "build": {"target": "AutoMath", "jobs": 8108, "exit_code": 0, "warnings": 0},
+ "audit": {"mode": "full", "strict_lint": true, "passed": true, "errors": [], "lint_warnings": [], "axioms": ["Classical.choice", "Quot.sound", "propext"], "json": "workspace/s33_upperfactor3_audit.json", "articles_checked": []},
+ "sorry": 0,
+ "native_decide": 0,
+ "hygiene": {"script": "src/s33_check_modules.py", "modules": 5, "import_trials": 13, "unused_imports": 0, "result": "PASS"},
+ "kernel_replay": {"log": "workspace/s33_replay.log", "accepted": 5, "altered_statement_rejected": true},
+ "automath_lean_updated": true,
+ "frozen_lean_modules_touched": false,
+ "committed": false,
+ "report": "workspace/step33_report.md"
+}

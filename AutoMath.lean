@@ -19,3 +19,5 @@ import AutoMath.WeakVarK2Sharp.LemmaK
 import AutoMath.RechtReP0Core
 import AutoMath.RechtRe8.Statement
 import AutoMath.RechtRe8.Solution
+import AutoMath.UpperBoundFactor3.Statement
+import AutoMath.UpperBoundFactor3.Solution

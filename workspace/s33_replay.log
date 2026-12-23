@@ -1,0 +1,6 @@
+accepted AutoMath.UpperBoundFactor3.Statement 12 constants 5004 ms
+accepted AutoMath.UpperBoundFactor3.Phase 12 constants 4254 ms
+accepted AutoMath.UpperBoundFactor3.Family 95 constants 4245 ms
+accepted AutoMath.UpperBoundFactor3.Transfer 12 constants 4285 ms
+accepted AutoMath.UpperBoundFactor3.Solution 4 constants 3984 ms
+REJECTED AutoMath.UpperBoundFactor3.Solution!AutoMath.UpperBoundFactor3.target_proof: while replaying declaration 'AutoMath.UpperBoundFactor3.target_proof': (kernel) declaration type mismatch, 'AutoMath.UpperBoundFactor3.target_proof' has type   
