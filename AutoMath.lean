@@ -25,3 +25,5 @@ import AutoMath.WeakVarK2Pos.Statement
 import AutoMath.WeakVarK2Pos.Solution
 import AutoMath.WeakVarSmallBand.Statement
 import AutoMath.WeakVarSmallBand.Solution
+import AutoMath.WeakVarAllK.Statement
+import AutoMath.WeakVarAllK.Solution
