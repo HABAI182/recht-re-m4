@@ -90,6 +90,8 @@ def ensure_tool_paths() -> None:
             parts.insert(0, str(p))
     os.environ["PATH"] = os.pathsep.join(parts)
     os.environ["PYTHONUTF8"] = "1"
+    os.environ["LANG"] = "en_US.UTF-8"
+    os.environ["LC_ALL"] = "en_US.UTF-8"
 
 
 def record_metric(entry: dict) -> None:
