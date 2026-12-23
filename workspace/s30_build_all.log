@@ -1,0 +1,11 @@
+✔ [8060/8078] Built AutoMath.RechtReP0Core.Perm (9.2s)
+✔ [8062/8078] Built AutoMath.RechtReP0Core.Level (7.7s)
+✔ [8064/8078] Built AutoMath.RechtReP0Core.Certificate (9.4s)
+✔ [8066/8078] Built AutoMath.RechtReP0Core (10s)
+✔ [8068/8078] Built AutoMath.RechtRe8.LCert (12s)
+✔ [8070/8078] Built AutoMath.RechtRe8.UCert (12s)
+✔ [8072/8078] Built AutoMath.RechtRe8.Positive (10s)
+✔ [8074/8078] Built AutoMath.RechtRe8.Solution (10s)
+✔ [8076/8078] Built AutoMath (13s)
+Build completed successfully (8078 jobs).
+exit 0

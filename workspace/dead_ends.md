@@ -142,3 +142,8 @@
 - `cert_lib.center` gives NumericalError at Level 4. Solve the dual margin problem instead (min tgt.m with M_b(m) >= 0 and trace 1; `s24_k2_l4.py`). Do not repair 2788 equations p-adically: store kernel values K(u,v) and fix word by word, longest words first (`s24_k2_round38.py`, seconds).
 - Second-order search: finite differences give a false negative value of about -2e-3 along the gauge direction. Use truncated polynomials. With T22 < n^2 the condition T12 = 0 already fixes the gauge; do not also set g2 = 0.
 - The uniform formula fails from about n = 10^8 (T22 overtakes T11). Its polynomials have degree 800, so for Lean use the rational witnesses for n = 39..51 and `WeakVarK2` for n >= 52.
+
+## Step 30: m = 8 in Lean (`RechtRe8`, `RechtReP0Core`)
+- "(kernel) excessive memory consumption" in the generated `decide +kernel` modules came from checking theorems in parallel. `set_option Elab.async false` keeps each module below about 3 GB; raising the limit to 6000 MB did not help.
+- Unifying `us ++ vs` with `rgsFrom ...` in the frame assembly times out. Pass the list equality as a separate `by decide +kernel` argument.
+- An import-removal trial that fails with "Unknown option linter..." or "unknown tactic" does not show that the import is needed. Repeat it with `Mathlib.Tactic` in a scratch copy.

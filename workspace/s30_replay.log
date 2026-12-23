@@ -1,0 +1,25 @@
+  accepted AutoMath.RechtReP0Core.Patterns 44 constants 11509 ms
+  accepted AutoMath.RechtReP0Core.Perm 46 constants 10898 ms
+  accepted AutoMath.RechtReP0Core.Level 76 constants 8990 ms
+  accepted AutoMath.RechtReP0Core.Certificate 49 constants 9396 ms
+  accepted AutoMath.RechtReP0Core.Weights 71 constants 25132 ms
+  accepted AutoMath.RechtRe8.Statement 19 constants 5430 ms
+  accepted AutoMath.RechtRe8.Bounds 6 constants 6547 ms
+  accepted AutoMath.RechtRe8.WitnessFamily 79 constants 7125 ms
+  accepted AutoMath.RechtRe8.Witnesses 60 constants 29961 ms
+  accepted AutoMath.RechtRe8.Positive 3 constants 7650 ms
+  accepted AutoMath.RechtRe8.Solution 6 constants 7493 ms
+  accepted AutoMath.RechtRe8.LFrame0 22 constants 6405 ms
+  accepted AutoMath.RechtRe8.LFrame1 61 constants 6873 ms
+  accepted AutoMath.RechtRe8.LWords 6 constants 6564 ms
+  accepted AutoMath.RechtRe8.LPos 72 constants 7118 ms
+  accepted AutoMath.RechtRe8.LCert 48 constants 8404 ms
+  accepted AutoMath.RechtRe8.LConv0 20 constants 9595 ms
+  accepted AutoMath.RechtRe8.UFrame0 22 constants 6475 ms
+  accepted AutoMath.RechtRe8.UFrame1 61 constants 6346 ms
+  accepted AutoMath.RechtRe8.UWords 6 constants 6207 ms
+  accepted AutoMath.RechtRe8.UPos 73 constants 9257 ms
+  accepted AutoMath.RechtRe8.UCert 48 constants 11623 ms
+  accepted AutoMath.RechtRe8.UConv0 20 constants 9634 ms
+  REJECTED AutoMath.RechtRe8.Solution!AutoMath.RechtRe8.target_proof: while replaying declaration 'AutoMath.RechtRe8.target_proof': (kernel) declaration type mismatch, 'AutoMath.RechtRe8.target_proof' has type   And     (∀ (n d :
+24 runs, RESULT PASS

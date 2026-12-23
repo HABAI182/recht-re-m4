@@ -1,0 +1,20 @@
+{
+ "status": "DONE",
+ "verdict": "PASS",
+ "module": "AutoMath.RechtRe8",
+ "theorem": "AutoMath.RechtRe8.target_proof",
+ "thresholds": {"lower": 14, "upper": 11, "two_sided": 14},
+ "failures": {"holds_and_lower": "n = 8..13, all d >= n", "upper": {"8": "d >= 36", "9": "d >= 45", "10": "d >= 55"}},
+ "not_determined": ["holds and lower bound, 8 <= n <= 13, d < n", "upper bound, n = 8, 9, 10, d < 36, 45, 55"],
+ "statement_sha256": "e58becff99f19927428abdc02f54750c686e3de1041b80869f1ce8f9ac592569",
+ "build": {"target": "AutoMath", "jobs": 8078, "exit_code": 0, "warnings": 0, "log": "workspace/s30_build_all.log"},
+ "audit": {"mode": "full", "strict_lint": true, "passed": true, "errors": [], "lint_warnings": [], "axioms": ["Classical.choice", "Quot.sound", "propext"], "json": "workspace/s30_rechtre8_audit.json", "articles_checked": []},
+ "sorry": 0,
+ "native_decide": 0,
+ "hygiene": {"script": "src/s30_check_modules.py", "modules": 435, "imports": 1169, "removal_trials": 21, "unused_imports": 0, "result": "PASS"},
+ "kernel_replay": {"script": "src/s30_replay.py", "accepted": 23, "altered_statement_rejected": true, "not_covered": "generated decide +kernel modules other than LConv0 and UConv0 (checked during the build only)"},
+ "automath_lean_updated": true,
+ "frozen_lean_modules_touched": false,
+ "committed": false,
+ "report": "workspace/step30_report.md"
+}

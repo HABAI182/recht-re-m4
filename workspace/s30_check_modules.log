@@ -1,0 +1,24 @@
+435 modules, 1169 imports, 21 removal trials
+  Bounds: AutoMath.RechtRe8.Statement needed (error(lean.unknownIdentifier): Unknown identifier `avgDistinct8`) 15s
+  Bounds: AutoMath.RechtReL7Core.Norm needed (error: unknown namespace `MatrixOrder`) 13s
+  LCert: AutoMath.RechtReP0Core.Certificate needed (error(lean.unknownIdentifier): Unknown identifier `LevOk`) 12s
+  LPos: AutoMath.RechtReL7Core.Family needed (error: Unknown option `linter.style.header`) 1s
+  Positive: AutoMath.RechtRe8.Bounds needed (error(lean.unknownIdentifier): Unknown identifier `RechtRe8LowerHolds`) 13s
+  Positive: AutoMath.RechtRe8.LCert needed (error(lean.unknownIdentifier): Unknown identifier `L.cert.posSemidef`) 14s
+  Positive: AutoMath.RechtRe8.UCert needed (error(lean.unknownIdentifier): Unknown identifier `U.cert.posSemidef`) 14s
+  Solution: AutoMath.RechtRe8.Positive needed (error(lean.unknownIdentifier): Unknown identifier `holds_of_fourteen_le`) 13s
+  Solution: AutoMath.RechtRe8.Witnesses needed (error(lean.unknownIdentifier): Unknown identifier `not_lower_eight`) 14s
+  UCert: AutoMath.RechtReP0Core.Certificate needed (error(lean.unknownIdentifier): Unknown identifier `LevOk`) 15s
+  UPos: AutoMath.RechtReL7Core.Family needed (error: Unknown option `linter.style.header`) 1s
+  Witnesses: AutoMath.RechtRe8.WitnessData needed (error(lean.unknownIdentifier): Unknown identifier `lowX_eight`) 17s
+  Witnesses: AutoMath.RechtRe8.WitnessFamily needed (error: unknown tactic) 6s
+  WitnessFamily: Mathlib.Algebra.Order.Chebyshev needed (error(lean.unknownIdentifier): Unknown identifier `sq_sum_le_card_mul_sum_sq`) 11s
+  WitnessFamily: Mathlib.Data.Matrix.ColumnRowPartitioned needed (error(lean.unknownIdentifier): Unknown constant `Matrix.fromCols`) 13s
+  WitnessFamily: Mathlib.GroupTheory.GroupAction.MultipleTransitivity needed (error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.isMultiplyPretransit) 15s
+  WitnessFamily: AutoMath.RechtRe8.Bounds needed (error: unknown namespace `ComplexOrder`) 9s
+  P0Certificate: AutoMath.RechtReL7Core.Certificate needed (error(lean.unknownIdentifier): Unknown identifier `good_of_check`) 13s
+  P0Certificate: AutoMath.RechtReP0Core.Level needed (error(lean.unknownIdentifier): Unknown identifier `Lev`) 11s
+  P0Patterns: AutoMath.RechtReL7Core.L7Bridge needed (error: Unknown option `linter.style.header`) 1s
+  P0Patterns: AutoMath.RechtReP0Core.Defs needed (error(lean.unknownIdentifier): Unknown identifier `eqL`) 12s
+RESULT PASS
+exit 0
