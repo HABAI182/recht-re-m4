@@ -1,0 +1,29 @@
+{
+ "status": "DONE",
+ "verdict": "PASS",
+ "module": "AutoMath.WeakVarSmallBand",
+ "theorem": "AutoMath.WeakVarSmallBand.target_proof",
+ "conclusions": [
+  "not WeakVarHolds n k d for k >= 7, k <= n <= 2k-7, d >= n",
+  "not WeakVarHolds n k d for n >= 33, k <= n, 5n <= 12k-110, d >= n",
+  "not WeakVarHolds n k d for 61 <= k <= 94, k <= n <= (22k-84)/9, d >= n"
+ ],
+ "crossing_band_theorem": "AutoMath.WeakVarSmallBand.not_holds_middle",
+ "not_claimed": ["other (k, n)", "d < n", "first inequality of the conjecture", "complex matrices"],
+ "statement_sha256": "8f325e59e8ca2137baa1a1d85d463538c0c8b7f557af515a1ba90d9f753dae23",
+ "build": {"target": "AutoMath", "jobs": 8238, "exit_code": 0, "warnings": 0},
+ "audit": {
+  "mode": "full", "strict_lint": true, "passed": true, "errors": [], "lint_warnings": [],
+  "axioms": ["Classical.choice", "Quot.sound", "propext"],
+  "nonvacuous_axioms": ["Classical.choice", "Quot.sound", "propext"],
+  "json": "workspace/s38_weakvarsmallband_audit.json"
+ },
+ "sorry": 0,
+ "native_decide": 0,
+ "hygiene": {"script": "src/s38_check.py", "json": "workspace/s38_check.json", "modules": 7, "import_trials": 9, "unused_imports": 0, "result": "PASS"},
+ "kernel_replay": {"accepted": 7, "altered_statement_rejected": true},
+ "automath_lean_updated": true,
+ "frozen_lean_modules_touched": false,
+ "committed": false,
+ "report": "workspace/step38_report.md"
+}

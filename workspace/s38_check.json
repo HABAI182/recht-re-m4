@@ -1,0 +1,144 @@
+{
+ "modules": 7,
+ "tokens": [],
+ "build_warnings": [],
+ "build_completed": true,
+ "results": [
+  {
+   "kind": "literal",
+   "file": "Literal.lean",
+   "item": "",
+   "ok": true,
+   "detail": "'a' depends on axioms: [propext, Classical.choice, Quot.sound] 'b' depends on axioms: [propext, Classical.choice, Quot.sound] 'c' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.Analytic",
+   "item": "",
+   "ok": true,
+   "detail": "accepted AutoMath.WeakVarSmallBand.Analytic 7 constants 4320 ms"
+  },
+  {
+   "kind": "import",
+   "file": "Analytic.lean",
+   "item": "AutoMath.WeakVarSmallBand.Invariant",
+   "ok": true,
+   "detail": "needed: (lean.unknownIdentifier): Unknown identifier `div_sqrt_two`"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.DeSaModel",
+   "item": "",
+   "ok": true,
+   "detail": "accepted AutoMath.WeakVarSmallBand.DeSaModel 30 constants 3837 ms"
+  },
+  {
+   "kind": "import",
+   "file": "DeSaModel.lean",
+   "item": "AutoMath.WeakVarSmallBand.Words",
+   "ok": true,
+   "detail": "needed: (lean.unknownIdentifier): Unknown identifier `iid`"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.Invariant",
+   "item": "",
+   "ok": true,
+   "detail": "accepted AutoMath.WeakVarSmallBand.Invariant 15 constants 3850 ms"
+  },
+  {
+   "kind": "import",
+   "file": "Invariant.lean",
+   "item": "AutoMath.WeakVarSmallBand.DeSaModel",
+   "ok": true,
+   "detail": "needed: (lean.unknownIdentifier): Unknown identifier `state`"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.Rows",
+   "item": "",
+   "ok": true,
+   "detail": "accepted AutoMath.WeakVarSmallBand.Rows 39 constants 13601 ms"
+  },
+  {
+   "kind": "import",
+   "file": "Rows.lean",
+   "item": "AutoMath.WeakVarSmallBand.Invariant",
+   "ok": true,
+   "detail": "needed: (lean.unknownIdentifier): Unknown identifier `sq_sqrt_two`"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.Solution",
+   "item": "",
+   "ok": true,
+   "detail": "accepted AutoMath.WeakVarSmallBand.Solution 24 constants 3848 ms"
+  },
+  {
+   "kind": "import",
+   "file": "Solution.lean",
+   "item": "AutoMath.WeakVarSmallBand.Statement",
+   "ok": true,
+   "detail": "needed: (lean.unknownIdentifier): Unknown identifier `TargetProp`"
+  },
+  {
+   "kind": "import",
+   "file": "Solution.lean",
+   "item": "AutoMath.WeakVarSmallBand.Analytic",
+   "ok": true,
+   "detail": "needed: (lean.unknownIdentifier): Unknown identifier `one_lt_of_large`"
+  },
+  {
+   "kind": "import",
+   "file": "Solution.lean",
+   "item": "AutoMath.WeakVarSmallBand.Rows",
+   "ok": true,
+   "detail": "needed: (lean.unknownIdentifier): Unknown identifier `rows`"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.Statement",
+   "item": "",
+   "ok": true,
+   "detail": "accepted AutoMath.WeakVarSmallBand.Statement 6 constants 3831 ms"
+  },
+  {
+   "kind": "import",
+   "file": "Statement.lean",
+   "item": "AutoMath.WeakVarK2.Statement",
+   "ok": true,
+   "detail": "needed: : unknown namespace `AutoMath.WeakVarK2`"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.Words",
+   "item": "",
+   "ok": true,
+   "detail": "accepted AutoMath.WeakVarSmallBand.Words 30 constants 4406 ms"
+  },
+  {
+   "kind": "import",
+   "file": "Words.lean",
+   "item": "AutoMath.WeakVarK2Sharp.Criterion",
+   "ok": true,
+   "detail": "needed: : unknown namespace `AutoMath.WeakVarK2Sharp`"
+  },
+  {
+   "kind": "replay",
+   "file": "AutoMath.WeakVarSmallBand.Solution!AutoMath.WeakVarSmallBand.target_proof",
+   "item": "",
+   "ok": true,
+   "detail": "REJECTED AutoMath.WeakVarSmallBand.Solution!AutoMath.WeakVarSmallBand.target_proof: while replaying declaration 'AutoMath.WeakVarSmallBand.target_proof': (kernel) declaration type mismatch, 'AutoMath.WeakVarSmallBand.target_proof' has type   An"
+  }
+ ],
+ "sha256": {
+  "Analytic.lean": "a031d1d56f537d76027bfa57363a5c8c718e8e0ee7eaa816961d1aaac47e0384",
+  "DeSaModel.lean": "a7e95f57171cb0ab0abbb347cfa10a5949ce8a1e77934c6596611501a606c253",
+  "Invariant.lean": "b04a7090ff15d8ba58beb5f9705fe1e0d628afb52763288a58e193b248be650e",
+  "Rows.lean": "175d1243066f73d6d4fa4409f4cf24f61042fde6f2e20cd2b0b1c9dc58246f0e",
+  "Solution.lean": "e57df0e15f5b5bbd45123505bae93f4ecb50f3c788f7a2bd90ae57789c9f26fc",
+  "Statement.lean": "8f325e59e8ca2137baa1a1d85d463538c0c8b7f557af515a1ba90d9f753dae23",
+  "Words.lean": "f5280d4f8a600879172cf6951ad694cf868bea3cde6f20f7b9d6de35e6e13b9f"
+ },
+ "passed": true
+}

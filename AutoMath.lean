@@ -23,3 +23,5 @@ import AutoMath.UpperBoundFactor3.Statement
 import AutoMath.UpperBoundFactor3.Solution
 import AutoMath.WeakVarK2Pos.Statement
 import AutoMath.WeakVarK2Pos.Solution
+import AutoMath.WeakVarSmallBand.Statement
+import AutoMath.WeakVarSmallBand.Solution
