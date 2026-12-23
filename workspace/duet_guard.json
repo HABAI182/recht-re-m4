@@ -1,9 +1,9 @@
 {
-  "updated_beijing": "2026-12-23 11:58:00 UTC+8",
-  "duet_24h_used_usd": 13.37,
+  "updated_beijing": "2026-12-23 12:36:00 UTC+8",
+  "duet_24h_used_usd": 25.19,
   "duet_24h_cap_usd": 75.0,
   "guard_daily_cap_usd": 70.0,
-  "duet_weekly_used_usd": 87.79,
+  "duet_weekly_used_usd": 99.61,
   "duet_weekly_cap_usd": 500.0,
   "pro_5h_pct": 100,
   "pro_weekly_pct": 62,
@@ -19,20 +19,19 @@
       "name": "next-mainline-2026-selection",
       "url": "https://claude.ai/duet/chan_01YGoboXZzVky5rePLL5iKZs",
       "saved_to": "workspace/duet_chanB_next_mainline.md"
+    },
+    {
+      "name": "weak-var-chana-hostile-referee",
+      "url": "https://claude.ai/duet/chan_019wUwQks1yoUmiZmD6VoUR9",
+      "saved_to": "workspace/duet_chanC_thmAB_referee.md"
     }
   ],
   "active_channels": [
     {
-      "name": "weak-var-chana-hostile-referee",
-      "url": "https://claude.ai/duet/chan_019wUwQks1yoUmiZmD6VoUR9",
-      "launched_beijing": "2026-12-23 11:56",
-      "purpose": "Independent hostile referee of Channel A (Thm A1 3x3 all k>=61 n>=k, Thm A2 2^(31k), Thm B' 51 rows + Q(sqrt2) exact)"
-    },
-    {
       "name": "refined-bmv-phase1-uniform-kernel",
       "url": "https://claude.ai/duet/chan_01656soqPyYkps7ANBrZidPy",
       "launched_beijing": "2026-12-23 11:57",
-      "purpose": "Phase-1 uniform analytic reflection-axis kernel & exact (5,5) attack on Hagele's Refined BMV lower bound"
+      "purpose": "Phase-1 uniform analytic reflection-axis kernel & exact (5,5)/(6,6) attack on Hagele's Refined BMV lower bound (still running — checking (6,6) priority on github)"
     }
   ]
 }
