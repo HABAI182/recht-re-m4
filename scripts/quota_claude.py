@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -180,6 +180,35 @@ def compute_rate_limit_sleep_sec(raw_output: str, now: datetime | None = None) -
     return FALLBACK_RATE_LIMIT_SEC, "fallback 30m backoff"
 
 
+def extract_model_routing(payload: dict, requested_model: str) -> dict:
+    """Extract actual billed/canonical model(s) from claude -p JSON output and detect silent downgrades."""
+    mu = payload.get("modelUsage")
+    actual_models: list[str] = []
+    canonical_models: list[str] = []
+    if isinstance(mu, dict):
+        actual_models = sorted(str(k) for k in mu.keys())
+        canon_set = {
+            str(v.get("canonicalModel"))
+            for v in mu.values()
+            if isinstance(v, dict) and v.get("canonicalModel")
+        }
+        canonical_models = sorted(canon_set)
+    observed = sorted(set(actual_models) | set(canonical_models))
+    req_norm = (requested_model or "").strip().lower()
+    downgraded = False
+    if req_norm and observed:
+        if req_norm in {"opus", "sonnet", "haiku"}:
+            downgraded = any(req_norm not in m.lower() for m in observed)
+        else:
+            downgraded = any(m.lower() != req_norm for m in observed)
+    return {
+        "requested_model": requested_model,
+        "actual_models": actual_models,
+        "canonical_models": canonical_models,
+        "model_downgraded": downgraded,
+    }
+
+
 def is_rate_limited(combined: str, payload: dict) -> bool:
     lower = (combined or "").lower()
     result_str = str(payload.get("result", "")).lower()
@@ -278,17 +307,32 @@ def run_with_quota_wait(args: argparse.Namespace) -> int:
         except Exception:
             pass
 
+        routing = extract_model_routing(payload, args.model)
+        if routing["model_downgraded"]:
+            log(
+                f"MODEL_DOWNGRADE_WARNING: requested={routing['requested_model']} "
+                f"actual={routing['actual_models']} canonical={routing['canonical_models']} "
+                f"(phase={args.phase}, log={log_file})"
+            )
+            emit_zero_token_notice(
+                "AutoMath: 模型降级告警",
+                f"{args.phase} 请求 {routing['requested_model']} 实际返回 {routing['canonical_models'] or routing['actual_models']}",
+                {"state": "MODEL_DOWNGRADE", "phase": args.phase, **routing, "log_file": str(log_file)},
+            )
+
         is_err = bool(payload.get("is_error")) or proc.returncode != 0
         if is_err and is_rate_limited(combined, payload):
             sleep_sec, reason = compute_rate_limit_sleep_sec(f"{payload.get('result', '')}\n{combined}")
             wake_dt = datetime.now() + timedelta(seconds=sleep_sec)
             wake_at = wake_dt.strftime("%Y-%m-%d %H:%M:%S")
-            wake_bj = (datetime.now().astimezone().utcoffset() or timedelta(0))
-            wake_utc = datetime.utcnow() + timedelta(seconds=sleep_sec)
+            wake_utc = datetime.now(timezone.utc) + timedelta(seconds=sleep_sec)
             wake_beijing = (wake_utc + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S UTC+8")
             record_metric({
                 "phase": args.phase,
                 "model": args.model,
+                "actual_models": routing["actual_models"],
+                "canonical_models": routing["canonical_models"],
+                "model_downgraded": routing["model_downgraded"],
                 "effort": args.effort,
                 "status": "RATE_LIMIT",
                 "sleep_sec": sleep_sec,
@@ -303,6 +347,7 @@ def run_with_quota_wait(args: argparse.Namespace) -> int:
                 "wake_at_local": wake_at,
                 "wake_at_beijing": wake_beijing,
                 "reason": reason,
+                **routing,
                 "log_file": str(log_file),
             }
             emit_zero_token_notice(
@@ -324,6 +369,9 @@ def run_with_quota_wait(args: argparse.Namespace) -> int:
         record_metric({
             "phase": args.phase,
             "model": args.model,
+            "actual_models": routing["actual_models"],
+            "canonical_models": routing["canonical_models"],
+            "model_downgraded": routing["model_downgraded"],
             "effort": args.effort,
             "status": status,
             "elapsed_sec": elapsed,
@@ -338,6 +386,7 @@ def run_with_quota_wait(args: argparse.Namespace) -> int:
             "elapsed_sec": elapsed,
             "num_turns": payload.get("num_turns"),
             "total_cost_usd": payload.get("total_cost_usd"),
+            **routing,
             "log_file": str(log_file),
             "result_preview": str(payload.get("result", combined))[:1200],
         }
