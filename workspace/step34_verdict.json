@@ -1,0 +1,10 @@
+{"step": 34, "role": "independent hostile referee of step 32", "overall": "PASS_WITH_REPAIR", "any_claimed_statement_changed": false,
+ "claims": {
+  "theorem_A": {"verdict": "PASS_WITH_REPAIR", "statement": "fails for every k>=2, n>=2^(3k^2+2k+8), d>=2^(3k^2+2k+1)+k",
+   "issues": ["bound 2 sum (K-r)|m0_r| <= 3.33K does not follow as written for K>=210; repaired by m0_0 = 1 exactly", "S(2x^2+1)/N <= f*/(16K) and the om_l induction were unproved; proofs supplied"], "exact_check_k": [2, 20], "all_k_proof": "workspace/step34_referee_report.md section 1"},
+  "theorem_B": {"verdict": "PASS", "statement": "fails for every k>=7, k<=n<=2k-7, d>=n", "issues": ["l+ <= 1-sqrt2 rho needs 1-sqrt2 rho > tr/2; supplied", "sign and size of alpha_k were asserted; proof supplied"], "pairs_checked": 2304},
+  "k3_all_n_negative": {"verdict": "PASS_WITH_REPAIR", "statement": "fails for every n>=12888, d>=8176", "issues": ["2+2floor(pn/2)+N<=n for n>=13289 was not justified (not monotone); holds because p*13289/2=2557 is an integer"]},
+  "witnesses_k3456": {"verdict": "PASS", "n": {"3": 12888, "4": 6205739, "5": 4822582619, "6": 5503601250000}, "issues": []},
+  "k3_positive": {"verdict": "PASS", "statement": "holds for 3<=n<=77", "certificates_checked": 75, "issues": ["n=3..7 used floating Cholesky; replaced by exact integer certificates"]}},
+ "not_audited": ["step 32 section 5 and other numerical remarks", "minimality of thresholds", "literature"],
+ "lean": false, "scripts": ["src/s34_referee_thmA.py", "src/s34_referee_thmB.py", "src/s34_referee_k3_and_witnesses.py"], "scripts_exit_0": true, "report": "workspace/step34_referee_report.md"}

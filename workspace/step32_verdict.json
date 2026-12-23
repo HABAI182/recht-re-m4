@@ -1,0 +1,7 @@
+{"step": 32, "status": "COMPLETE_WITH_OPEN_RANGES",
+ "theorem_A": {"claim": "fails for every k>=2, n>=2^(3k^2+2k+8), d>=2^(3k^2+2k+1)+k", "proof": "workspace/step32_report.md section 1", "audit": "src/s32_theorem_all_k.py (exact, k=2..14; end-to-end k=2..5)"},
+ "theorem_B": {"claim": "fails for every k>=7, k<=n<=2k-7, d>=n", "audit": "src/s32_theorem_band.py"},
+ "k3": {"holds": [3, 77], "fails_for_all_n_from": 12888, "d_min_for_all_n": 8176, "open": [78, 12887], "audit": ["src/s32_k3_cert_verify.py", "src/s32_k3_all_n.py"]},
+ "smallest_failing_n_found": {"3": 12888, "4": 6205739, "5": 4822582619, "6": 5503601250000}, "smallest_failing_n_proved_minimal": false,
+ "witness_verifier": "src/s32_weakvar_k_verify.py", "lean": false, "separate_referee": false, "literature_checked": false,
+ "numerical_only": ["no failure found at (4,4),(5,5),(6,6),(6,7)", "level-4 relaxation for k=3 loose from n=80"]}
