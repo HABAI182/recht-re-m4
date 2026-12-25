@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Exact thresholds in the Recht-Re noncommutative arithmetic-geometric mean inequality for products of at most eight matrices, and failure of the symmetrized inequality"
+message: "If you use this formalization or companion paper, please cite it as below."
+type: software
+authors:
+  - family-names: "He"
+    given-names: "Bailian"
+    affiliation: "Zhejiang University"
+    email: "hebailian@zju.edu.cn"
+    orcid: "https://orcid.org/0009-0001-2804-6161"
+repository-code: "https://github.com/HABAI182/recht-re-m4"
+url: "https://github.com/HABAI182/recht-re-m4"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: MIT
+doi: "10.5281/zenodo.25621995"
+keywords:
+  - "Lean 4"
+  - "Mathlib4"
+  - "noncommutative arithmetic-geometric mean inequality"
+  - "Recht-Re conjecture"
+  - "sampling without replacement"
+  - "noncommutative sums of squares"
+  - "symmetry reduction"
+  - "formal verification"

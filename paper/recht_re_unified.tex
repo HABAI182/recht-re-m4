@@ -7,15 +7,14 @@
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 % ====================================================================
-% PLACEHOLDERS TO BE SUPPLIED BY THE AUTHOR (the only ones in this file)
+% AUTHOR AND ARCHIVE METADATA
 % ====================================================================
-\newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[#1]}}}
-\newcommand{\authorName}{\placeholder{author name}}
-\newcommand{\authorAffiliation}{\placeholder{affiliation}}
-\newcommand{\authorEmail}{\placeholder{email}}
-\newcommand{\repoURL}{\placeholder{public repository URL}}
-\newcommand{\repoCommit}{\placeholder{commit hash}}
-\newcommand{\dataDOI}{\placeholder{archive DOI}}
+\newcommand{\authorName}{Bailian He}
+\newcommand{\authorAffiliation}{Zhejiang University}
+\newcommand{\authorEmail}{hebailian@zju.edu.cn}
+\newcommand{\repoURL}{\url{https://github.com/HABAI182/recht-re-m4}}
+\newcommand{\repoCommit}{\texttt{0722ad7}}
+\newcommand{\dataDOI}{\url{https://doi.org/10.5281/zenodo.25621995}}
 % ====================================================================
 
 % ---------- notation ----------
@@ -54,7 +53,7 @@ at most eight matrices, and failure of the symmetrized inequality}
 \author{\authorName}
 \address{\authorAffiliation}
 \email{\authorEmail}
-\date{December 23, 2026}
+\date{December 25, 2026}
 \subjclass[2020]{Primary 15A45, 47A63; Secondary 46L07, 68V20, 90C22}
 \keywords{noncommutative arithmetic--geometric mean inequality, sampling without
 replacement, noncommutative sums of squares, symmetry reduction, formal verification}
@@ -489,8 +488,10 @@ Under the constraint in \eqref{eq:twosided}, put
 \end{equation}
 
 \begin{lemma}\label{lem:bare}
-For every noncommutative polynomial $f$ in $A_1,\dots,A_n$ we have
-$f^*f=\frac1n\sum_{k=0}^nf^*A_kf$.
+For every noncommutative polynomial $f$ in $A_1,\dots,A_n$,
+\[
+  f^*f=\frac1n\sum_{k=0}^nf^*A_kf.
+\]
 \end{lemma}
 \begin{proof}
 Insert \eqref{eq:slack} between $f^*$ and $f$.
@@ -636,8 +637,10 @@ $\sum_{\upsilon,\omega}K(\upsilon,\omega)A_\upsilon^*XA_\omega\succeq0$ for ever
 \begin{proof}
 Put $\Psi_{\mu,a}(p)=\sum_\omega\varphi_{\mu,a}(p,\omega)A_\omega$. By \eqref{eq:frame},
 $D(n)$ times the sum in question equals
-$\sum_\mu e_\mu(n)\sum_p\sum_{a,b}N^\mu_{ab}(n)\Psi_{\mu,a}(p)^*X\Psi_{\mu,b}(p)$. For each
-$\mu$ and $p$ the inner sum is positive semidefinite, by factoring $N^\mu(n)$.
+\[
+  \sum_\mu e_\mu(n)\sum_p\sum_{a,b}N^\mu_{ab}(n)\Psi_{\mu,a}(p)^*X\Psi_{\mu,b}(p).
+\]
+For each $\mu$ and $p$ the inner sum is positive semidefinite, by factoring $N^\mu(n)$.
 \end{proof}
 
 No property of Specht modules enters the proof. Representation theory only explains why an
@@ -753,7 +756,7 @@ have
  A_4=\tfrac{51}{25}P_{\zeta_2},\quad A_5=\tfrac{51}{25}P_{\zeta_3}.
 \]
 Let $M$ be the sum over all $120$ orderings of the products of the five projections
-$e_0e_0^*,e_1e_1^*,P_{\zeta_1},P_{\zeta_2},P_{\zeta_3}$, so that
+$e_0e_0^*$, $e_1e_1^*$, $P_{\zeta_1}$, $P_{\zeta_2}$, $P_{\zeta_3}$, so that
 \begin{equation}\label{eq:55scale}
   W_{5,5}(A)=\frac1{120}\cdot4\cdot\frac{48}{25}\cdot\Big(\frac{51}{25}\Big)^2M .
 \end{equation}
@@ -1041,8 +1044,11 @@ $\frac{19216}{15625}$.
 \subsection{Identity padding}
 
 \begin{lemma}[identity padding]\label{lem:padding}
-For all $A_1,\dots,A_m$ we have $W_{m+1,m+1}(A_1,\dots,A_m,I)=W_{m,m}(A_1,\dots,A_m)$. If
-$\sum_iA_i=mI$, then the padded tuple sums to $(m+1)I$. In particular, the upper bound in
+For all $A_1,\dots,A_m$ we have
+\[
+  W_{m+1,m+1}(A_1,\dots,A_m,I)=W_{m,m}(A_1,\dots,A_m).
+\]
+If $\sum_iA_i=mI$, then the padded tuple sums to $(m+1)I$. In particular, the upper bound in
 \eqref{eq:twosided} fails at $n=m$ for every $m\ge6$ and $d\ge3$, and the lower bound fails at $n=m$
 for every $m\ge5$ and $d\ge2$.
 \end{lemma}
@@ -1259,8 +1265,8 @@ and therefore $\nlow(m)\ge\lceil N\rceil\ge N>\frac{2m^2}{\pi^2}$.
 
 \begin{remark}[comparison with earlier bounds]\label{rem:zhong}
 Zhong chooses the parameter so that the phase is $\theta=\frac{\ell\pi}{m-1}$ and obtains the
-eigenvalue $(-1)^\ell\big(\frac n{n-1}\cos\theta\big)^{m-1}$. This gives failures for
-$n<\frac1{1-\cos(\ell\pi/(m-1))}=\frac{2(m-1)^2}{\ell^2\pi^2}+O(1)$, and hence the constant
+eigenvalue $(-1)^\ell\big(\frac n{n-1}\cos\theta\big)^{m-1}$. This gives failures whenever
+$n<\bigl(1-\cos(\ell\pi/(m-1))\bigr)^{-1}=\frac{2(m-1)^2}{\ell^2\pi^2}+O(1)$, and hence the constant
 $2/\pi^2$ as $m\to\infty$. Taking $m\phi=\ell\pi$ instead replaces $m-1$ by $m$. The leading constant
 is unchanged, but the range for fixed $m$ is larger. For $m=7$ and $\ell=1$ the bound on $n$ improves
 from $7.46$ to $10.10$, which is what reaches $n=10$. The same choice of phase, and
@@ -1516,10 +1522,10 @@ case $r=0$ is trivial.
 
 (b) Put $H_a=B_a-I$ and $S=\sum_aH_a^2$. Since $\sum_aH_a=0$, we get $P=nI+S$ and
 $T=n^2I+2nS+\sum_aH_aSH_a$, and expanding $(I+H_a)^4$ gives
-\[
- nQ-T=n\sum_aH_a^2(2I+H_a)^2-\sum_aH_aSH_a
-  \succeq n\sum_aH_a^2\big((2I+H_a)^2-I\big)=n\sum_aH_a^2(I+H_a)(3I+H_a)\succeq0,
-\]
+\begin{align*}
+ nQ-T &= n\sum_aH_a^2(2I+H_a)^2-\sum_aH_aSH_a \\
+  &\succeq n\sum_aH_a^2\big((2I+H_a)^2-I\big)=n\sum_aH_a^2(I+H_a)(3I+H_a)\succeq0,
+\end{align*}
 where we used $S\preceq nI$ and $I+H_a=B_a\succeq0$.
 \end{proof}
 
@@ -1670,11 +1676,11 @@ seven inequalities and the inequalities themselves for each of the thirteen valu
 \begin{proof}[Proof of Theorem~\ref{thm:k2}\textup{(c)} for $n\ge52$]
 Let $m=n-2\ge50$ and work in $\R\varphi\oplus\R^m$ with $|\varphi|=1$ and $\varphi\perp\R^m$. Put
 $q=\frac1{2000}$, $v_b=e_b+\frac2m\one$,
-\[
- \tau^2=\frac{1001\,m(m+2)}{4500(m+8)},\qquad
- B_b=\varphi\varphi^T+\tau\,v_bv_b^T\quad(1\le b\le m),\qquad
- B_\pm=w_\pm w_\pm^T,\quad w_\pm=\sqrt{1-q}\,\varphi\pm\sqrt{\tfrac qm}\,\one .
-\]
+\begin{align*}
+ \tau^2 &= \frac{1001\,m(m+2)}{4500(m+8)},\qquad
+ B_b = \varphi\varphi^T+\tau\,v_bv_b^T\quad(1\le b\le m),\\
+ B_\pm &= w_\pm w_\pm^T,\qquad w_\pm = \sqrt{1-q}\,\varphi\pm\sqrt{\tfrac qm}\,\one .
+\end{align*}
 These are $n$ positive semidefinite matrices, and $|w_\pm|=1$. We have $|v_b|^2=\frac{m+8}m$ and
 $\sum_bv_bv_b^T=I+\frac8m\one\one^T$. Let $\beta=\tau^2|v_b|^2=\frac{1001(m+2)}{4500}$. Then
 \[
@@ -1694,12 +1700,17 @@ The cross terms of $w_+$ and $w_-$ cancel, so
 \]
 The largest eigenvalue of $T$ is therefore $\max\{T_\varphi,\,9\alpha+\frac\omega{1000}\}$. Also
 $\ev{Q}{\varphi}=P_\varphi$. With $u=m-50\ge0$ one finds
-\begin{align}
- T_\varphi-n\,P_\varphi&=\frac{1499u+80947}{10^9}>0,\label{eq:n52a}\\
- T_\varphi-9\alpha-\frac\omega{1000}&=\frac1{u+58}\Big(\frac{1247999}{2250000}u^3
-  +\frac{28894948499}{500000000}u^2+\frac{2266000327667}{1500000000}u
-  +\frac{632935668167}{2250000000}\Big)>0.\label{eq:n52b}
-\end{align}
+\begin{equation}\label{eq:n52a}
+  T_\varphi-n\,P_\varphi=\frac{1499u+80947}{10^9}>0,
+\end{equation}
+\begin{equation}\label{eq:n52b}
+  \begin{aligned}
+    T_\varphi-9\alpha-\frac\omega{1000}=\frac1{u+58}\Big(&\frac{1247999}{2250000}u^3
+      +\frac{28894948499}{500000000}u^2\\
+      &+\frac{2266000327667}{1500000000}u
+      +\frac{632935668167}{2250000000}\Big)>0.
+  \end{aligned}
+\end{equation}
 By \eqref{eq:n52b}, $\lmax(T)=T_\varphi$. By \eqref{eq:n52a},
 \[
  \lmax(V)\ge\ev{T}{\varphi}-\ev{Q}{\varphi}=T_\varphi-P_\varphi>\Big(1-\frac1n\Big)T_\varphi .
@@ -2265,8 +2276,10 @@ order $4$, as for $m=8$.
 
 \begin{question}
 What is the asymptotic behavior of $\nup(m)$? Theorem~\ref{thm:upper} gives
-$\liminf\nup(m)/m^2\ge\frac3{2\pi^2}$. We have $\nup(m)<\nlow(m)$ for $m=5,6,7,8$. Is
-$\nup(m)\le\nlow(m)$ for all $m$?
+\[
+  \liminf_{m\to\infty}\frac{\nup(m)}{m^2}\ge\frac3{2\pi^2}.
+\]
+We have $\nup(m)<\nlow(m)$ for $m=5,6,7,8$. Is $\nup(m)\le\nlow(m)$ for all $m$?
 \end{question}
 
 \begin{question}
